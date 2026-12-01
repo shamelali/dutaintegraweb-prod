@@ -220,6 +220,17 @@ export function PricingPage() {
         </div>
       </section>
 
+      {/* Pricing illustration */}
+      <section className="py-8 px-6 max-w-4xl mx-auto text-center">
+        <img
+          src="/images/pricing-plans.svg"
+          alt="Pricing plans comparison"
+          className="w-full max-w-lg mx-auto rounded-xl shadow-sm border border-border/40"
+          loading="lazy"
+          decoding="async"
+        />
+      </section>
+
       <section aria-labelledby="compare-offers" className="mx-auto max-w-7xl px-6 py-12">
         <h2 id="compare-offers" className="mb-6 text-center font-heading text-2xl font-bold">
           {isMalay ? "Bandingkan tawaran" : "Compare offers"}

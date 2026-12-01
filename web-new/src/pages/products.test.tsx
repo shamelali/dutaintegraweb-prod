@@ -4,9 +4,11 @@ import { act, render, screen, within } from "@testing-library/react"
 import { ProductsPage } from "@/pages/products"
 
 function reply(status: number, body: unknown) {
+  const headers = new Headers({ "content-type": "application/json" })
   return {
     ok: status >= 200 && status < 300,
     status,
+    headers,
     json: async () => body,
   } as unknown as Response
 }

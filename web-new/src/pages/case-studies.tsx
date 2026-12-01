@@ -13,6 +13,7 @@ import { useLanguage } from "@/hooks/use-language"
 
 type CaseItem = {
   id: string
+  image: string
   scenario: string
   sector: string
   location: string
@@ -31,6 +32,7 @@ type CaseItem = {
 const CASE_STUDIES: CaseItem[] = [
   {
     id: "agmx",
+    image: "/images/case-studies/client-1.svg",
     scenario: "Kilang kejuruteraan persis",
     sector: "Pembuatan & Automotif",
     location: "Bayan Lepas, Pulau Pinang",
@@ -61,6 +63,7 @@ const CASE_STUDIES: CaseItem[] = [
   },
   {
     id: "eastelpro",
+    image: "/images/case-studies/client-2.svg",
     scenario: "Kedai runcit dan telekomunikasi",
     sector: "Runcit & Pemasaran WiFi",
     location: "Cyberjaya, Selangor",
@@ -90,6 +93,7 @@ const CASE_STUDIES: CaseItem[] = [
   },
   {
     id: "lapango",
+    image: "/images/case-studies/client-3.svg",
     scenario: "Bengkel servis kereta",
     sector: "Pusat Servis & Bengkel Kenderaan",
     location: "Shah Alam, Selangor",
@@ -120,6 +124,7 @@ const CASE_STUDIES: CaseItem[] = [
   },
   {
     id: "leish",
+    image: "/images/case-studies/client-1.svg",
     scenario: "Pusat kecantikan dan kesejahteraan",
     sector: "Kecantikan & Hospitaliti",
     location: "Bangsar, Kuala Lumpur",
@@ -149,6 +154,7 @@ const CASE_STUDIES: CaseItem[] = [
   },
   {
     id: "mediklinik",
+    image: "/images/case-studies/client-2.svg",
     scenario: "Rangkaian klinik dan farmasi",
     sector: "Klinik & Penjagaan Kesihatan",
     location: "Kajang & Bangi, Selangor",
@@ -244,9 +250,17 @@ export function CaseStudiesPage() {
               key={item.id}
               className="overflow-hidden h-full flex flex-col justify-between border border-border dark:border-slate-800 bg-card dark:bg-[#111927] hover:shadow-xl transition-all hover:-translate-y-1 rounded-2xl group"
             >
-              {/* Visual Card Banner (High-Craft Graphic with Gradient) */}
-              <div className={`p-6 bg-gradient-to-r ${item.accentColor} text-white relative overflow-hidden`}>
-                <div className="relative z-10 flex items-center justify-between mb-4">
+              {/* Visual Card Banner */}
+              <div className="relative overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.scenario}
+                  className="w-full h-48 object-cover rounded-t-2xl"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className={`absolute inset-0 bg-gradient-to-r ${item.accentColor} opacity-70`} />
+                <div className="relative z-10 p-6 flex items-center justify-between mb-4">
                   <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-white/20 backdrop-blur-md uppercase tracking-wider">
                     {item.sector}
                   </span>
@@ -254,10 +268,10 @@ export function CaseStudiesPage() {
                     Pakej {item.suggestedPlan}
                   </span>
                 </div>
-                <h3 className="relative z-10 text-lg font-extrabold text-white leading-snug">
+                <h3 className="relative z-10 text-lg font-extrabold text-white leading-snug px-6 mb-2">
                   {item.scenario}
                 </h3>
-                <p className="relative z-10 text-xs text-white/80 mt-1">
+                <p className="relative z-10 text-xs text-white/80 mt-1 px-6">
                   📍 {item.location} · {item.teamSize}
                 </p>
 

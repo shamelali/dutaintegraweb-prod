@@ -54,6 +54,16 @@ export function AboutPage() {
       {/* Story + practical proof points */}
       <section ref={storyRef} className="py-14 md:py-16 px-6">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+          {/* Team image */}
+          <div className="reveal reveal-delay-2 relative">
+            <img
+              src="/images/team.svg"
+              alt="Duta Integra team"
+              className="w-full h-64 object-cover rounded-xl border border-border/40 shadow-sm"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
           <div>
             <h2 className="text-3xl font-heading font-bold mb-6 reveal">{t("aboutStoryTitle")}</h2>
             <div className="space-y-4 text-muted-foreground reveal reveal-delay-1">

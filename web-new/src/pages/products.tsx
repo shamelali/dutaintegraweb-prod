@@ -31,6 +31,10 @@ export function ProductsPage() {
   useEffect(() => {
     fetch("/api/products")
       .then(async (r) => {
+        const contentType = r.headers.get("content-type")
+        if (contentType && !contentType.includes("application/json")) {
+          throw new Error("Invalid response format")
+        }
         const data = await r.json()
         if (!r.ok) throw new Error(data.error || "Failed to load")
         setProducts(data.products || [])

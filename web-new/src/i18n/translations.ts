@@ -467,6 +467,10 @@ export const translations = {
     en: "View Pricing",
     bm: "Lihat Harga",
   },
+  svcLearnMore: {
+    en: "Learn More",
+    bm: "Ketahui Lebih Lanjut",
+  },
   svcGetNotified: {
     en: "Get Notified",
     bm: "Dapatkan Pemberitahuan",
@@ -531,6 +535,751 @@ export const translations = {
     en: "See Pricing →",
     bm: "Lihat Harga →",
   },
+
+  // Intelligent Enterprise Solutions detail page
+  svcFeaturesTab: {
+    en: "Features",
+    bm: "Fitur",
+  },
+  svcUseCasesTab: {
+    en: "Use Cases",
+    bm: "Kes Penggunaan",
+  },
+  svcDeliverablesTab: {
+    en: "Deliverables",
+    bm: "Hasil Kerja",
+  },
+  svcTechEyebrow: {
+    en: "Tech Stack",
+    bm: "Tumpukan Teknologi",
+  },
+  svcTechTitle: {
+    en: "Technologies We Use",
+    bm: "Teknologi Yang Kami Gunakan",
+  },
+  svcTechDesc: {
+    en: "Modern, proven tools — chosen for reliability, scalability, and Malaysian data residency requirements.",
+    bm: "Alat moden dan teruji — dipilih untuk kebolehpercayaan, skala, dan keperluan kedudukan data Malaysia.",
+  },
+  feat1Title: {
+    en: "Custom AI Chatbots",
+    bm: "Chatbot AI Tersuai",
+  },
+  feat1Desc: {
+    en: "Domain-trained conversational agents for WhatsApp, Web, and internal tools — with RAG over your knowledge base.",
+    bm: "Agen percakapan berdomain untuk WhatsApp, Web, dan alat dalaman — dengan RAG ke atas pangkalan ilmu anda.",
+  },
+  feat2Title: {
+    en: "ML Models & Pipelines",
+    bm: "Model ML & Saluran",
+  },
+  feat2Desc: {
+    en: "End-to-end ML — from data prep to production deployment with monitoring, retraining, and drift detection.",
+    bm: "ML end-to-end — dari sedia data ke pelaksanaan produksi dengan pemantauan, penyalinan semula, dan pengesanan pergeseran.",
+  },
+  feat3Title: {
+    en: "Business Process Automation",
+    bm: "Automasi Proses Perniagaan",
+  },
+  feat3Desc: {
+    en: "RPA bots and workflow orchestration that replace repetitive manual tasks across finance, ops, and HR.",
+    bm: "Bot RPA dan orkestrasi aliran kerja yang menggantikan tugas manual berulang di kewangan, operasi, dan HR.",
+  },
+  feat4Title: {
+    en: "AI Integration",
+    bm: "Integrasi AI",
+  },
+  feat4Desc: {
+    en: "Embed AI into your existing ERP, CRM, or custom apps via APIs, webhooks, and event-driven architecture.",
+    bm: "Sematkan AI ke dalam ERP, CRM, atau aplikasi tersuai sedia ada melalui API, webhook, dan seni bina beracara acara.",
+  },
+  feat5Title: {
+    en: "NLP & Document AI",
+    bm: "NLP & Dokumen AI",
+  },
+  feat5Desc: {
+    en: "Extract, classify, and structure unstructured data — invoices, contracts, emails, reports — with high accuracy.",
+    bm: "Ekstrak, klasifikasikan, dan strukturkan data tak berstruktur — invois, kontrak, e-mel, laporan — dengan ketepatan tinggi.",
+  },
+  feat6Title: {
+    en: "BI Dashboards",
+    bm: "Papan Pemuka BI",
+  },
+  feat6Desc: {
+    en: "Real-time KPI dashboards with natural-language querying, anomaly alerts, and executive summaries.",
+    bm: "Papan pemuka KPI masa nyata dengan soalan bahasa semula jadi, amaran anomali, dan ringkasan eksekutif.",
+  },
+  uc1Title: {
+    en: "Automated Invoice Processing",
+    bm: "Pemprosesan Invois Automatik",
+  },
+  uc1Desc: {
+    en: "AI extracts line items from 500+ monthly supplier invoices, validates against POs, and posts to ERP — cutting 40 hrs/month of manual entry.",
+    bm: "AI mengekstrak item baris dari 500+ invois pembekal bulanan, memvalidasikan terhadap PO, dan memosting ke ERP — mengurangkan 40 jam/bulan entri manual.",
+  },
+  uc2Title: {
+    en: "Multilingual Support Bot",
+    bm: "Bot Sokongan Pelbagai Bahasa",
+  },
+  uc2Desc: {
+    en: "WhatsApp + Web chatbot handles 70% of Tier-1 queries in EN/BM/ZH, escalates complex cases to agents with full context.",
+    bm: "Chatbot WhatsApp + Web menangani 70% pertanyaan Tier-1 dalam EN/BM/ZH, mengeskalas kes kompleks ke ejen dengan konteks penuh.",
+  },
+  uc3Title: {
+    en: "Loan Document Classification",
+    bm: "Klasifikasi Dokumen Pinjaman",
+  },
+  uc3Desc: {
+    en: "Classifies 20+ document types for KYC/AML compliance, routes to correct reviewers, maintains full audit trail for BNM reporting.",
+    bm: "Mengklasifikasikan 20+ jenis dokumen untuk pematuhan KYC/AML, menghala ke penyemak yang betul, mengekalkan jejak audit penuh untuk laporan BNM.",
+  },
+  del1Title: {
+    en: "Production-Ready Code",
+    bm: "Kod Sedia Produksi",
+  },
+  del1Desc: {
+    en: "TypeScript/Python, tested, containerised, with CI/CD pipelines and infra-as-code.",
+    bm: "TypeScript/Python, diuji, dikontena, dengan saluran CI/CD dan infra-sebagai-kod.",
+  },
+  del2Title: {
+    en: "Model Cards & Docs",
+    bm: "Kad Model & Dokumen",
+  },
+  del2Desc: {
+    en: "Data sheets, bias assessments, retraining guides, and handover documentation for your team.",
+    bm: "Lembaran data, penilaian bias, panduan penyalinan semula, dan dokumentasi serah terima untuk pasukan anda.",
+  },
+  del3Title: {
+    en: "Knowledge Transfer",
+    bm: "Penghantaran Ilmu",
+  },
+  del3Desc: {
+    en: "Workshops, runbooks, and 30-day post-launch support so your team owns the solution.",
+    bm: "Bengkel, buku panduan, dan sokongan 30 hari pasca-pelancaran supaya pasukan anda memiliki penyelesaian.",
+  },
+  del4Title: {
+    en: "Monitoring & SLA",
+    bm: "Pemantauan & SLA",
+  },
+  del4Desc: {
+    en: "Latency, error-rate, and drift dashboards with alerting — backed by our support SLA.",
+    bm: "Papan pemuka latensi, kadar ralat, dan pesongan dengan amaran — disokong SLA sokongan kami.",
+  },
+
+  // Managed Infrastructure Services detail page
+  svcTiersTab: {
+    en: "Service Tiers",
+    bm: "Taraf Perkhidmatan",
+  },
+  miFeat1Title: {
+    en: "24/7 Helpdesk",
+    bm: "Helpdesk 24/7",
+  },
+  miFeat1Desc: {
+    en: "Round-the-clock remote support with guaranteed response times — phone, chat, email, and Teams.",
+    bm: "Sokongan jauh 24/7 dengan masa respons terjamin — telefon, cakap, e-mel, dan Teams.",
+  },
+  miFeat2Title: {
+    en: "Network Management",
+    bm: "Pengurusan Rangkaian",
+  },
+  miFeat2Desc: {
+    en: "Meraki-powered SD-WAN, Wi-Fi, switching, and firewall management with zero-touch provisioning.",
+    bm: "SD-WAN, Wi-Fi, suis, dan pengurusan tembok api Meraki dengan sediaan zero-touch.",
+  },
+  miFeat3Title: {
+    en: "Server & Cloud Ops",
+    bm: "Operasi Pelayan & Awan",
+  },
+  miFeat3Desc: {
+    en: "Linux/Windows server management, patching, hardening, and cloud resource optimisation on AWS/Azure/GCP.",
+    bm: "Pengurusan pelayan Linux/Windows, pemendapan, pengukuhan, dan pengoptimuman sumber awan AWS/Azure/GCP.",
+  },
+  miFeat4Title: {
+    en: "Hardware Lifecycle",
+    bm: "Kitar Hayat Perkakasan",
+  },
+  miFeat4Desc: {
+    en: "Procurement, asset tracking, warranty management, and proactive replacement before failure.",
+    bm: "Pemerolehan, penjejakan aset, pengurusan waranti, dan penggantian proaktif sebelum kegagalan.",
+  },
+  miFeat5Title: {
+    en: "Backup & Disaster Recovery",
+    bm: "Sandaran & Pemulihan Bencana",
+  },
+  miFeat5Desc: {
+    en: "Veeam-backed immutable backups, RPO < 1hr, RTO < 4hr, with quarterly DR test reports.",
+    bm: "Sandaran tidak boleh diubah Veeam, RPO < 1jam, RTO < 4jam, dengan laporan ujian DR suku tahunan.",
+  },
+  miFeat6Title: {
+    en: "Monthly Health Reports",
+    bm: "Laporan Kesihatan Bulanan",
+  },
+  miFeat6Desc: {
+    en: "Uptime, ticket trends, security posture, capacity planning, and cost summaries — delivered to your inbox.",
+    bm: "Ketahanan masa, trend tiket, postur keselamatan, perancangan kapasiti, dan ringkasan kos — dihantar ke kotak masuk anda.",
+  },
+  miUc1Title: {
+    en: "Law Firm IT Transformation",
+    bm: "Transformasi IT Firm Undang-Undang",
+  },
+  miUc1Desc: {
+    en: "Migrated 50-user practice from on-prem to cloud, implemented document management, achieved 99.9% uptime for court-critical systems.",
+    bm: "Memindahkan amalan 50-pengguna dari on-prem ke awan, melaksanakan pengurusan dokumen, mencapai 99.9% ketahanan untuk sistem kritikal mahkamah.",
+  },
+  miUc2Title: {
+    en: "Factory Floor Connectivity",
+    bm: "Keterhubungan Lantai Kilang",
+  },
+  miUc2Desc: {
+    en: "Unified wired/wireless network for 200+ IoT devices, segmented OT/IT, real-time monitoring with 99.95% availability.",
+    bm: "Rangkaian wayar/wayarless tersatu untuk 200+ peranti IoT, terpisah OT/IT, pemantauan masa nyata dengan ketersediaan 99.95%.",
+  },
+  miUc3Title: {
+    en: "Retail Peak Season Readiness",
+    bm: "Kesediaan Musim Puncak Runcit",
+  },
+  miUc3Desc: {
+    en: "Auto-scaling infra for 10x traffic spikes, PCI DSS Level 1 compliance, zero downtime during 11.11 and 12.12 sales events.",
+    bm: "Infra penskalaan-auto untuk lonjakan trafik 10x, pematuhan PCI DSS Tahap 1, sifar masa henti semasa acara jualan 11.11 dan 12.12.",
+  },
+  miDel1Title: {
+    en: "Asset Register & CMDB",
+    bm: "Daftar Aset & CMDB",
+  },
+  miDel1Desc: {
+    en: "Complete inventory of every device, license, and warranty — synced to your finance system.",
+    bm: "Inventori lengkap setiap peranti, lesen, dan waranti — diselaraskan ke sistem kewangan anda.",
+  },
+  miDel2Title: {
+    en: "Runbooks & SOPs",
+    bm: "Buku Panduan & SOP",
+  },
+  miDel2Desc: {
+    en: "Step-by-step procedures for common incidents, onboarding, offboarding, and change management.",
+    bm: "Prosedur langkah-demi-langkah untuk insiden biasa, onboarding, offboarding, dan pengurusan perubahan.",
+  },
+  miDel3Title: {
+    en: "Quarterly Business Review",
+    bm: "Semakan Perniagaan Suku Tahunan",
+  },
+  miDel3Desc: {
+    en: "Strategic review of IT spend, risk register, roadmap alignment, and technology refresh planning.",
+    bm: "Semakan strategik belanjawan IT, daftar risiko, penyelarasan landasan, dan perancangan penyegaran teknologi.",
+  },
+  miDel4Title: {
+    en: "Vendor Management",
+    bm: "Pengurusan Vendor",
+  },
+  miDel4Desc: {
+    en: "We manage ISP, telco, SaaS, and hardware vendors on your behalf — single point of accountability.",
+    bm: "Kami mengurus ISP, telco, SaaS, dan vendor perkakasan atas nama anda — titik tanggungjawab tunggal.",
+  },
+  miTierPopular: {
+    en: "Most Popular",
+    bm: "Paling Popular",
+  },
+  miTier1Name: {
+    en: "Essential",
+    bm: "Asas",
+  },
+  miTier1F1: {
+    en: "24/7 remote helpdesk",
+    bm: "Helpdesk jauh 24/7",
+  },
+  miTier1F2: {
+    en: "Network monitoring & alerts",
+    bm: "Pemantauan & amaran rangkaian",
+  },
+  miTier1F3: {
+    en: "Monthly health report",
+    bm: "Laporan kesihatan bulanan",
+  },
+  miTier1F4: {
+    en: "Vendor liaison (1 vendor)",
+    bm: "Perantara vendor (1 vendor)",
+  },
+  miTier1Cta: {
+    en: "Start Essential",
+    bm: "Mula Asas",
+  },
+  miTier2Name: {
+    en: "Professional",
+    bm: "Profesional",
+  },
+  miTier2F1: {
+    en: "Everything in Essential",
+    bm: "Semua dalam Asas",
+  },
+  miTier2F2: {
+    en: "Server management & patching",
+    bm: "Pengurusan pelayan & pemendapan",
+  },
+  miTier2F3: {
+    en: "Backup & DR (RPO 1hr)",
+    bm: "Sandaran & DR (RPO 1jam)",
+  },
+  miTier2F4: {
+    en: "Hardware lifecycle management",
+    bm: "Pengurusan kitar hayat perkakasan",
+  },
+  miTier2F5: {
+    en: "Quarterly business review",
+    bm: "Semakan perniagaan suku tahunan",
+  },
+  miTier2Cta: {
+    en: "Choose Professional",
+    bm: "Pilih Profesional",
+  },
+  miTier3Name: {
+    en: "Enterprise",
+    bm: "Enterprise",
+  },
+  miTier3F1: {
+    en: "Everything in Professional",
+    bm: "Semua dalam Profesional",
+  },
+  miTier3F2: {
+    en: "Cloud infrastructure management",
+    bm: "Pengurusan infrastruktur awan",
+  },
+  miTier3F3: {
+    en: "Advanced security (EDR, SIEM)",
+    bm: "Keselamatan lanjutan (EDR, SIEM)",
+  },
+  miTier3F4: {
+    en: "Dedicated account manager",
+    bm: "Pengurus akaun khas",
+  },
+  miTier3F5: {
+    en: "Custom SLA & penalty clauses",
+    bm: "SLA & klausa penalti tersuai",
+  },
+  miTier3F6: {
+    en: "CISO advisory (monthly)",
+    bm: "Nasihat CISO (bulanan)",
+  },
+  miTier3Cta: {
+    en: "Contact for Enterprise",
+    bm: "Hubungi Untuk Enterprise",
+  },
+
+  // Cloud Modernization detail page
+  cmPhasesTab: {
+    en: "Migration Phases",
+    bm: "Fasa Pemindahan",
+  },
+  cmProvidersTitle: {
+    en: "Cloud Providers We Work With",
+    bm: "Penyedia Awan Yang Kami Kerjakan",
+  },
+  cmProvidersDesc: {
+    en: "Cloud-agnostic approach — we recommend the right platform for your workload, compliance, and budget.",
+    bm: "Pendekatan agnostik awan — kami menasihatkan platform yang sesuai untuk beban kerja, pematuhan, dan bajet anda.",
+  },
+  cmFeat1Title: {
+    en: "Readiness Assessment",
+    bm: "Penilaian Kesediaan",
+  },
+  cmFeat1Desc: {
+    en: "Inventory workloads, dependencies, compliance gaps, and cost baseline — with a clear migration roadmap.",
+    bm: "Inventori beban kerja, kebergantungan, jurang pematuhan, dan garis asas kos — dengan landasan pemindahan yang jelas.",
+  },
+  cmFeat2Title: {
+    en: "Migration Planning",
+    bm: "Perancangan Pemindahan",
+  },
+  cmFeat2Desc: {
+    en: "Wave-based migration strategy (rehost, replatform, refactor) with rollback plans and cutover rehearsals.",
+    bm: "Strategi pemindahan berbomb (rehost, replatform, refactor) dengan pelan gulung balik dan latihan pemotongan.",
+  },
+  cmFeat3Title: {
+    en: "Cloud-Native Architecture",
+    bm: "Seni Bina Asli Awan",
+  },
+  cmFeat3Desc: {
+    en: "Containers (EKS/AKS/GKE), managed databases, serverless, IaC (Terraform), and GitOps pipelines.",
+    bm: "Kontena (EKS/AKS/GKE), pangkalan data terurus, serverless, IaC (Terraform), dan saluran GitOps.",
+  },
+  cmFeat4Title: {
+    en: "Security & Compliance",
+    bm: "Keselamatan & Pematuhan",
+  },
+  cmFeat4Desc: {
+    en: "Landing zones with guardrails, encryption, IAM least-privilege, and BNM/PDPA-aligned controls.",
+    bm: "Zon mendarat dengan garis panduan, enkripsi, IAM hak-minimum, dan kawalan selaras BNM/PDPA.",
+  },
+  cmFeat5Title: {
+    en: "Cost Optimisation",
+    bm: "Pengoptimuman Kos",
+  },
+  cmFeat5Desc: {
+    en: "Rightsizing, Savings Plans, Reserved Instances, auto-scaling policies, and FinOps dashboards.",
+    bm: "Penyesuaian saiz, Pelan Penjimatan, Instan Tereservasi, dasar penskalaan-auto, dan papan pemuka FinOps.",
+  },
+  cmFeat6Title: {
+    en: "Ongoing Management",
+    bm: "Pengurusan Berterusan",
+  },
+  cmFeat6Desc: {
+    en: "24/7 cloud ops, patching, version upgrades, cost anomaly alerts, and quarterly architecture reviews.",
+    bm: "Ops awan 24/7, pemendapan, peningkatan versi, amaran anomali kos, dan semakan seni bina suku tahunan.",
+  },
+  cmUc1Title: {
+    en: "ERP Migration to AWS",
+    bm: "Pemindahan ERP ke AWS",
+  },
+  cmUc1Desc: {
+    en: "Lift-and-shift 2TB SAP landscape to AWS with RDS Oracle, EFS, and Direct Connect — completed in 8 weekends with zero data loss.",
+    bm: "Angkat-dan-turun lanskap SAP 2TB ke AWS dengan RDS Oracle, EFS, dan Direct Connect — selesai dalam 8 hujung minggu dengan sifar kehilangan data.",
+  },
+  cmUc2Title: {
+    en: "Core Banking on Azure",
+    bm: "Perbankan Inti di Azure",
+  },
+  cmUc2Desc: {
+    en: "Refactored monolithic core to AKS microservices, Cosmos DB, Azure Policy for BNM compliance — active-active DR across regions.",
+    bm: "Menulis semula monolit inti ke mikroservis AKS, Cosmos DB, Azure Policy untuk pematuhan BNM — DR aktif-aktif merentasi rantau.",
+  },
+  cmUc3Title: {
+    en: "Seasonal Scale on GCP",
+    bm: "Skala Musiman di GCP",
+  },
+  cmUc3Desc: {
+    en: "GKE autopilot handles 50x traffic spikes during mega sales, Cloud CDN caches 95% requests, Cloud Armor blocks DDoS.",
+    bm: "GKE autopilot menangani lonjakan trafik 50x semasa jualan mega, Cloud CDN menggelek 95% permintaan, Cloud Armor memblok DDoS.",
+  },
+  cmPhase1Title: {
+    en: "Discover",
+    bm: "Teroka",
+  },
+  cmPhase1Desc: {
+    en: "Workload inventory, dependency mapping, compliance review, TCO modeling.",
+    bm: "Inventori beban kerja, pemetaan kebergantungan, semakan pematuhan, pemodelan TCO.",
+  },
+  cmPhase2Title: {
+    en: "Plan",
+    bm: "Rancang",
+  },
+  cmPhase2Desc: {
+    en: "Migration waves, landing zone design, security baseline, runbook creation.",
+    bm: "Bomb pemindahan, reka bentuk zona mendarat, garis asas keselamatan, ciptaan buku panduan.",
+  },
+  cmPhase3Title: {
+    en: "Migrate",
+    bm: "Pindah",
+  },
+  cmPhase3Desc: {
+    en: "Wave execution, validation, cutover, rollback testing, user acceptance.",
+    bm: "Pelaksanaan bomb, validasi, pemotongan, ujian gulung balik, penerimaan pengguna.",
+  },
+  cmPhase4Title: {
+    en: "Optimise",
+    bm: "Optimkan",
+  },
+  cmPhase4Desc: {
+    en: "Rightsizing, FinOps, security hardening, knowledge transfer, managed services handover.",
+    bm: "Penyesuaian saiz, FinOps, pengukuhan keselamatan, penghantaran ilmu, serah terima perkhidmatan terurus.",
+  },
+
+  // Cyber Resilience & Governance detail page
+  crgFrameworksTab: {
+    en: "Compliance Frameworks",
+    bm: "Rangka Kerja Pematuhan",
+  },
+  crgFeat1Title: {
+    en: "PDPA Compliance Audit",
+    bm: "Audit Pematuhan PDPA",
+  },
+  crgFeat1Desc: {
+    en: "Full gap analysis against PDPA 2010, policy drafting, DPIA templates, breach notification procedures, and staff training.",
+    bm: "Analisis jurang penuh terhadap PDPA 2010, penggubalan dasar, templat DPIA, prosedur notis pelanggaran, dan latihan staf.",
+  },
+  crgFeat2Title: {
+    en: "Cyber Risk Assessment",
+    bm: "Penilaian Risiko Siber",
+  },
+  crgFeat2Desc: {
+    en: "NIST-aligned threat modeling, vulnerability scanning, penetration testing, and risk register with prioritised remediation.",
+    bm: "Pemodelan ancaman selaras NIST, imbasan kerentanan, ujian penembusan, dan daftar risiko dengan penyeleasaan terprioritaskan.",
+  },
+  crgFeat3Title: {
+    en: "Endpoint & Network Protection",
+    bm: "Perlindungan Titik Akhir & Rangkaian",
+  },
+  crgFeat3Desc: {
+    en: "EDR/XDR deployment, firewall rule hardening, network segmentation, DNS filtering, and zero-trust architecture.",
+    bm: "Pelaksanaan EDR/XDR, pengukuhan peraturan tembok api, segmentasi rangkaian, penapisan DNS, dan seni bina zero-trust.",
+  },
+  crgFeat4Title: {
+    en: "Security Awareness Training",
+    bm: "Latihan Kesedaran Keselamatan",
+  },
+  crgFeat4Desc: {
+    en: "Phishing simulations, role-based modules, compliance tracking, and quarterly refresher campaigns for all staff.",
+    bm: "Simulasi pancingan, modul berasaskan peranan, penjejakan pematuhan, dan kempen penyegaran suku tahunan untuk semua staf.",
+  },
+  crgFeat5Title: {
+    en: "Incident Response",
+    bm: "Respons Insiden",
+  },
+  crgFeat5Desc: {
+    en: "IR playbooks, tabletop exercises, 24/7 escalation paths, forensic readiness, and post-incident review with lessons learned.",
+    bm: "Buku main IR, latihan meja, laluan eskalasi 24/7, kesediaan forensik, dan semakan pasca-insiden dengan pembelajaran.",
+  },
+  crgFeat6Title: {
+    en: "Continuous Monitoring",
+    bm: "Pemantauan Berterusan",
+  },
+  crgFeat6Desc: {
+    en: "SIEM/SOAR with custom detection rules, threat intel feeds, compliance dashboards, and monthly executive summaries.",
+    bm: "SIEM/SOAR dengan aturan pengesanan tersuai, suapan intel ancaman, papan pemuka pematuhan, dan ringkasan eksekutif bulanan.",
+  },
+  crgUc1Title: {
+    en: "Hospital PDPA Compliance",
+    bm: "Pematuhan PDPA Hospital",
+  },
+  crgUc1Desc: {
+    en: "120-bed hospital achieved full PDPA compliance in 60 days — data mapping, consent management, breach procedures, staff trained.",
+    bm: "Hospital 120-katil mencapai pematuhan PDPA penuh dalam 60 hari — pemetaan data, pengurusan keizinan, prosedur pelanggaran, staf dilatih.",
+  },
+  crgUc2Title: {
+    en: "FinTech ISO 27001 & PCI DSS",
+    bm: "FinTech ISO 27001 & PCI DSS",
+  },
+  crgUc2Desc: {
+    en: "Digital bank achieved ISO 27001 cert and PCI DSS Level 1 in 9 months — ISMS, risk treatment, continuous monitoring.",
+    bm: "Bank digital mendapat sijil ISO 27001 dan PCI DSS Tahap 1 dalam 9 bulan — ISMS, rawatan risiko, pemantauan berterusan.",
+  },
+  crgUc3Title: {
+    en: "Cross-Border E-Commerce GDPR",
+    bm: "E-Commerce Lintas Sempadan GDPR",
+  },
+  crgUc3Desc: {
+    en: "Marketplace expanded to EU — DPA/SCC contracts, cookie consent, DSR automation, DPIA for new features, WAF tuning.",
+    bm: "Pasaran perluas ke EU — kontrak DPA/SCC, keizinan cookie, automasi DSR, DPIA untuk ciri baru, penyalaan WAF.",
+  },
+  crgFrameworkCta: {
+    en: "Assess My Compliance",
+    bm: "Nilai Pematuhan Saya",
+  },
+  crgContinuousEyebrow: {
+    en: "Continuous Protection",
+    bm: "Perlindungan Berterusan",
+  },
+  crgContinuousTitle: {
+    en: "Security as a Service",
+    bm: "Keselamatan Sebagai Perkhidmatan",
+  },
+  crgContinuousDesc: {
+    en: "We don't just audit — we operate your security stack 24/7 with our SOC partners, so you stay protected between assessments.",
+    bm: "Kami tidak hanya mengaudit — kami mengoperasikan tumpukan keselamatan anda 24/7 dengan rakan kongsi SOC kami, supaya anda tetap terlindung di antara penilaian.",
+  },
+  crgSvc1Title: {
+    en: "Vulnerability Management",
+    bm: "Pengurusan Kerentanan",
+  },
+  crgSvc1Desc: {
+    en: "Monthly scans, risk-based prioritisation, patch verification, exception tracking.",
+    bm: "Imbasan bulanan, penempatan risiko, verifikasi pemendapan, pengecualian penjejakan.",
+  },
+  crgSvc2Title: {
+    en: "Managed Detection & Response",
+    bm: "Pengesanan & Respons Terurus",
+  },
+  crgSvc2Desc: {
+    en: "24/7 SOC monitoring, alert triage, threat hunting, containment actions.",
+    bm: "Pemantauan SOC 24/7, triaj amaran, buruan ancaman, tindakan pemerkahan.",
+  },
+  crgSvc3Title: {
+    en: "Compliance Automation",
+    bm: "Automasi Pematuhan",
+  },
+  crgSvc3Desc: {
+    en: "Continuous control monitoring, evidence collection, audit-ready reports, drift alerts.",
+    bm: "Pemantauan kawalan berterusan, pengumpulan bukti, laporan sedia audit, amaran pesongan.",
+  },
+  crgSvc4Title: {
+    en: "Third-Party Risk",
+    bm: "Risiko Pihak Ketiga",
+  },
+  crgSvc4Desc: {
+    en: "Vendor security assessments, contractual controls, continuous monitoring, offboarding.",
+    bm: "Penilaian keselamatan vendor, kawalan kontrak, pemantauan berterusan, offboarding.",
+  },
+
+  // Framework translations for Cyber Resilience & Governance
+  crgFw1Desc: {
+    en: "Malaysia Personal Data Protection Act",
+    bm: "Akta Perlindungan Data Peribadi Malaysia",
+  },
+  crgFw1Status: {
+    en: "Full Compliance",
+    bm: "Pematuhan Penuh",
+  },
+  crgFw2Desc: {
+    en: "Bank Negara Risk Management in Technology",
+    bm: "Pengurusan Risiko Teknologi Bank Negara",
+  },
+  crgFw2Status: {
+    en: "Advisory & Implementation",
+    bm: "Nasihat & Pelaksanaan",
+  },
+  crgFw3Desc: {
+    en: "Information Security Management",
+    bm: "Pengurusan Keselamatan Maklumat",
+  },
+  crgFw3Status: {
+    en: "Certification Support",
+    bm: "Sokongan Pensijilan",
+  },
+  crgFw4Desc: {
+    en: "Payment Card Industry Data Security",
+    bm: "Keselamatan Data Industri Kad Pembayaran",
+  },
+  crgFw4Status: {
+    en: "Level 1 Readiness",
+    bm: "Kesediaan Tahap 1",
+  },
+  crgFw5Desc: {
+    en: "Service Organization Control",
+    bm: "Kawalan Organisasi Perkhidmatan",
+  },
+  crgFw5Status: {
+    en: "Type II Preparation",
+    bm: "Persediaan Jenis II",
+  },
+  crgFw6Desc: {
+    en: "Cybersecurity Framework",
+    bm: "Rangka Kerja Keselamatan Siber",
+  },
+  crgFw6Status: {
+    en: "Alignment & Gap Analysis",
+    bm: "Penyelarasan & Analisis Jurang",
+  },
+
+  // DutaSight Business Intelligence detail page
+  dsKpisTab: {
+    en: "KPI Library",
+    bm: "Perpustakaan KPI",
+  },
+  dsHowEyebrow: {
+    en: "How It Works",
+    bm: "Cara Kerjanya",
+  },
+  dsHowTitle: {
+    en: "From Data to Decisions in 4 Weeks",
+    bm: "Daripada Data Ke Keputusan Dalam 4 Minggu",
+  },
+  dsHowDesc: {
+    en: "We connect, model, visualise, and hand over — so your team owns the insights from day one.",
+    bm: "Kami sambung, model, visualisasikan, dan serah terima — supaya pasukan anda memiliki wawasan sejak hari pertama.",
+  },
+  dsFeat1Title: {
+    en: "35+ Pre-Built KPIs",
+    bm: "35+ KPI Sedia Bina",
+  },
+  dsFeat1Desc: {
+    en: "Finance, sales, operations, and people metrics with industry benchmarks and configurable thresholds.",
+    bm: "Metrik kewangan, jualan, operasi, dan orang dengan penanda aras industri dan ambang boleh konfigurasi.",
+  },
+  dsFeat2Title: {
+    en: "Trend & Breach Projection",
+    bm: "Projeksi Trend & Ambang",
+  },
+  dsFeat2Desc: {
+    en: "Statistical forecasting detects trajectory changes early — days-to-breach alerts before thresholds are crossed.",
+    bm: "Ramalan statistik mengesan perubahan trajectori awal — amaran hari-ke-ambang sebelum ambang dilanggar.",
+  },
+  dsFeat3Title: {
+    en: "Ranked Exception Alerts",
+    bm: "Amaran Pengecualian Berkedudukan",
+  },
+  dsFeat3Desc: {
+    en: "Only the metrics that matter surface — ranked by impact, assigned to owners, with suggested next actions.",
+    bm: "Hanya metrik yang penting muncul — dikedudukan mengikut kesan, ditugaskan kepada pemilik, dengan tindakan seterusnya dicadangkan.",
+  },
+  dsFeat4Title: {
+    en: "Daily Brief & Weekly Pack",
+    bm: "Ringkasan Harian & Pek Mingguan",
+  },
+  dsFeat4Desc: {
+    en: "Morning executive summary via email/Slack/Teams, weekly leadership pack with commentary and variance analysis.",
+    bm: "Ringkasan eksekutif pagi melalui e-mel/Slack/Teams, pek kepimpinan mingguan dengan komen dan analisis varians.",
+  },
+  dsFeat5Title: {
+    en: "13-Week Cash & What-If",
+    bm: "Tunai 13 Minggu & Andaian",
+  },
+  dsFeat5Desc: {
+    en: "Rolling cash forecast with scenario modelling — hiring, capex, lost customer, FX shock — one click to re-forecast.",
+    bm: "Ramalan tunai bergulir dengan pemodelan senario — pengambilan, capex, pelanggan hilang, goncangan FX — satu klik untuk ramal semula.",
+  },
+  dsFeat6Title: {
+    en: "Approval Triage",
+    bm: "Triaj Kelulusan",
+  },
+  dsFeat6Desc: {
+    en: "Delegation-of-authority matrix embedded — requests route to correct approver, full audit trail, SLA tracking.",
+    bm: "Matriks delegasi kuasa tersemat — permintaan dihala ke pelulus betul, jejak audit penuh, penjejakan SLA.",
+  },
+  dsUc1Title: {
+    en: "Manufacturing Inventory Optimisation",
+    bm: "Optimasi Inventori Kilangan",
+  },
+  dsUc1Desc: {
+    en: "Unified ERP + WMS data revealed slow-moving SKUs, safety stock recalculation freed RM 2.3M cash, month-end close 3 days faster.",
+    bm: "Data ERP + WMS tersatu mendedahkan SKU gerak perlahan, pengiraan semula stok keselamatan bebaskan RM 2.3J tunai, penutup bulan 3 hari lebih cepat.",
+  },
+  dsUc2Title: {
+    en: "Professional Services Utilisation",
+    bm: "Penggunaan Perkhidmatan Profesional",
+  },
+  dsUc2Desc: {
+    en: "Integrated PSA + HR + Finance gave real-time utilisation by partner/team, recovered RM 500k unbilled hours, zero billing disputes.",
+    bm: "PSA + HR + Kewangan terintegrasi memberi penggunaan masa nyata mengikut rakan/pasukan, pulihkan RM 500k jam tidak dibil, sifar pertikaian bil.",
+  },
+  dsUc3Title: {
+    en: "Retail Sales Intelligence",
+    bm: "Kecerdasan Jualan Runcit",
+  },
+  dsUc3Desc: {
+    en: "POS + e-commerce + marketing unified — daily brief identified winning bundles, 22% lift, stockout alerts cut 60% lost sales.",
+    bm: "POS + e-dagang + pemasaran tersatu — ringkasan harian mengenal pasti bundel jitu, naik 22%, amaran stok habis kurangkan 60% jualan terlepas.",
+  },
+  dsStep1Title: {
+    en: "Connect",
+    bm: "Sambung",
+  },
+  dsStep1Desc: {
+    en: "Fivetran/Stitch/Airbyte pipelines from ERP, CRM, HRIS, POS, marketing — 100+ connectors, zero code.",
+    bm: "Saluran Fivetran/Stitch/Airbyte dari ERP, CRM, HRIS, POS, pemasaran — 100+ penyehubung, sifar kod.",
+  },
+  dsStep2Title: {
+    en: "Model",
+    bm: "Model",
+  },
+  dsStep2Desc: {
+    en: "dbt transformations — clean, test, document, version-control your business logic in SQL. CI/CD included.",
+    bm: "Transformasi dbt — bersih, uji, dokumentasikan, kawal versi logik perniagaan dalam SQL. CI/CD termasuk.",
+  },
+  dsStep3Title: {
+    en: "Visualise",
+    bm: "Visualisasikan",
+  },
+  dsStep3Desc: {
+    en: "Metabase/Looker/Tableau dashboards with row-level security, embedding, natural-language queries, alerting.",
+    bm: "Papan pemuka Metabase/Looker/Tableau dengan keselamatan baris, penyematan, soalan bahasa semula jadi, amaran.",
+  },
+  dsStep4Title: {
+    en: "Operate",
+    bm: "Operasikan",
+  },
+  dsStep4Desc: {
+    en: "30-day hypercare, knowledge transfer, runbooks, SLA-backed support — then your team owns it.",
+    bm: "Hypercare 30 hari, penghantaran ilmu, buku panduan, sokongan SLA — then your team owns it.",
+  },
+
   aboutHeroLabel: {
     en: "About Us",
     bm: "Tentang Kami",

@@ -1,0 +1,19 @@
+<svg width="800" height="500" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#f8fafc"/>
+  <rect x="40" y="40" width="720" height="420" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="400" y="90" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#0a2540" text-anchor="middle">Visit Us</text>
+  <text x="400" y="115" font-family="Inter, sans-serif" font-size="14" fill="#64748b" text-anchor="middle">Duta Integra Sdn Bhd — Kuala Lumpur, Malaysia</text>
+  <!-- Building icon -->
+  <rect x="250" y="180" width="300" height="160" rx="8" fill="#0a2540"/>
+  <rect x="270" y="210" width="40" height="40" fill="#1565C0" rx="4"/>
+  <rect x="330" y="210" width="40" height="40" fill="#1565C0" rx="4"/>
+  <rect x="390" y="210" width="40" height="40" fill="#1565C0" rx="4"/>
+  <rect x="270" y="260" width="40" height="40" fill="#1565C0" rx="4"/>
+  <rect x="330" y="260" width="40" height="40" fill="#1565C0" rx="4"/>
+  <rect x="390" y="260" width="40" height="40" fill="#1565C0" rx="4"/>
+  <rect x="340" y="340" width="20" height="40" fill="#0a2540"/>
+  <!-- Address -->
+  <text x="400" y="390" font-family="Inter, sans-serif" font-size="14" fill="#0a2540" text-anchor="middle">[Office photo — replace with real image]</text>
+  <text x="400" y="415" font-family="Inter, sans-serif" font-size="12" fill="#64748b" text-anchor="middle">Level 3, Menara Duta Integra</text>
+  <text x="400" y="435" font-family="Inter, sans-serif" font-size="12" fill="#64748b" text-anchor="middle">50050 Kuala Lumpur, Malaysia</text>
+</svg>

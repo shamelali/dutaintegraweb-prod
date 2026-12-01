@@ -394,6 +394,17 @@ export function HomePage() {
             </div>
           </div>
 
+          {/* Hero dashboard preview image */}
+          <div className="mt-12 sm:mt-0 relative max-w-2xl mx-auto">
+            <img
+              src="/images/dashboard-preview.svg"
+              alt="Duta Integra dashboard preview"
+              className="w-full max-w-md mx-auto rounded-2xl shadow-lg border border-border/40 object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
           {/* Interactive Visual Flow Mockup (Simple & Clean) */}
           <div className="mt-14 max-w-4xl mx-auto rounded-2xl bg-card dark:bg-[#111927] border border-border dark:border-slate-800 shadow-xl p-4 sm:p-6">
             <div className="flex items-center justify-between pb-4 mb-4 border-b border-border/60 dark:border-slate-800">

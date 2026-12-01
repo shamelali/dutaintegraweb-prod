@@ -1,0 +1,32 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" fill="#f8fafc"/>
+  <rect x="40" y="40" width="720" height="520" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+  <!-- Header -->
+  <rect x="40" y="40" width="720" height="56" rx="16" fill="#0a2540"/>
+  <text x="80" y="72" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#ffffff">Duta Integra Dashboard</text>
+  <!-- Stats cards -->
+  <rect x="80" y="130" width="160" height="100" rx="8" fill="#e2e8f0"/>
+  <text x="100" y="160" font-family="Inter, sans-serif" font-size="14" fill="#64748b">Total Leads</text>
+  <text x="100" y="190" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#0a2540">1,240</text>
+  <rect x="270" y="130" width="160" height="100" rx="8" fill="#e2e8f0"/>
+  <text x="290" y="160" font-family="Inter, sans-serif" font-size="14" fill="#64748b">WhatsApp msgs</text>
+  <text x="290" y="190" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#0a2540">3,420</text>
+  <rect x="460" y="130" width="160" height="100" rx="8" fill="#e2e8f0"/>
+  <text x="480" y="160" font-family="Inter, sans-serif" font-size="14" fill="#64748b">Revenue (RM)</text>
+  <text x="480" y="190" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#0a2540">84,500</text>
+  <rect x="650" y="130" width="90" height="100" rx="8" fill="#e2e8f0"/>
+  <text x="670" y="160" font-family="Inter, sans-serif" font-size="14" fill="#64748b">Active</text>
+  <text x="670" y="190" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#0a2540">98%</text>
+  <!-- Chart area -->
+  <rect x="80" y="260" width="660" height="240" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="100" y="285" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0a2540">Weekly Activity</text>
+  <rect x="100" y="310" width="30" height="80" fill="#0a2540" opacity="0.3"/>
+  <rect x="150" y="340" width="30" height="110" fill="#0a2540" opacity="0.5"/>
+  <rect x="200" y="370" width="30" height="140" fill="#0a2540"/>
+  <rect x="250" y="340" width="30" height="110" fill="#0a2540" opacity="0.5"/>
+  <rect x="300" y="310" width="30" height="80" fill="#0a2540" opacity="0.3"/>
+  <rect x="350" y="280" width="30" height="110" fill="#0a2540" opacity="0.6"/>
+  <rect x="400" y="340" width="30" height="110" fill="#0a2540" opacity="0.5"/>
+  <!-- Placeholder text -->
+  <text x="400" y="520" font-family="Inter, sans-serif" font-size="14" fill="#94a3b8" text-anchor="middle">[Dashboard preview image — replace with real screenshot]</text>
+</svg>

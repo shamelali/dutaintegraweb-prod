@@ -1,0 +1,32 @@
+<svg width="800" height="500" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#f8fafc"/>
+  <text x="400" y="60" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#0a2540" text-anchor="middle">Choose Your Plan</text>
+  <text x="400" y="85" font-family="Inter, sans-serif" font-size="14" fill="#64748b" text-anchor="middle">Simple, transparent pricing for Malaysian SMEs</text>
+  <!-- Starter -->
+  <rect x="60" y="120" width="220" height="300" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="170" y="150" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0a2540" text-anchor="middle">Starter</text>
+  <text x="170" y="180" font-family="Inter, sans-serif" font-size="32" font-weight="700" fill="#0a2540" text-anchor="middle">RM99</text>
+  <text x="170" y="200" font-family="Inter, sans-serif" font-size="12" fill="#64748b" text-anchor="middle">/month</text>
+  <text x="90" y="230" font-family="Inter, sans-serif" font-size="12" fill="#64748b">Website + WhatsApp</text>
+  <text x="90" y="250" font-family="Inter, sans-serif" font-size="12" fill="#64748b">e-Invoicing (LHDN)</text>
+  <text x="90" y="270" font-family="Inter, sans-serif" font-size="12" fill="#64748b">Email support</text>
+  <!-- Pro -->
+  <rect x="290" y="80" width="220" height="380" rx="12" fill="#0a2540"/>
+  <text x="400" y="110" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#00d4ff" text-anchor="middle">Pro</text>
+  <text x="400" y="145" font-family="Inter, sans-serif" font-size="36" font-weight="700" fill="#ffffff" text-anchor="middle">RM299</text>
+  <text x="400" y="165" font-family="Inter, sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">/month</text>
+  <text x="320" y="195" font-family="Inter, sans-serif" font-size="12" fill="#cbd5e1">Everything in Starter</text>
+  <text x="320" y="215" font-family="Inter, sans-serif" font-size="12" fill="#cbd5e1">Priority support</text>
+  <text x="320" y="235" font-family="Inter, sans-serif" font-size="12" fill="#cbd5e1">Custom domain</text>
+  <text x="320" y="255" font-family="Inter, sans-serif" font-size="12" fill="#cbd5e1">Analytics</text>
+  <!-- Enterprise -->
+  <rect x="520" y="160" width="220" height="260" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="630" y="190" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0a2540" text-anchor="middle">Enterprise</text>
+  <text x="630" y="220" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#0a2540" text-anchor="middle">Custom</text>
+  <text x="630" y="240" font-family="Inter, sans-serif" font-size="12" fill="#64748b" text-anchor="middle">/month</text>
+  <text x="550" y="270" font-family="Inter, sans-serif" font-size="12" fill="#64748b">Dedicated manager</text>
+  <text x="550" y="290" font-family="Inter, sans-serif" font-size="12" fill="#64748b">SLA guarantee</text>
+  <text x="550" y="310" font-family="Inter, sans-serif" font-size="12" fill="#64748b">On-premise option</text>
+  <!-- Placeholder text -->
+  <text x="400" y="460" font-family="Inter, sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">[Pricing plans illustration — replace with real design]</text>
+</svg>

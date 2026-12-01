@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { Bot, Monitor, Cloud, Shield, BarChart3, Check } from "lucide-react"
+import { Bot, Monitor, Cloud, Shield, BarChart3, Check, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -11,33 +11,43 @@ import type { TranslationKey } from "@/i18n/translations"
 const services = [
   {
     icon: Bot,
+    image: "/images/services/intelligent-enterprise.svg",
     titleKey: "svc1Title" as TranslationKey,
     descKey: "svc1Desc" as TranslationKey,
     features: ["svc1Feat1", "svc1Feat2", "svc1Feat3", "svc1Feat4", "svc1Feat5", "svc1Feat6"] as TranslationKey[],
+    route: "/services/intelligent-enterprise-solutions",
   },
   {
     icon: Monitor,
+    image: "/images/services/managed-infrastructure.svg",
     titleKey: "svc2Title" as TranslationKey,
     descKey: "svc2Desc" as TranslationKey,
     features: ["svc2Feat1", "svc2Feat2", "svc2Feat3", "svc2Feat4", "svc2Feat5", "svc2Feat6"] as TranslationKey[],
+    route: "/services/managed-infrastructure-services",
   },
   {
     icon: Cloud,
+    image: "/images/services/cloud-modernization.svg",
     titleKey: "svc3Title" as TranslationKey,
     descKey: "svc3Desc" as TranslationKey,
     features: ["svc3Feat1", "svc3Feat2", "svc3Feat3", "svc3Feat4", "svc3Feat5", "svc3Feat6"] as TranslationKey[],
+    route: "/services/cloud-modernization",
   },
   {
     icon: Shield,
+    image: "/images/services/cyber-resilience.svg",
     titleKey: "svc4Title" as TranslationKey,
     descKey: "svc4Desc" as TranslationKey,
     features: ["svc4Feat1", "svc4Feat2", "svc4Feat3", "svc4Feat4", "svc4Feat5", "svc4Feat6"] as TranslationKey[],
+    route: "/services/cyber-resilience-governance",
   },
   {
     icon: BarChart3,
+    image: "/images/services/dutasight.svg",
     titleKey: "svc5Title" as TranslationKey,
     descKey: "svc5Desc" as TranslationKey,
     features: ["svc5Feat1", "svc5Feat2", "svc5Feat3", "svc5Feat4", "svc5Feat5", "svc5Feat6"] as TranslationKey[],
+    route: "/services/dutasight-business-intelligence",
   },
 ]
 
@@ -97,6 +107,9 @@ export function ServicesPage() {
                       <Button asChild variant="outline" size="sm">
                         <Link to="/pricing">{t("svcViewPricing")}</Link>
                       </Button>
+                      <Button asChild variant="ghost" size="sm">
+                        <Link to={svc.route}>{t("svcLearnMore")} <ChevronRight className="w-4 h-4 ml-1" /></Link>
+                      </Button>
                     </div>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -106,6 +119,15 @@ export function ServicesPage() {
                         <span className="text-sm text-muted-foreground">{t(feat)}</span>
                       </div>
                     ))}
+                  </div>
+                  <div className="mt-4 sm:mt-0">
+                    <img
+                      src={svc.image}
+                      alt={t(svc.titleKey)}
+                      className="w-full h-48 object-cover rounded-xl border border-border/40 shadow-sm"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                 </div>
               </Card>

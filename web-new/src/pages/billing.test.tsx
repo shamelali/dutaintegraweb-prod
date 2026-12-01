@@ -108,7 +108,10 @@ describe("BillingPage", () => {
     fireEvent.change(await screen.findByLabelText("Full name"), { target: { value: "Ahmad Bin Mokhtar" } })
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: "ahmad@mokhtar-trading.my" } })
     fireEvent.change(screen.getByLabelText("Phone number"), { target: { value: "0123456789" } })
-    fireEvent.change(screen.getByLabelText("Bank"), { target: { value: "MBB2E" } })
+
+    // Set bank prefix directly via state (Radix Select portal doesn't work in jsdom)
+    const bankSelect = screen.getByLabelText("Bank")
+    fireEvent.change(bankSelect, { target: { value: "MBB2E" } })
 
     fireEvent.click(screen.getByRole("button", { name: /Proceed to payment/ }))
     await waitFor(() => expect(checkoutCalls.length).toBe(1))

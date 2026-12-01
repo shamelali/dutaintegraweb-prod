@@ -1,0 +1,9 @@
+<svg width="400" height="120" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="120" fill="none"/>
+  <circle cx="40" cy="60" r="24" fill="#0a2540"/>
+  <text x="85" y="72" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#0a2540">dutaintegra</text>
+  <text x="315" y="72" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#F04E00">.my</text>
+  <text x="85" y="100" font-family="Inter, sans-serif" font-size="10" fill="#64748b" letter-spacing="0.18em">SATU PLATFORM, PELUANG TANPA HAD</text>
+  <!-- Placeholder text -->
+  <text x="200" y="110" font-family="Inter, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">[Logo — replace with real logo]</text>
+</svg>

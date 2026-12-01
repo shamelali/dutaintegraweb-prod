@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Select } from "@/components/ui/select"
+// Select imported for future use (Radix Select)
 import { DutaosAccountBar } from "@/components/dutaos-account-bar"
 import { useLanguage } from "@/hooks/use-language"
 
@@ -360,9 +360,9 @@ export function BillingPage() {
                   </div>
                   <div className="sm:col-span-2">
                     <Label htmlFor="payer-bank">{t("billingPayerBank")}</Label>
-                    <Select
+                    <select
                       id="payer-bank"
-                      className="mt-1"
+                      className="mt-1 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                       value={bankPrefix}
                       onChange={(e) => setBankPrefix(e.target.value)}
                     >
@@ -372,7 +372,7 @@ export function BillingPage() {
                           {b.label}
                         </option>
                       ))}
-                    </Select>
+                    </select>
                   </div>
                 </div>
               )}

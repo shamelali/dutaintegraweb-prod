@@ -4,7 +4,13 @@ import { ArrowRight, CheckCircle2, MessageCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Select } from "@/components/ui/select"
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { useLanguage } from "@/hooks/use-language"
 import { postWithCsrf } from "@/lib/csrf"
@@ -244,8 +250,17 @@ export function DigitalAssessmentPage() {
             <form onSubmit={getScore} className="space-y-5" aria-label={labels.assessment}>
               <h2 className="text-2xl font-bold">{labels.assessment}</h2>
               <Field label={labels.maturity}>
-                <Select value={maturity} onChange={(event) => setMaturity(event.target.value)}>
-                  {labels.levels.map((label, index) => <option key={label} value={index + 1}>{index + 1} — {label}</option>)}
+                <Select value={maturity} onValueChange={setMaturity}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select maturity level" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {labels.levels.map((label, index) => (
+                      <SelectItem key={label} value={String(index + 1)}>
+                        {index + 1} — {label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
                 </Select>
               </Field>
               <fieldset>

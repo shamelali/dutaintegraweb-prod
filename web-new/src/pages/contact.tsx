@@ -166,6 +166,16 @@ export function ContactPage() {
         <div className="grid lg:grid-cols-3 gap-12 items-start">
           {/* Info sidebar */}
           <div className="space-y-6">
+            {/* Office image */}
+            <div className="reveal reveal-delay-1 relative">
+              <img
+                src="/images/contact-office.svg"
+                alt="Duta Integra office"
+                className="w-full h-48 object-cover rounded-xl border border-border/40 shadow-sm mb-4"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             <Card className="p-6 border border-border dark:border-slate-800 bg-card dark:bg-[#111927]">
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
