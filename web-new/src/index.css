@@ -5,7 +5,8 @@
    dark: variant disagree — split-brain. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ── Duta Integra Design Tokens (from Web/css/shadcn-tokens.css) ── */
+/* ── Duta Integra Design Tokens (aligned with design-system/duta-integra/MASTER.md) ── */
+/* Brand: Navy + Electric Cyan (existing deployed identity). CTA accent: Orange. */
 @theme {
   --color-background: #f8fafc;
   --color-foreground: #0f172a;
@@ -21,11 +22,19 @@
   --color-muted-foreground: #64748b;
   --color-accent: #00d4ff;
   --color-accent-foreground: #0a2540;
+  --color-cta: #ea580c;
+  --color-cta-foreground: #ffffff;
+  --color-cta-hover: #c2410c;
   --color-destructive: #ef4444;
   --color-destructive-foreground: #ffffff;
   --color-border: #e2e8f0;
   --color-input: #e2e8f0;
   --color-ring: #00d4ff;
+
+  /* CTA accent (orange) — from design system MASTER, used for primary CTAs */
+  --color-cta: #ea580c;
+  --color-cta-foreground: #ffffff;
+  --color-cta-hover: #c2410c;
 
   --color-electric: #00d4ff;
   --color-navy: #0a2540;
@@ -38,7 +47,7 @@
   --radius-sm: 0.28rem;
 
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-heading: "Space Grotesk", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-heading: "Poppins", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", monospace;
 
   /* Animation tokens */
@@ -49,6 +58,14 @@
   --animate-scale-in: scale-in 0.3s ease-out;
   /* V2 spec §1 — float animation for hero mockups */
   --animate-float: float 3s ease-in-out infinite;
+
+  /* Glassmorphism utilities */
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.45);
+  --glass-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.12);
+  --glass-dark-bg: rgba(255, 255, 255, 0.10);
+  --glass-dark-border: rgba(255, 255, 255, 0.14);
+  --glass-dark-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.40);
 }
 
 @keyframes float {
@@ -93,6 +110,9 @@
   --color-primary-foreground: #0a0f1d;
   --color-secondary: #1e293b;
   --color-secondary-foreground: #e2e8f0;
+  --color-cta: #ea580c;
+  --color-cta-foreground: #ffffff;
+  --color-cta-hover: #c2410c;
   --color-muted: #1e293b;
   --color-muted-foreground: #94a3b8;
   --color-border: rgba(255, 255, 255, 0.06);
@@ -115,6 +135,61 @@ html {
 body {
   @apply bg-background text-foreground font-sans antialiased;
   margin: 0;
+}
+
+/* ── Glassmorphism utilities (from design system MASTER) ── */
+.glass-light {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+}
+
+.glass-dark {
+  background: var(--glass-dark-bg);
+  border: 1px solid var(--glass-dark-border);
+  box-shadow: var(--glass-dark-shadow);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+.glass-rim-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    140deg,
+    rgba(0, 212, 255, 0.35),
+    rgba(255, 255, 255, 0.25) 55%,
+    transparent 82%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glass-rim-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    140deg,
+    rgba(0, 212, 255, 0.55),
+    rgba(34, 197, 94, 0.40) 55%,
+    transparent 82%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 h1, h2, h3, h4, h5, h6 {

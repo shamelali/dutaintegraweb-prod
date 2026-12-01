@@ -15,10 +15,18 @@ import { DigitalAssessmentPage } from "@/pages/digital-assessment"
 import { CaseStudiesPage } from "@/pages/case-studies"
 import { ProductsPage } from "@/pages/products"
 import { AskPage } from "@/pages/ask"
+import { ComponentsShowcasePage } from "@/pages/components-showcase"
 import { ErrorBoundary } from "@/components/ErrorBoundary"
 import { NotFoundPage } from "@/pages/not-found"
 import { WebVitals } from "@/components/WebVitals"
 import { PageMetadata } from "@/components/page-metadata"
+
+// Service detail pages — lazy loaded
+const IntelligentEnterpriseSolutionsPage = lazy(() => import("@/pages/services/IntelligentEnterpriseSolutions").then((m) => ({ default: m.IntelligentEnterpriseSolutionsPage })))
+const ManagedInfrastructureServicesPage = lazy(() => import("@/pages/services/ManagedInfrastructureServices").then((m) => ({ default: m.ManagedInfrastructureServicesPage })))
+const CloudModernizationPage = lazy(() => import("@/pages/services/CloudModernization").then((m) => ({ default: m.CloudModernizationPage })))
+const CyberResilienceGovernancePage = lazy(() => import("@/pages/services/CyberResilienceGovernance").then((m) => ({ default: m.CyberResilienceGovernancePage })))
+const DutaSightBusinessIntelligencePage = lazy(() => import("@/pages/services/DutaSightBusinessIntelligence").then((m) => ({ default: m.DutaSightBusinessIntelligencePage })))
 
 // Portal / dashboard — lazy-loaded so a first-time marketing visitor doesn't
 // download the portal bundle. Auth pages are also lazy (low traffic).
@@ -47,6 +55,16 @@ const marketingRoutes = [
   { path: "/case-studies", element: <CaseStudiesPage /> },
   { path: "/products", element: <ProductsPage /> },
   { path: "/ask", element: <AskPage /> },
+  { path: "/components-showcase", element: <ComponentsShowcasePage /> },
+]
+
+// Service detail routes — lazy loaded
+const serviceDetailRoutes = [
+  { path: "/services/intelligent-enterprise-solutions", element: <IntelligentEnterpriseSolutionsPage /> },
+  { path: "/services/managed-infrastructure-services", element: <ManagedInfrastructureServicesPage /> },
+  { path: "/services/cloud-modernization", element: <CloudModernizationPage /> },
+  { path: "/services/cyber-resilience-governance", element: <CyberResilienceGovernancePage /> },
+  { path: "/services/dutasight-business-intelligence", element: <DutaSightBusinessIntelligencePage /> },
 ]
 
 // Auth pages — lazy.
@@ -124,6 +142,30 @@ export default function App() {
                 />
               ))}
               <Route path="/ms" element={<Navigate to="/ms/" replace />} />
+
+              {/* Service detail pages — lazy, both language trees */}
+              {serviceDetailRoutes.map((r) => (
+                <Route
+                  key={r.path}
+                  path={r.path}
+                  element={
+                    <Suspense fallback={<RouteLoader />}>
+                      {r.element}
+                    </Suspense>
+                  }
+                />
+              ))}
+              {serviceDetailRoutes.map((r) => (
+                <Route
+                  key={`ms-${r.path}`}
+                  path={`/ms${r.path}`}
+                  element={
+                    <Suspense fallback={<RouteLoader />}>
+                      {r.element}
+                    </Suspense>
+                  }
+                />
+              ))}
 
               {/* Auth — lazy */}
               {authRoutes.map((r) => (
