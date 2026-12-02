@@ -1,0 +1,13 @@
+# robots.txt — dutaintegra.my
+# Allow everything that has content. Nothing here needs to be hidden from search.
+
+User-agent: *
+Allow: /
+
+# Don't waste crawl budget on the SPA's JS bundle directory
+Disallow: /assets/
+
+# The internal enquiry API should never be crawled
+Disallow: /api/
+
+Sitemap: https://dutaintegra.my/sitemap.xml

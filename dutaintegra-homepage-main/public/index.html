@@ -1,0 +1,2459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* BM is the site default; ?lang=en opts back to English. Set early so
+     isBM()-dependent rendering (rates engine, health check) agrees before
+     first paint, independent of script ordering. */
+try{if(new URLSearchParams(location.search).get('lang')!=='en')document.documentElement.lang='ms'}catch(e){}</script>
+<title>Managed IT & AI Automation for Malaysian SMEs — From RM 799/month | Duta Integra</title>
+<meta name="description" content="Duta Integra is an AI-first IT partner for Malaysian SMEs. Managed IT from RM 799/month, AI automation from RM 2,500. Fixed-price proposal in 3 working days. Month-to-month, no lock-in. Cyberjaya-based.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://dutaintegra.my/">
+<meta name="theme-color" content="#050a14">
+
+<!-- Social sharing. og-image-v2.jpg is generated from assets/og-template.html (1200x630). -->
+<meta property="og:image" content="https://dutaintegra.my/og-image-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Duta Integra — managed IT and AI automation for Malaysian SMEs. Managed IT from RM 799/month.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Duta Integra Solutions">
+<meta property="og:locale" content="ms_MY">
+<meta property="og:title" content="Operasi AI, IT Terurus & Keselamatan untuk PKS — dari RM 799/bulan">
+<meta property="og:description" content="One team for your infrastructure, security and automation. Fixed price, month-to-month, no lock-in.">
+<meta property="og:url" content="https://dutaintegra.my/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Operasi AI, IT Terurus & Keselamatan untuk PKS — dari RM 799/bulan">
+<meta name="twitter:description" content="Kami menguruskan IT, keselamatan, awan dan automasi anda, kemudian menambah ejen AI di tempat ia paling menjimatkan masa. Harga tetap, bulan-ke-bulan.">
+<meta name="twitter:image" content="https://dutaintegra.my/og-image-v2.jpg">
+<meta name="twitter:image:alt" content="Duta Integra — managed IT and AI automation for Malaysian SMEs.">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/ask-ai.css">
+<link rel="stylesheet" href="/fonts/fonts.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Duta Integra Solutions",
+  "description": "AI-first IT partner for Malaysian SMEs. Managed IT services, AI software development, sales and marketing automation, cloud migration, and PDPA/security compliance.",
+  "url": "https://dutaintegra.my/",
+  "telephone": "+601154034051",
+  "email": "support@dutaintegra.my",
+  "priceRange": "From RM599",
+  "currenciesAccepted": "MYR",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "F2-22-15, Tamarind Suites, Tamarind Square, Persiaran Multimedia, Cyber 11",
+    "postalCode": "63000",
+    "addressLocality": "Cyberjaya",
+    "addressRegion": "Selangor",
+    "addressCountry": "MY"
+  },
+  "areaServed": { "@type": "Country", "name": "Malaysia" },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "opens": "09:00", "closes": "18:00"
+  }],
+  "makesOffer": [
+    { "@type": "Offer", "name": "Managed IT — Starter", "price": "799", "priceCurrency": "MYR",
+      "itemOffered": { "@type": "Service", "name": "Managed IT Services (up to 5 users)" } },
+    { "@type": "Offer", "name": "Managed IT — Foundation", "price": "2500", "priceCurrency": "MYR",
+      "itemOffered": { "@type": "Service", "name": "Managed IT Services (up to 20 users)" } },
+    { "@type": "Offer", "name": "Enterprise", "price": "Custom", "priceCurrency": "MYR",
+      "itemOffered": { "@type": "Service", "name": "Managed IT — multi-branch operations" } }
+  ]
+}
+</script>
+
+<script>document.documentElement.className += ' js';</script>
+<script src="/analytics.js" defer></script>
+
+<style>
+/* ============================================================
+   Duta Integra — homepage redesign
+   Single-file build. No framework, no render-blocking JS.
+   Brand: cyan #00d4ff on deep navy. Space Grotesk + Inter.
+   ============================================================ */
+
+:root{
+  --ink:#050a14;
+  --ink-2:#0a0f1d;
+  --panel:#0f172a;
+  --panel-2:#141d33;
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.16);
+  --text:#e8ebf0;
+  --muted:#93a1b6;
+  --accent:#00d4ff;
+  --accent-2:#00b7d7;
+  --accent-ink:#032430;
+  --amber:#f99c00;
+  --green:#22c55e;
+  --wa:#25d366;
+  --paper:#f1f5f9;
+  --paper-line:#d8e0ea;
+  --paper-ink:#0a2540;
+  --paper-muted:#55637a;
+  --radius:16px;
+  --shadow:0 24px 60px -30px rgba(0,0,0,.85);
+  --font-sans:'Inter',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-head:'Space Grotesk','Inter',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{
+  margin:0;background:var(--ink);color:var(--text);
+  font-family:var(--font-sans);font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.1;margin:0;letter-spacing:-.025em;font-weight:600}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.sec{padding:clamp(56px,8vw,104px) 0;position:relative}
+.eyebrow{
+  font-family:var(--font-head);font-size:.75rem;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 14px
+}
+.h2{font-size:clamp(1.65rem,3.4vw,2.5rem);margin-bottom:14px}
+.lede{color:var(--muted);font-size:clamp(1rem,1.4vw,1.075rem);max-width:60ch}
+.center{text-align:center}
+.center .lede{margin-inline:auto}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--font-head);font-weight:600;font-size:.95rem;
+  padding:14px 22px;border-radius:11px;border:1px solid transparent;
+  cursor:pointer;transition:transform .16s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease;
+  white-space:nowrap;text-align:center;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--accent-ink);
+  box-shadow:0 12px 34px -14px rgba(0,212,255,.7)
+}
+.btn-primary:hover{box-shadow:0 18px 40px -14px rgba(0,212,255,.85)}
+.btn-wa{background:var(--wa);color:#05230f;box-shadow:0 12px 34px -16px rgba(37,211,102,.8)}
+.btn-ghost{border-color:var(--line-2);background:rgba(255,255,255,.03);color:var(--text)}
+.btn-ghost:hover{border-color:rgba(0,212,255,.5);background:rgba(0,212,255,.07)}
+.btn-block{width:100%}
+.btn-sm{padding:10px 16px;font-size:.875rem;border-radius:9px}
+.btn .ico{width:18px;height:18px;flex:0 0 18px}
+.ico{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- announcement ---------- */
+.announce{
+  background:linear-gradient(90deg,rgba(0,212,255,.14),rgba(0,212,255,.03));
+  border-bottom:1px solid var(--line);font-size:.83rem;color:#cfe8f2
+}
+.announce .wrap{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 0;text-align:center;flex-wrap:wrap}
+@media (max-width:640px){
+  .announce .wrap{padding:8px 0;gap:5px;font-size:.78rem;line-height:1.45}
+  .announce .ico{display:none}
+}
+.announce b{color:#fff;font-weight:600}
+.announce a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;padding:3px 2px;margin:-3px -2px}
+/* Inline link used in body copy where the accent colour is needed on a dark panel. */
+.link-accent{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:60;background:rgba(5,10,20,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:18px;min-height:68px}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--font-head);font-weight:700;font-size:1.12rem;letter-spacing:-.02em;flex:0 0 auto}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:var(--accent-ink);flex:0 0 auto}
+.brand-mark .ico{width:18px;height:18px;stroke-width:2.2}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a{padding:9px 13px;border-radius:9px;font-size:.92rem;color:#c3ceda;font-weight:500}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav-group{position:relative}
+.nav-trigger{padding:9px 13px;border-radius:9px;font-size:.92rem;color:#c3ceda;font-weight:500;background:none;border:0;cursor:pointer}
+.nav-trigger:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav-panel{
+  position:absolute;top:calc(100% + 8px);left:0;min-width:250px;
+  background:var(--panel);border:1px solid var(--line-2);border-radius:13px;
+  padding:7px;box-shadow:var(--shadow);display:none;z-index:70
+}
+.nav-group[data-open="true"] .nav-panel{display:block}
+.nav-panel a{display:block;padding:10px 12px;border-radius:9px;font-size:.9rem;color:#c3ceda}
+.nav-panel a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav-panel .np-t{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:10px 12px 5px}
+.nav-panel .np-d{font-size:.78rem;color:var(--muted);display:block;font-weight:400;line-height:1.4}
+.mnav .mgroup{list-style:none;padding:16px 4px 4px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-family:var(--font-head);font-weight:600}
+.hdr-cta{display:flex;align-items:center;gap:9px;margin-left:8px}
+.mobile-lang{display:none}
+.lang{display:flex;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;margin-left:4px}
+.lang button{background:transparent;border:0;padding:7px 10px;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:var(--muted);cursor:pointer;font-family:var(--font-head)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.burger{display:none;background:transparent;border:1px solid var(--line-2);border-radius:9px;padding:9px;margin-left:auto;cursor:pointer}
+.burger .ico{width:20px;height:20px}
+.mnav{display:none;border-top:1px solid var(--line);background:rgba(5,10,20,.98)}
+.mnav[data-open="true"]{display:block}
+.mnav ul{list-style:none;margin:0;padding:10px 0;display:grid;gap:2px}
+.mnav a{display:block;padding:13px 4px;border-radius:9px;font-weight:500}
+.mnav a:hover{background:rgba(255,255,255,.06)}
+@media (max-width:1040px){
+  .nav,.hdr-cta{display:none}
+  .burger{display:block}
+  .mobile-lang{display:flex;margin:0 0 12px;width:max-content}
+  .hdr .wrap{min-height:62px}
+}
+section[id]{scroll-margin-top:90px}
+.lang button{min-width:44px;min-height:44px}
+.project-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.project-links a{min-height:44px}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(40px,6vw,74px) 0 clamp(48px,7vw,86px);position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:-30% -10% auto -10%;height:760px;pointer-events:none;
+  background:
+    radial-gradient(46% 55% at 18% 34%,rgba(0,212,255,.17),transparent 62%),
+    radial-gradient(38% 48% at 84% 12%,rgba(0,140,255,.14),transparent 64%);
+  z-index:0
+}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(70% 60% at 50% 20%,#000,transparent 75%);
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 20%,#000,transparent 75%)
+}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:clamp(32px,4vw,56px);grid-template-columns:1fr}
+@media (min-width:1000px){.hero .wrap{grid-template-columns:1.02fr .98fr;align-items:start}}
+
+.pill{
+  display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(0,212,255,.35);
+  background:rgba(0,212,255,.08);color:#bfeaf7;border-radius:999px;padding:7px 15px 7px 11px;
+  font-size:.78rem;font-weight:600;letter-spacing:.02em;font-family:var(--font-head);margin-bottom:22px
+}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(0,212,255,.18)}
+
+h1{font-size:clamp(2.05rem,5vw,3.55rem);font-weight:700;letter-spacing:-.035em}
+h1 .hl{color:var(--accent)}
+.hero-sub{margin-top:20px;font-size:clamp(1.02rem,1.5vw,1.16rem);color:#b9c6d5;max-width:56ch}
+.hero-sub b{color:#fff;font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-note{margin-top:16px;font-size:.85rem;color:var(--muted)}
+.hero-assure{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
+.hero-assure li{display:flex;gap:10px;align-items:flex-start;font-size:.93rem;color:#cbd6e2}
+.hero-free{display:flex;flex-direction:column;gap:6px;margin-top:26px;padding:18px 20px 16px;
+  border:1px solid var(--line-2);border-left:3px solid var(--green);border-radius:12px;
+  background:linear-gradient(135deg,rgba(34,197,94,.07),rgba(255,255,255,.02));text-decoration:none;transition:border-color .2s ease,transform .15s ease}
+.hero-free:hover{border-color:rgba(34,197,94,.5);transform:translateY(-2px)}
+.hero-free .ff-tag{font-family:var(--font-head);font-size:.63rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--green)}
+.hero-free .ff-h{font-family:var(--font-head);font-weight:600;font-size:1.02rem;color:#fff;line-height:1.3;letter-spacing:-.01em}
+.hero-free .ff-p{font-size:.85rem;color:#9dabbd;line-height:1.55}
+.hero-free .ff-p strong{color:#cfe3ee;font-weight:600}
+.hero-free .ff-l{display:flex;align-items:center;gap:7px;margin-top:4px;font-weight:600;font-size:.85rem;color:var(--accent)}
+.hero-free .ff-l .ico{width:15px;height:15px}
+@media (max-width:520px){.hero-free{margin-top:20px;padding:15px 16px 14px}}
+.hero-assure .ico{width:19px;height:19px;color:var(--accent);flex:0 0 19px;margin-top:2px}
+
+/* ---------- calculator ---------- */
+.calc{
+  background:linear-gradient(180deg,var(--panel),#0c1425);border:1px solid var(--line-2);
+  border-radius:20px;padding:clamp(20px,3vw,30px);box-shadow:var(--shadow);position:relative
+}
+.calc::before{content:"";position:absolute;inset:0;border-radius:20px;padding:1px;pointer-events:none;
+  background:linear-gradient(140deg,rgba(0,212,255,.55),transparent 42%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude}
+.calc-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:.68rem;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);border:1px solid rgba(0,212,255,.4);border-radius:999px;padding:4px 10px;font-family:var(--font-head)}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.live i{animation:none}}
+.calc h2{font-size:1.24rem;letter-spacing:-.02em;margin-bottom:6px}
+.calc-sub{font-size:.86rem;color:var(--muted);margin-bottom:20px}
+
+.field{margin-bottom:18px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.84rem;font-weight:600;color:#c9d5e2;margin-bottom:9px}
+.field .val{font-family:var(--font-head);font-size:1rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;background:#1e2b45;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;
+  background:var(--accent);border:3px solid #082033;box-shadow:0 0 0 4px rgba(0,212,255,.16);cursor:grab}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid #082033;cursor:grab}
+.range-ends{display:flex;justify-content:space-between;font-size:.72rem;color:#6b7b91;margin-top:5px}
+
+.result{
+  margin-top:22px;background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.24);
+  border-radius:14px;padding:18px;text-align:center
+}
+.result .k{font-size:.78rem;color:#a9c4d2;letter-spacing:.02em}
+.result .big{font-family:var(--font-head);font-size:clamp(2rem,5.4vw,2.7rem);font-weight:700;color:#fff;
+  line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:2px 0 2px}
+.result .big span{color:var(--accent)}
+.result .per{font-size:.82rem;color:#a9c4d2}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.split div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:11px;padding:12px}
+.split .n{font-family:var(--font-head);font-weight:700;font-size:1.06rem;color:#fff;font-variant-numeric:tabular-nums}
+.split .l{font-size:.72rem;color:var(--muted);line-height:1.35;margin-top:2px}
+.calc-cta{margin-top:16px;display:grid;gap:9px}
+.calc-foot{font-size:.72rem;color:#68788f;margin-top:14px;line-height:1.55}
+
+/* ---------- AI business health check ---------- */
+.health{background:linear-gradient(180deg,#0b1425,#08111f);border-top:1px solid rgba(0,212,255,.18);border-bottom:1px solid var(--line)}
+.health-grid{display:grid;gap:24px}
+@media (min-width:900px){.health-grid{grid-template-columns:.9fr 1.1fr;align-items:start}}
+.health-copy .lede{margin-bottom:18px}
+.health-points{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:9px}
+.health-points li{display:flex;gap:9px;align-items:flex-start;color:#c5d1df;font-size:.88rem}
+.health-points .ico{width:18px;height:18px;color:var(--accent);flex:0 0 18px;margin-top:3px}
+.health-card{background:#f7f9fc;color:#1b2a3a;border-radius:16px;padding:clamp(20px,3vw,30px);border:1px solid #dbe3ec;box-shadow:0 18px 50px rgba(0,0,0,.22)}
+.health-card h3{color:#0a2540;margin-bottom:6px}
+.health-card .hint{color:#59667c;font-size:.82rem;margin-bottom:16px}
+.health-form{display:grid;gap:12px}
+.health-form .f{margin:0;gap:6px}
+/* The health form reuses .f (shared with the dark contact panel). Without this
+   extra specificity, .f label's light colour wins on equal specificity by
+   source order and the labels wash out on the light card. */
+.health-form .f label{color:#2a3a52}
+.health-form label{font-size:.78rem;font-weight:600;color:#2a3a52}
+.health-form input{width:100%;min-height:44px;border:1px solid #b9c7d6;border-radius:9px;padding:10px 11px;background:#fff;color:#1b2a3a}
+.health-form input:focus{outline:2px solid rgba(11,126,160,.28);border-color:#0b7ea0}
+.health-checks{display:grid;gap:7px;margin:2px 0 3px}
+.health-checks label{display:flex;gap:8px;align-items:flex-start;font-weight:500;color:#42546a}
+.health-checks input{width:24px;min-height:24px;flex:0 0 24px;margin-top:1px;accent-color:#0b7ea0}
+.health-submit{min-height:46px;border:0;border-radius:9px;background:#0b7ea0;color:#fff;padding:11px 15px;font-family:var(--font-head);font-weight:700;cursor:pointer}
+.health-submit:disabled{opacity:.65;cursor:wait}
+.health-status{margin:0;font-size:.82rem;color:#59667c}
+.health-status[data-state="error"]{color:#b91c1c}
+.health-result{margin-top:16px;padding:15px;border-radius:10px;background:#eef7fa;border:1px solid #b6dce5;color:#16384c;white-space:pre-wrap;font-size:.82rem;line-height:1.55}
+.health-result[hidden]{display:none}
+
+/* ---------- trust strip ---------- */
+.strip{border-block:1px solid var(--line);background:var(--ink-2)}
+.strip ul{list-style:none;margin:0;padding:20px 0;display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:center}
+.strip li{display:flex;align-items:center;gap:9px;font-size:.85rem;color:#b6c3d2;font-weight:500}
+.strip .ico{width:17px;height:17px;color:var(--accent);flex:0 0 17px}
+
+/* ---------- cards ---------- */
+/* Explicit breakpoints rather than auto-fit: auto-fit lets 4 cards sit on one
+   row and orphan the 4th, which is exactly what happened to the "why us" grid. */
+.grid{display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:640px){
+  .g-4{grid-template-columns:repeat(2,1fr)}
+  .g-5{grid-template-columns:repeat(2,1fr)}
+  .g-3{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:1060px){ .g-4{grid-template-columns:repeat(4,1fr)} }
+@media (min-width:1060px){ .g-5{grid-template-columns:repeat(3,1fr)} }
+@media (min-width:1000px){ .g-3{grid-template-columns:repeat(3,1fr)} }
+@media (min-width:760px){ .g-2{grid-template-columns:repeat(2,1fr)} }
+
+.card{
+  background:linear-gradient(180deg,var(--panel),#0c1425);border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px;transition:border-color .2s ease,transform .2s ease;
+  display:flex;flex-direction:column
+}
+.card:hover{border-color:rgba(0,212,255,.42);transform:translateY(-3px)}
+.card .ic{width:44px;height:44px;border-radius:12px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.24);
+  display:grid;place-items:center;color:var(--accent);margin-bottom:18px}
+.card .ic .ico{width:22px;height:22px}
+.card h3{font-size:1.13rem;margin-bottom:9px}
+.card p.d{font-size:.92rem;color:var(--muted);margin-bottom:16px}
+.card ul.tick{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}
+.card ul.tick li{display:flex;gap:9px;font-size:.86rem;color:#b8c5d4}
+.card ul.tick .ico{width:16px;height:16px;color:var(--green);flex:0 0 16px;margin-top:4px}
+.card .meta{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
+  align-items:baseline;gap:12px;flex-wrap:wrap}
+.from{font-family:var(--font-head);font-weight:700;color:var(--accent);font-size:1rem;font-variant-numeric:tabular-nums}
+.from small{display:block;font-family:var(--font-sans);font-weight:500;color:#7c8ba1;font-size:.7rem;letter-spacing:.03em;text-transform:uppercase}
+.scope{font-size:.75rem;color:var(--muted)}
+.calc ul.tick{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}
+.calc ul.tick li{display:flex;gap:9px;font-size:.86rem;color:#b8c5d4;line-height:1.5}
+.calc ul.tick .ico{width:16px;height:16px;color:var(--green);flex:0 0 16px;margin-top:4px}
+.badge-soon{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--amber);border:1px solid rgba(249,156,0,.4);background:rgba(249,156,0,.1);border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:middle}
+
+/* ---------- pricing (light band) ---------- */
+.paper{background:var(--paper);color:var(--paper-ink)}
+.paper .eyebrow{color:#0a6b89}
+.paper .lede,.paper .p-muted{color:var(--paper-muted)}
+.paper .p-muted{font-size:.94rem}
+.plan{background:#fff;border:1px solid var(--paper-line);border-radius:var(--radius);padding:28px;position:relative;
+  display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(10,37,64,.05)}
+.plan.best{border:2px solid #0b7ea0;box-shadow:0 22px 50px -26px rgba(10,37,64,.35)}
+.plan .tag{position:absolute;top:-13px;left:28px;background:#0b7ea0;color:#fff;font-family:var(--font-head);
+  font-size:.68rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.plan h3{font-size:1.16rem;margin-bottom:6px;color:var(--paper-ink)}
+.plan .who{font-size:.86rem;color:var(--paper-muted);margin-bottom:20px;min-height:42px}
+.plan .price{font-family:var(--font-head);font-size:2.3rem;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--paper-ink)}
+.plan .price small{font-family:var(--font-sans);font-size:.88rem;font-weight:500;color:var(--paper-muted);letter-spacing:0}
+.plan ul{list-style:none;margin:20px 0;padding:20px 0 0;border-top:1px solid var(--paper-line);display:grid;gap:10px}
+.plan li{display:flex;gap:10px;font-size:.89rem;color:#2a3a52}
+.plan li .ico{width:17px;height:17px;color:#0b7ea0;flex:0 0 17px;margin-top:4px}
+.plan li.off{color:#5f6f86}
+.plan li.off .ico{color:#b9c4d1}
+.plan .btn{margin-top:auto}
+.plan .btn-ghost{border-color:#c3cfdd;background:#fff;color:var(--paper-ink)}
+.plan .btn-ghost:hover{border-color:#0b7ea0;background:#f4fafd}
+.plan .btn-primary{background:linear-gradient(135deg,#0b7ea0,#075e79);color:#fff;box-shadow:0 12px 30px -16px rgba(7,94,121,.9)}
+.p-price-note{margin-top:26px;font-size:.86rem;color:var(--paper-muted);text-align:center}
+/* 6 project prices: 1 col phone / 2 cols tablet / 3 cols desktop = two clean rows. */
+.proj{display:grid;gap:1px;background:var(--paper-line);border:1px solid var(--paper-line);border-radius:14px;overflow:hidden;
+  grid-template-columns:1fr;margin-top:34px}
+@media (min-width:560px){ .proj{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:960px){ .proj{grid-template-columns:repeat(3,1fr)} }
+/* `>` : only the six cells, not their .n/.p/.t children — a descendant
+   selector painted the children white and padded them a second time, which
+   was invisible on the white cells but left .free's tinted cell showing the
+   grey grid line behind three floating white boxes. */
+.proj > div{background:#fff;padding:20px}
+.proj .n{font-family:var(--font-head);font-size:1.02rem;font-weight:600;color:var(--paper-ink)}
+.proj .free{background-color:#fff;background-image:linear-gradient(135deg,rgba(34,197,94,.06),transparent)}
+.proj .free .p{color:var(--green)}
+.proj .p{font-family:var(--font-head);font-weight:700;color:#0b7ea0;font-size:1rem;margin:5px 0 6px;font-variant-numeric:tabular-nums}
+.proj .t{font-size:.8rem;color:var(--paper-muted);line-height:1.5}
+
+/* ---------- guarantees ---------- */
+.guar{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:24px}
+.guar .num{font-family:var(--font-head);font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.14em;margin-bottom:12px}
+.guar h3{font-size:1.04rem;margin-bottom:9px}
+.guar p{font-size:.9rem;color:var(--muted)}
+.founder{background:linear-gradient(180deg,var(--panel),#0b1222);border:1px solid var(--line-2);border-radius:var(--radius);
+  padding:clamp(24px,3.4vw,38px);display:grid;gap:22px}
+@media (min-width:820px){.founder{grid-template-columns:auto 1fr;align-items:center;gap:34px}}
+.avatar{width:76px;height:76px;border-radius:20px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:var(--accent-ink);display:grid;place-items:center;font-family:var(--font-head);font-size:1.9rem;font-weight:700;flex:0 0 auto}
+blockquote{margin:0;font-family:var(--font-head);font-size:clamp(1.02rem,1.9vw,1.26rem);line-height:1.5;letter-spacing:-.015em;color:#eef3f8}
+.attrib{margin-top:14px;font-size:.86rem;color:var(--muted)}
+.attrib b{color:var(--text)}
+
+/* ---------- process ---------- */
+.step{position:relative;padding:26px 24px 24px;background:linear-gradient(180deg,var(--panel),#0c1425);
+  border:1px solid var(--line);border-radius:14px}
+.step .n{font-family:var(--font-head);font-size:2.1rem;font-weight:700;color:rgba(0,212,255,.34);line-height:1;margin-bottom:12px}
+.step h3{font-size:1.05rem;margin-bottom:9px}
+.step p{font-size:.89rem;color:var(--muted)}
+.step .when{margin-top:14px;font-size:.76rem;font-weight:600;color:var(--accent);letter-spacing:.02em}
+
+/* ---------- faq ---------- */
+.faq{max-width:840px;margin:0 auto}
+details{border:1px solid var(--line);background:var(--panel);border-radius:13px;margin-bottom:11px;overflow:hidden}
+details[open]{border-color:rgba(0,212,255,.34);background:#101a2e}
+summary{cursor:pointer;list-style:none;padding:19px 22px;display:flex;gap:16px;align-items:center;
+  font-family:var(--font-head);font-weight:600;font-size:1rem;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary .ico{width:19px;height:19px;color:var(--accent);flex:0 0 19px;margin-left:auto;transition:transform .2s ease}
+details[open] summary .ico{transform:rotate(180deg)}
+details .body{padding:0 22px 21px;color:#aebbcb;font-size:.93rem}
+details .body p+p{margin-top:11px}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;gap:24px}
+@media (min-width:940px){.contact-grid{grid-template-columns:1.08fr .92fr;align-items:start}}
+.form-card{background:linear-gradient(180deg,var(--panel),#0c1425);border:1px solid var(--line-2);border-radius:var(--radius);padding:clamp(22px,3vw,32px)}
+.frow{display:grid;gap:14px}
+@media (min-width:620px){.frow.two{grid-template-columns:1fr 1fr}}
+.f{display:grid;gap:7px;margin-bottom:14px}
+.f label{font-size:.83rem;font-weight:600;color:#c9d5e2}
+.f label .req{color:var(--accent)}
+.f input,.f select,.f textarea{
+  background:#0a1120;border:1px solid var(--line-2);border-radius:10px;padding:12px 14px;font-size:.94rem;
+  width:100%;transition:border-color .16s ease,background .16s ease
+}
+.f input::placeholder,.f textarea::placeholder{color:#5f6f86}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--accent);background:#0b1424;outline:none}
+.f textarea{min-height:104px;resize:vertical}
+.consent{display:flex;gap:11px;align-items:flex-start;font-size:.79rem;color:#9dabbd;line-height:1.55;margin:4px 0 20px}
+.consent input{width:24px;height:24px;flex:0 0 24px;margin-top:2px;accent-color:var(--accent)}
+.consent a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.hp{position:absolute!important;left:-9999px!important;opacity:0;pointer-events:none}
+.form-msg{margin-top:14px;font-size:.87rem;padding:13px 15px;border-radius:10px;display:none}
+.form-msg.ok{display:block;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);color:#b6f0cc}
+.form-msg.err{display:block;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.34);color:#f6c2c2}
+.alt{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.alt li{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px 20px;display:flex;gap:15px;align-items:flex-start}
+.alt .ic{width:40px;height:40px;border-radius:11px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.22);
+  display:grid;place-items:center;color:var(--accent);flex:0 0 40px}
+.alt .ic .ico{width:19px;height:19px}
+.alt .k{font-family:var(--font-head);font-weight:600;font-size:.95rem;margin-bottom:3px}
+.alt .v{font-size:.87rem;color:var(--muted)}
+.alt .v a{color:#cfe6f0}
+.alt .v a:hover{color:var(--accent)}
+.mini{font-size:.8rem;color:var(--muted);margin-top:16px;line-height:1.6}
+
+/* ---------- final band ---------- */
+.band{background:linear-gradient(135deg,#062b3a 0%,#0a2540 46%,#08182c 100%);border-block:1px solid rgba(0,212,255,.24);position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 50% 0%,rgba(0,212,255,.18),transparent 68%)}
+.band .wrap{position:relative;z-index:1;text-align:center}
+.band h2{font-size:clamp(1.6rem,3.6vw,2.5rem);margin-bottom:14px}
+.band p{color:#b6cada;max-width:60ch;margin:0 auto 28px}
+.band .hero-cta{justify-content:center;margin-top:0}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink-2);border-top:1px solid var(--line);padding:56px 0 0;font-size:.89rem}
+.fgrid{display:grid;gap:34px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.fgrid h4{font-family:var(--font-head);font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:#7f8fa6;margin-bottom:15px;font-weight:600}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fgrid a{color:#c3ceda}
+.fgrid a:hover{color:var(--accent)}
+.fdesc{color:var(--muted);max-width:34ch;margin-top:14px;font-size:.86rem}
+.fbot{margin-top:44px;padding:20px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 22px;
+  justify-content:space-between;color:#7f8fa6;font-size:.79rem}
+
+/* ---------- sticky mobile bar ---------- */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;gap:9px;padding:11px 14px calc(11px + env(safe-area-inset-bottom));
+  background:rgba(6,11,22,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line-2)}
+.mbar .btn{flex:1;padding:13px 12px;font-size:.86rem}
+@media (max-width:700px){.mbar{display:flex}footer{padding-bottom:82px}body{padding-bottom:0}}
+
+/* ---------- reveal ---------- */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:0;z-index:99;background:var(--accent);color:var(--accent-ink);padding:11px 18px;border-radius:0 0 10px 0;font-weight:600}
+.skip:focus{left:0}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Duta Integra Solutions — services",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "Service",
+        "name": "AI Operations",
+        "description": "Custom AI agents, workflow automation and governance for Malaysian SMEs. Agents are built for one process at a time, with human approval on anything that touches a customer or money.",
+        "provider": {
+          "@type": "Organization",
+          "name": "Duta Integra Solutions"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Malaysia"
+        },
+        "url": "https://dutaintegra.my/ai-operations",
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "MYR",
+          "price": "12000",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "12000",
+            "priceCurrency": "MYR",
+            "unitText": "MONTH"
+          }
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "Service",
+        "name": "Managed IT and Cloud",
+        "description": "Endpoint, network and user support, Microsoft 365 and Google Workspace administration, cloud migration and hosting, monitoring and incident response.",
+        "provider": {
+          "@type": "Organization",
+          "name": "Duta Integra Solutions"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Malaysia"
+        },
+        "url": "https://dutaintegra.my/managed-it",
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "MYR",
+          "price": "2500",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "2500",
+            "priceCurrency": "MYR",
+            "unitText": "MONTH"
+          }
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Service",
+        "name": "Security, Compliance and PDPA",
+        "description": "Security baseline, password and MFA management, tested backups and disaster recovery, and PDPA-aligned data practices including a bilingual privacy notice.",
+        "provider": {
+          "@type": "Organization",
+          "name": "Duta Integra Solutions"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Malaysia"
+        },
+        "url": "https://dutaintegra.my/security-pdpa",
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "MYR",
+          "price": "599"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "Service",
+        "name": "Business Websites and Internal Tools",
+        "description": "SME websites and landing pages with lead capture, booking, quotation and WhatsApp integration, plus small admin dashboards and internal tools.",
+        "provider": {
+          "@type": "Organization",
+          "name": "Duta Integra Solutions"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Malaysia"
+        },
+        "url": "https://dutaintegra.my/websites",
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "MYR",
+          "price": "2500"
+        }
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does this actually cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Managed IT starts at RM 799/month for up to 5 users and RM 2,500/month Foundation for up to 20 users. Projects start at RM 2,500 (AI integration), RM 4,000 (cloud migration) and RM 5,000 (process automation). PDPA Starter Pack fixed prices: Essential RM 599, Complete RM 1,999 and Sustained RM 3,999. The PDPA gap check is free. Your exact figure comes in the written proposal — fixed, with the scope spelled out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Am I signing into a long contract?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Retainers are month-to-month and you can stop whenever you want. Project work is priced per engagement with a fixed scope, so there is no rolling commitment after delivery either."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "We already have an internal IT person.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Keep them. We typically take over the parts that eat their week — monitoring, patching, backups, security and vendor chasing — and act as their escalation layer when something is beyond one pair of hands. The result is normally that your internal IT person gets to work on projects instead of tickets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will migration or new systems disrupt our daily work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cutovers are scheduled outside your business hours, we agree a rollback position before we touch anything, and you get weekly check-ins during delivery so there are no surprises on Monday morning."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you handle our data, and PDPA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PDPA compliance is one of our five services and we hold ourselves to it. We work inside accounts and systems you own, we take the minimum access needed to do the job, and we document what we touched. The free gap check identifies gaps in your privacy notice and consent capture. The Starter Pack from RM 599 helps address these, including a notice in Bahasa Malaysia and English."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "We're curious about AI, but I don't think we're ready.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You do not need an AI strategy to start, and not yet is a legitimate answer. Most clients begin with either the IT audit or one specific automation — an invoice workflow, a customer enquiry chatbot, a reporting job someone does every Friday. If AI is the wrong tool for your problem, we will say so."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens after I submit the form?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You get a reply within one business day, from a person, in plain language. We will ask a couple of questions to understand your setup, then book a short call or come back with the audit scope. If we are not the right fit, we will tell you early rather than burn your time."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="skipLink">Skip to content</a>
+
+<!-- ===== inline icon sprite ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13l1-8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5.2 5.2L20 6.8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.5 7.4L3.5 20.5l1.6-4.4A8.4 8.4 0 1 1 20.5 11.6Z"/><path d="M9 8.6c.3-.6.6-.6.9-.6h.6c.2 0 .5 0 .7.6l.8 1.8c.1.3 0 .3-.1.6l-.5.7c-.2.2-.2.4 0 .7.4.7 1.1 1.4 1.9 1.8.3.1.5.1.7 0l.7-.7c.2-.2.4-.2.6-.1l1.7.8c.6.3.6.6.6.9 0 .2-.1 1.4-1.4 1.6-1.4.2-3.1-.7-4.6-2.2-1.5-1.5-2.4-3.2-2.2-4.6.1-.6.3-1 .5-1.3Z"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7.5" y="7.5" width="9" height="9" rx="2"/><path d="M10.5 3.5v4M13.5 3.5v4M10.5 16.5v4M13.5 16.5v4M3.5 10.5h4M3.5 13.5h4M16.5 10.5h4M16.5 13.5h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 5 5.6v5.3c0 4.4 3 8.3 7 10.3 4-2 7-5.9 7-10.3V5.6l-7-2.8Z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 6.6 9.6 4.5 4.5 0 0 0 7 18.5Z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.6 7.5l2 1.2M17.4 15.3l2 1.2M4.6 16.5l2-1.2M17.4 8.7l2-1.2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16.5v-4M12.5 16.5v-8M17 16.5v-5.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.2 3.6h3l1.5 3.8-2 1.4a11.5 11.5 0 0 0 5.5 5.5l1.4-2 3.8 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.8a2 2 0 0 1 2-2.2Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="2.4"/><path d="m4 7 8 5.6L20 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.9 12 21.5 12 21.5Z"/><circle cx="12" cy="10.8" r="2.4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.8" y="10.4" width="14.4" height="9.8" rx="2.2"/><path d="M8.4 10.4V7.8a3.6 3.6 0 0 1 7.2 0v2.6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V3.6M5.5 4.4h11l-1.6 4 1.6 4h-11"/></symbol>
+  <symbol id="i-burger" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5 3.5 10.2l6.6 2.7 2.7 6.6 7.7-16Z"/><path d="m10.1 12.9 4.3-4.3"/></symbol>
+</svg>
+
+<!-- ===== announcement ===== -->
+<div class="announce">
+  <div class="wrap">
+    <svg class="ico" style="width:15px;height:15px;color:var(--accent)" aria-hidden="true"><use href="#i-bolt"/></svg>
+    <span data-i18n="ann"><b>Free IT &amp; AI audit.</b> Fixed-price proposal in 3 working days. Month-to-month — no lock-in.</span>
+    <a href="#audit" data-i18n="annLink">Start here</a>
+  </div>
+</div>
+
+<!-- ===== header ===== -->
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+      Duta Integra
+    </a>
+    <nav class="nav" aria-label="Main" data-i18n="ariaMain" data-i18n-attr="aria-label">
+      <div class="nav-group">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" data-i18n="navServices">Services</button>
+        <div class="nav-panel">
+          <a href="/ai-operations">AI Operations<span class="np-d" data-i18n="navAiOpsD">Agents that remove manual work</span></a>
+          <a href="/managed-it">Managed IT &amp; Cloud<span class="np-d" data-i18n="navMitD">The reliable base underneath</span></a>
+          <a href="/security-pdpa">Security &amp; PDPA<span class="np-d" data-i18n="navSecD">Risk, downtime and data</span></a>
+          <a href="/websites">Websites &amp; Tools<span class="np-d" data-i18n="navWebD">Start small, then grow</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" data-i18n="navProducts">Products</button>
+        <div class="nav-panel">
+          <span class="np-t" data-i18n="navBuiltByUs">Built by us</span>
+          <a href="https://agmx.dutaintegra.my" target="_blank" rel="noopener noreferrer">AGMX<span class="np-d" data-i18n="navAgmxD">Cooperative AGM governance by Duta Integra</span></a>
+          <a href="#products">Duta Connect<span class="np-d" data-i18n="navDcD">In development — shipping software</span></a>
+        </div>
+      </div>
+      <a href="#pricing" data-i18n="navPricing">Pricing</a>
+      <a href="#why" data-i18n="navWhy">Why us</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
+      <div class="nav-group">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" data-i18n="navRes">Free</button>
+        <div class="nav-panel">
+          <a href="/pdpa-checklist" data-i18n="navChecklist">PDPA checklist</a>
+          <a href="#health-check" data-i18n="navHealth">AI health check</a>
+          <a href="/operations-demo" data-i18n="navOpsDemo">Operations demo</a>
+          <a href="/client-portal" data-i18n="navPortal">Client portal</a>
+        </div>
+      </div>
+    </nav>
+    <div class="hdr-cta">
+      <div class="lang" role="group" aria-label="Language" data-i18n="ariaLang" data-i18n-attr="aria-label">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="bm" aria-pressed="false">BM</button>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="https://wa.me/601154034051?text=Hi%20Duta%20Integra!%20I%27d%20like%20to%20ask%20about%20managed%20IT%20and%20automation." target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp
+      </a>
+      <a class="btn btn-primary btn-sm" href="#audit" data-i18n="navCta">Free IT audit</a>
+    </div>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu" data-i18n="ariaBurger" data-i18n-attr="aria-label">
+      <svg class="ico" aria-hidden="true"><use href="#i-burger"/></svg>
+    </button>
+  </div>
+  <div class="mnav" id="mnav">
+    <div class="wrap">
+      <ul>
+        <li class="mgroup" data-i18n="navServices">Services</li>
+        <li><a href="/ai-operations">AI Operations</a></li>
+        <li><a href="/managed-it">Managed IT &amp; Cloud</a></li>
+        <li><a href="/security-pdpa">Security &amp; PDPA</a></li>
+        <li><a href="/websites">Websites &amp; Tools</a></li>
+        <li class="mgroup" data-i18n="navProducts">Products</li>
+        <li><a href="https://agmx.dutaintegra.my" target="_blank" rel="noopener noreferrer">AGMX</a></li>
+        <li><a href="#products">Duta Connect</a></li>
+        <li class="mgroup" data-i18n="navRes">Free</li>
+        <li><a href="/pdpa-checklist" data-i18n="navChecklist">PDPA checklist</a></li>
+        <li><a href="#health-check" data-i18n="navHealth">AI health check</a></li>
+        <li><a href="/operations-demo" data-i18n="navOpsDemo">Operations demo</a></li>
+        <li><a href="/client-portal" data-i18n="navPortal">Client portal</a></li>
+        <li><a href="#pricing" data-i18n="navPricing">Pricing</a></li>
+        <li><a href="#why" data-i18n="navWhy">Why us</a></li>
+        <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
+        <li><a href="#audit" data-i18n="navCta">Free IT audit</a></li>
+      </ul>
+      <div class="lang mobile-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="bm" aria-pressed="false">BM</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="pill">
+        <span class="dot"></span>
+        <span data-i18n="pill">The AI operations partner for Malaysian SMEs · Cyberjaya</span>
+      </div>
+
+      <h1>
+        <span data-i18n="h1a">Run your SME on secure systems</span><br>
+        <span class="hl" data-i18n="h1b">and AI-powered operations.</span>
+      </h1>
+
+      <p class="hero-sub" data-i18n="sub">
+        We manage your IT, security, cloud and automation — then add AI agents where they save the most time.
+        Start with a free audit. <b>Retainers from RM 2,500/month, month-to-month.</b>
+      </p>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#audit">
+          <span data-i18n="ctaMain">Book my free IT &amp; AI audit</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="btn btn-wa" href="https://wa.me/601154034051?text=Hi%20Duta%20Integra!%20I%27d%20like%20a%20free%20IT%20and%20AI%20audit%20for%20my%20company." target="_blank" rel="noopener">
+          <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span data-i18n="ctaWa">WhatsApp us now</span>
+        </a>
+      </div>
+      <p class="hero-note" data-i18n="note">No obligation. No sales pressure. We reply within one business day.</p>
+
+      <ul class="hero-assure">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="a1">Fixed-price proposal in 3 working days — or we tell you why not</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="a2">Cancel any month. No lock-in contracts, no exit fees</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="a3">If the audit finds nothing worth fixing, we'll say so</span></li>
+      </ul>
+
+      <!-- Free resource strip — fills the hero's spare height with a second, genuinely useful offer -->
+      <a class="hero-free" href="/pdpa-checklist">
+        <span class="ff-tag" data-i18n="ffTag">Free · No signup</span>
+        <span class="ff-h" data-i18n="ffH">Is your privacy notice actually compliant?</span>
+        <span class="ff-p" data-i18n="ffP">Section 7(3) of the PDPA requires it in <strong>Bahasa Malaysia and English</strong>. Most Malaysian SME notices are English-only. Check yours in five minutes against our free checklist.</span>
+        <span class="ff-l"><span data-i18n="ffL">Open the free PDPA checklist</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+
+    <!-- ===== interactive estimator ===== -->
+    <div class="calc" id="calculator">
+      <div class="calc-head">
+        <span class="live"><i></i><span data-i18n="live">Live estimate</span></span>
+      </div>
+      <h2 data-i18n="calcH2">What is manual work costing you?</h2>
+      <p class="calc-sub" data-i18n="calcSub">Most SMEs we audit are losing 20–30% of admin hours to work software can do. Move the sliders to see your number.</p>
+
+      <div class="field">
+        <label for="rStaff"><span data-i18n="lblStaff">Staff doing repetitive admin</span> <span class="val" id="vStaff">8 people</span></label>
+        <input type="range" id="rStaff" min="1" max="50" value="8" step="1">
+        <div class="range-ends"><span>1</span><span>50</span></div>
+      </div>
+
+      <div class="field">
+        <label for="rHours"><span data-i18n="lblHours">Hours each loses per week</span> <span class="val" id="vHours">8 hrs</span></label>
+        <input type="range" id="rHours" min="1" max="30" value="8" step="1">
+        <div class="range-ends"><span>1</span><span>30</span></div>
+        <p class="calc-help" data-i18n="hoursHelp">This means repetitive, avoidable work for one person each week — not total hours worked or a judgment about performance.</p>
+      </div>
+
+      <div class="field">
+        <label for="rSalary"><span data-i18n="lblSalary">Average monthly salary</span> <span class="val" id="vSalary">RM 3,200</span></label>
+        <input type="range" id="rSalary" min="1500" max="15000" value="3200" step="100">
+        <div class="range-ends"><span>RM 1,500</span><span>RM 15,000</span></div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="k" data-i18n="calcK">Cost of repetitive work, per year</div>
+        <div class="big"><span>RM</span> <span id="outYear">61,392</span></div>
+        <div class="per"><span id="outMonth">RM 5,116</span> <span data-i18n="perMonth">per month</span> · <span id="outHours">277</span> <span data-i18n="perHours">hours lost monthly</span></div>
+      </div>
+
+      <div class="split">
+        <div>
+          <div class="n">RM <span id="outRecover">3,070</span></div>
+          <div class="l" data-i18n="splitL1">Realistically recoverable per month (60% of hours)</div>
+        </div>
+        <div>
+          <div class="n">RM 2,500 <span style="font-size:.78rem;color:#93a1b6" data-i18n="perMo">/mo</span></div>
+          <div class="l" data-i18n="splitL2">Foundation retainer, all-in — compare it against what you recover</div>
+        </div>
+      </div>
+
+      <div class="calc-cta">
+        <a class="btn btn-wa btn-block" id="waCalc" href="#" target="_blank" rel="noopener">
+          <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span data-i18n="waCalcBtn">Send me this breakdown on WhatsApp</span>
+        </a>
+        <a class="btn btn-ghost btn-block" id="toForm" href="#audit">
+          <span data-i18n="calcForm">Or request the free audit instead</span>
+        </a>
+      </div>
+      <p class="calc-foot" data-i18n="calcFoot">
+        Estimate only. Assumes 173 working hours per person per month and that roughly 60% of the repeated
+        hours can be automated. The free audit replaces this with your real numbers — and tells you if the
+        answer is "don't automate this yet".
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AI BUSINESS HEALTH CHECK ===== -->
+<section class="sec health" id="health-check">
+  <div class="wrap health-grid">
+    <div class="health-copy rv">
+      <p class="eyebrow" data-i18n="healthEyebrow">AI business health check</p>
+      <h2 class="h2" data-i18n="healthH2">Give us a company name and website. Get a prioritised starting point.</h2>
+      <p class="lede" data-i18n="healthLede">Our AI reviews the public website, identifies visible sales, marketing, IT and PDPA signals, and maps them to the service most likely to help. You only answer the questions a public website cannot answer.</p>
+      <ul class="health-points">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="healthP1">Public evidence first: pages, forms, calls to action and published policies.</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="healthP2">Recommendations explain what was found, what is uncertain, and what to fix first.</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="healthP3">No passwords, customer records or system access required. Results are an informed starting point, not a compliance certification.</span></li>
+      </ul>
+    </div>
+    <div class="health-card rv">
+      <h3 data-i18n="healthFormH">Start the scan</h3>
+      <p class="hint" data-i18n="healthFormHint">Company name and website are enough to begin. The registration number helps disambiguate similar businesses.</p>
+      <form class="health-form" id="healthForm" novalidate>
+        <div class="f"><label for="healthCompany" data-i18n="healthCompany">Company name</label><input id="healthCompany" name="company" autocomplete="organization" required placeholder="e.g. Contoh Sdn Bhd" data-i18n="healthCompanyPh" data-i18n-attr="placeholder"></div>
+        <div class="f"><label for="healthReg" data-i18n="healthReg">Company / SSM number (optional)</label><input id="healthReg" name="registrationNumber" inputmode="text" placeholder="e.g. 202503195000" data-i18n="healthRegPh" data-i18n-attr="placeholder"></div>
+        <div class="f"><label for="healthWebsite" data-i18n="healthWebsite">Company website</label><input id="healthWebsite" name="website" type="url" inputmode="url" placeholder="https://example.com" required data-i18n="healthWebsitePh" data-i18n-attr="placeholder"></div>
+        <fieldset class="health-checks">
+          <legend class="sr" data-i18n="healthSignals">What should we pay extra attention to?</legend>
+          <label><input type="checkbox" name="signals" value="sales-marketing"><span data-i18n="healthSignalSales">Sales and marketing follow-up</span></label>
+          <label><input type="checkbox" name="signals" value="manual-work"><span data-i18n="healthSignalManual">Repetitive work and automation opportunities</span></label>
+          <label><input type="checkbox" name="signals" value="pdpa"><span data-i18n="healthSignalPdpa">PDPA, privacy notice and consent gaps</span></label>
+          <label><input type="checkbox" name="signals" value="it-security"><span data-i18n="healthSignalIt">IT reliability, security and backup concerns</span></label>
+        </fieldset>
+        <button class="health-submit" type="submit" data-i18n="healthSubmit">Run my AI health check</button>
+        <p class="health-status" id="healthStatus" role="status" aria-live="polite"></p>
+        <div class="health-result" id="healthResult" role="region" aria-live="polite" aria-label="AI health check result" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST STRIP ===== -->
+<section class="strip">
+  <div class="wrap">
+    <ul>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg><span data-i18n="trust1">100% Malaysian-owned · Cyberjaya</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="trust3">Operating since 2023 · support 9am–6pm MYT</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="trust2">Month-to-month, no lock-in</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="trust4">PDPA-aware by default</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg><span data-i18n="trust6">In-house products, not resold</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== PROBLEM ===== -->
+<section class="sec" id="problem">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow" data-i18n="prbEyebrow">The situation most SMEs are in</p>
+      <h2 class="h2" data-i18n="prbH2">Still chasing IT issues, manual approvals and repeated admin work?</h2>
+      <p class="lede" data-i18n="prbLede">None of this is dramatic. It is just four things quietly draining the week, every week, in
+        almost every business we audit.</p>
+    </div>
+
+    <div class="grid g-4 rv" style="margin-top:34px">
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></div>
+        <h3 data-i18n="prb1T">Support that never arrives</h3>
+        <p class="d" data-i18n="prb1D">Problems wait in a WhatsApp thread until they become downtime. Nobody owns the queue, so nobody can promise you a time.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg></div>
+        <h3 data-i18n="prb2T">Systems that don't talk</h3>
+        <p class="d" data-i18n="prb2D">Enquiries in WhatsApp, orders in one place, stock in a spreadsheet and accounts in another. The same data gets retyped four times.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3 data-i18n="prb3T">Risk nobody has measured</h3>
+        <p class="d" data-i18n="prb3D">Shared passwords, backups that were never tested, an English-only privacy notice. Nothing breaks the day you do it — it breaks the day someone else finds it.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></div>
+        <h3 data-i18n="prb4T">Manual work that scales badly</h3>
+        <p class="d" data-i18n="prb4D">The same approvals, quotes and reports done by hand every week. It works at eight staff. It does not work at eighteen.</p>
+      </div>
+    </div>
+
+    <p class="mini rv" style="text-align:center;color:#8b9aae;margin-top:26px">
+      <span data-i18n="prbFoot">The free audit tells you which of these is worth fixing first — and which is not worth spending money on.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ===== SERVICES — four pillars ===== -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow" data-i18n="svcEyebrow">What we do</p>
+      <h2 class="h2" data-i18n="svcH2">Four services. One accountable team. One path.</h2>
+      <p class="lede" data-i18n="svcLede">Most SMEs juggle an IT guy, a web agency, and a "cloud consultant" who never answers.
+        We cover the whole stack under one roof — and each service is a step on the same path: website, managed IT, automation, AI agents.
+        Every price is a real starting point, not a "request a quote".</p>
+    </div>
+
+    <div class="grid g-2 rv" style="margin-top:36px">
+      <article class="card rv" id="pillar-ai">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></div>
+        <h3 data-i18n="svc1T">AI Operations</h3>
+        <p class="d" data-i18n="svc1D">We automate the specific tasks your team repeats every week, then add AI agents where the time saving is real — with human approval on anything customer-facing.</p>
+        <ul class="tick">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc1b1">Agents for sales, support, HR, finance and reporting</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc1b2">CRM, WhatsApp, email and spreadsheet automation</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc1b3">Governance, access control and audit trails</span></li>
+        </ul>
+        <div class="meta">
+          <span class="from" data-i18n="svc1From">Managed IT from RM 799/mo</span>
+          <span class="scope" data-i18n="svc1Scope">The premium tier</span>
+        </div>
+        <a class="btn btn-ghost btn-block" href="/ai-operations" style="margin-top:14px"><span data-i18n="svc1Cta">Explore AI Operations</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+
+      <article class="card rv" id="pillar-it">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg></div>
+        <h3 data-i18n="svc2T">Managed IT &amp; Cloud</h3>
+        <p class="d" data-i18n="svc2D">The dependable base everything else sits on: endpoints, networks, user support, cloud, backups and monitoring — one team, one number to call.</p>
+        <ul class="tick">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc2b1">Helpdesk for your team, remote first</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc2b2">Microsoft 365 / Google Workspace administration</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc2b3">Cloud migration, hosting, backups &amp; scaling</span></li>
+        </ul>
+        <div class="meta">
+          <span class="from" data-i18n="svc2From">Foundation RM 2,500/mo</span>
+          <span class="scope" data-i18n="svc2Scope">Up to 20 users</span>
+        </div>
+        <a class="btn btn-ghost btn-block" href="/managed-it" style="margin-top:14px"><span data-i18n="svc2Cta">Explore Managed IT &amp; Cloud</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+
+      <article class="card rv" id="pillar-sec">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3 data-i18n="svc3T">Security, Compliance &amp; PDPA</h3>
+        <p class="d" data-i18n="svc3D">Know what personal data you hold, where it lives, and what to do when something goes wrong. Downtime and data loss are business risks, not IT trivia.</p>
+        <ul class="tick">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc3b1">Free gap check: where you stand today</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc3b2">Privacy notice in BM and English, consent wording</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc3b3">Tested backups and incident-response planning</span></li>
+        </ul>
+        <div class="meta">
+          <span class="from" data-i18n="svc3From">Gap check free</span>
+          <span class="scope" data-i18n="svc3Scope">Starter Pack from RM 599 fixed</span>
+        </div>
+        <a class="btn btn-ghost btn-block" href="/security-pdpa" style="margin-top:14px"><span data-i18n="svc3Cta">Explore Security &amp; PDPA</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+
+      <article class="card rv" id="pillar-web">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-cloud"/></svg></div>
+        <h3 data-i18n="svc4T">Business Websites &amp; Tools</h3>
+        <p class="d" data-i18n="svc4D">Start with something small and useful: a site that captures enquiries, books appointments and quotes properly — then grow into automation and AI.</p>
+        <ul class="tick">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc4b1">SME websites, landing pages and quoting</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc4b2">Booking, lead capture and WhatsApp integration</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc4b3">Admin dashboards and small internal tools</span></li>
+        </ul>
+        <div class="meta">
+          <span class="from" data-i18n="svc4From">Projects from RM 2,500</span>
+          <span class="scope" data-i18n="svc4Scope">One-off fixed price</span>
+        </div>
+        <a class="btn btn-ghost btn-block" href="/websites" style="margin-top:14px"><span data-i18n="svc4Cta">Explore Websites &amp; Tools</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+
+    <p class="mini rv" style="text-align:center;color:#8b9aae">
+      <span data-i18n="biDash">Business Intelligence dashboards</span> <span class="badge-soon" data-i18n="biSoon">Launching next</span> &nbsp;·&nbsp;
+      <a class="link-accent" href="https://wa.me/601154034051?text=Please%20notify%20me%20when%20your%20Business%20Intelligence%20dashboards%20launch." target="_blank" rel="noopener" data-i18n="biTell">Tell me when it's ready →</a>
+    </p>
+  </div>
+</section>
+<!-- ===== PROCESS ===== -->
+<section class="sec" style="background:var(--ink-2);border-block:1px solid var(--line)" id="process">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow" data-i18n="prcEyebrow">How it works</p>
+      <h2 class="h2" data-i18n="prcH2">Website, managed IT, automation, AI agents. Four steps, and you can stop after step two.</h2>
+      <p class="lede" data-i18n="prcLede">The first two steps are free and non-committal. Plenty of businesses take the audit and
+        the proposal, then decide to wait a quarter. That's a fine outcome.</p>
+    </div>
+
+    <div class="grid g-4 rv" style="margin-top:36px">
+      <div class="step">
+        <div class="n">1</div>
+        <h3 data-i18n="st1h">Audit your systems and workflows</h3>
+        <p data-i18n="st1p">We look at your setup or your workflows and tell you what we'd fix first, and roughly what it costs. No obligation.</p>
+        <div class="when" data-i18n="st1w">Within a few days of first contact</div>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3 data-i18n="st2h">Fixed-price proposal</h3>
+        <p data-i18n="st2p">Scope, timeline and price in writing. You'll also get what we'd deliberately leave alone for now.</p>
+        <div class="when" data-i18n="st2w">3 working days</div>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3 data-i18n="st3h">Stabilise, then automate</h3>
+        <p data-i18n="st3p">IT, security, cloud and backups first, then the repetitive work. We execute with weekly check-ins, work that respects your business hours, and no jargon in the updates.</p>
+        <div class="when" data-i18n="st3w">Base first, leverage second</div>
+      </div>
+      <div class="step">
+        <div class="n">4</div>
+        <h3 data-i18n="st4h">AI agents, governed</h3>
+        <p data-i18n="st4p">Agents with approval steps, monitoring and a named owner. If something we built stops working, fixing it is our job — not your discovery.</p>
+        <div class="when" data-i18n="st4w">Month-to-month, cancel anytime</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROOF — products + illustrative scenarios ===== -->
+<section class="sec" id="products">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow" data-i18n="pfEyebrow">Proof of capability</p>
+      <h2 class="h2" data-i18n="pfH2">We build our own products, not just other people's projects.</h2>
+      <p class="lede" data-i18n="pfLede">Two things in development, built by the same team that would run yours. One is live to look at today;
+        the other is still being built, and we would rather say so than pretend it is finished.</p>
+    </div>
+
+    <div class="grid g-2 rv" style="margin-top:36px">
+      <div class="card" id="product-agmx">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3 data-i18n="pfAgmxT">AGMX — AGM governance platform</h3>
+        <p class="d" data-i18n="pfAgmxD">AI-assisted AGM workflows for Malaysian cooperatives: notice preparation, quorum tracking, resolutions and minutes, with AI agents handling the paperwork and humans approving what goes out.</p>
+        <div class="meta" style="margin-top:16px">
+          <span class="from" data-i18n="pfAgmxStatus">Live preview</span>
+          <span class="scope" data-i18n="pfAgmxScope">You can open it now</span>
+        </div>
+        <a class="btn btn-ghost btn-block" href="https://agmx.dutaintegra.my" target="_blank" rel="noopener noreferrer" style="margin-top:14px"><span data-i18n="pfAgmxCta">Open AGMX</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="card" id="product-dutaconnect">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg></div>
+        <h3 data-i18n="pfDcT">Duta Connect — shipping software for Malaysian sellers</h3>
+        <p class="d" data-i18n="pfDcD">Every order from Shopee, Lazada, TikTok Shop and a webstore on one screen, with courier rates compared before you print the airway bill, and customer updates in BM or English.</p>
+        <div class="meta" style="margin-top:16px">
+          <span class="from" data-i18n="pfDcStatus">In development</span>
+          <span class="scope" data-i18n="pfDcScope">Not available to buy yet</span>
+        </div>
+        <p class="note" style="margin-top:12px" data-i18n="pfDcNote">We are building this now. There is no trial to sign up for and no price to pay, because it is not finished. If it is useful to you, tell us and we will involve you in the pilot.</p>
+        <a class="btn btn-ghost btn-block" href="https://wa.me/601154034051?text=Hi%20Duta%20Integra!%20I%27m%20a%20seller%20and%20I%27d%20like%20to%20know%20more%20about%20Duta%20Connect." target="_blank" rel="noopener" style="margin-top:14px"><span data-i18n="pfDcCta">Tell me when it's ready</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+
+    <div class="rv" style="margin-top:44px">
+      <p class="eyebrow" data-i18n="pfScnEyebrow">Illustrative examples</p>
+      <h2 class="h2" data-i18n="pfScnH2">Before and after</h2>
+      <p class="lede" data-i18n="pfScnLede">Two scenarios we build for in proposals. They are illustrations, not client results, and we make
+        no measured performance claims about them.</p>
+    </div>
+
+    <div class="grid g-2 rv" style="margin-top:26px">
+      <div class="card">
+        <span class="badge-soon" data-i18n="pfScn1Tag">Illustration 1</span>
+        <h3 style="margin-top:12px" data-i18n="pfScn1T">Pre-order enquiries on WhatsApp</h3>
+        <div class="grid g-2" style="margin-top:14px;gap:12px">
+          <div>
+            <div class="lbl" data-i18n="beforeLbl">Before</div>
+            <p class="d" data-i18n="pfScn1B">Enquiries arrive, someone copies them into a spreadsheet to check stock, then writes each reply by hand.</p>
+          </div>
+          <div>
+            <div class="lbl" style="color:var(--accent)" data-i18n="afterLbl">After</div>
+            <p class="d" data-i18n="pfScn1A">An agent checks stock and price from your own systems, drafts the reply and the quotation, and a person approves before it is sent.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge-soon" data-i18n="pfScn2Tag">Illustration 2</span>
+        <h3 style="margin-top:12px" data-i18n="pfScn2T">The Friday report</h3>
+        <div class="grid g-2" style="margin-top:14px;gap:12px">
+          <div>
+            <div class="lbl" data-i18n="beforeLbl">Before</div>
+            <p class="d" data-i18n="pfScn2B">One person merges four spreadsheets every Friday, cross-checks the numbers by hand, then emails the result.</p>
+          </div>
+          <div>
+            <div class="lbl" style="color:var(--accent)" data-i18n="afterLbl">After</div>
+            <p class="d" data-i18n="pfScn2A">A scheduled agent collects the data overnight, flags anything that does not match, and drafts the summary for a manager to approve.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING (light band) ===== -->
+<section class="sec paper" id="pricing">
+  <div class="wrap">
+    <div class="center rv">
+      <p class="eyebrow" data-i18n="prEyebrow">Pricing</p>
+      <h2 class="h2" data-i18n="prH2">The price is on the page. That's deliberate.</h2>
+      <p class="lede" data-i18n="prLede">"Contact us for pricing" wastes your time and ours. Here's what a retainer costs, what a
+        project costs to start, and where to begin. Your exact quote comes in writing within 3 working days.</p>
+    </div>
+
+    <div class="grid g-3 rv" style="margin-top:40px">
+      <div class="plan">
+        <h3 data-i18n="pr1T">Starter</h3>
+        <p class="who" data-i18n="pr1Who">Small teams getting IT properly handled for the first time.</p>
+        <div class="price">RM 799<small data-i18n="prMonth"> /month</small></div>
+        <ul>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr1b1">Up to 5 users supported</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr1b2">Remote helpdesk, business hours</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr1b3">Monthly system health check</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr1b4">Antivirus &amp; endpoint protection</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr1b5">Email &amp; network monitoring</span></li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="#audit" data-i18n="prBtn">Start with a free audit</a>
+      </div>
+
+      <div class="plan best">
+        <span class="tag" data-i18n="prTag">Recommended</span>
+        <h3 data-i18n="pr2T">Foundation</h3>
+        <p class="who" data-i18n="pr2Who">Growing SMEs that can't afford to lose a day to downtime.</p>
+        <div class="price">RM 2,500<small data-i18n="prMonth"> /month</small></div>
+        <ul>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr2b1">Up to 20 users supported</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr2b2">Remote helpdesk, extended hours</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr2b3">24/7 monitoring &amp; alerts</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr2b4">Cloud backup &amp; disaster recovery</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr2b5">Monthly performance reports</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr2b6">Dedicated account manager &amp; PDPA support</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr2b7">One small automation win per quarter (scoped, fixed)</span></li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="#audit" data-i18n="prBtn">Start with a free audit</a>
+      </div>
+
+      <div class="plan">
+        <h3 data-i18n="pr3T">Enterprise</h3>
+        <p class="who" data-i18n="pr3Who">Larger or multi-branch operations with real compliance needs.</p>
+        <div class="price" style="font-size:1.55rem" data-i18n="prCustom">Custom</div>
+        <ul>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr3b1">Unlimited users</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr3b2">24/7 helpdesk &amp; on-site support</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr3b3">Full network &amp; server management</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr3b4">PDPA &amp; compliance full audit</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr3b5">Custom SLA &amp; priority response</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pr3b6">Quarterly business IT reviews</span></li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="#audit" data-i18n="pr3Btn">Request a scoped quote</a>
+      </div>
+    </div>
+
+    <p class="p-price-note rv" data-i18n="prNote">
+      Every plan includes the free initial IT audit. Contracts are month-to-month — cancel whenever you like.
+    </p>
+
+    <div class="proj rv">
+      <div><div class="n" data-i18n="pjN1">AI Chatbot</div><div class="p" data-i18n="pjP1">From RM 3,500</div><div class="t" data-i18n="pjT1">Trained on your data, for your site, WhatsApp or internal use.</div></div>
+      <div><div class="n" data-i18n="pjN2">Process Automation</div><div class="p" data-i18n="pjP2">From RM 5,000</div><div class="t" data-i18n="pjT2">Data entry, approvals, reporting — the weekly grind, removed.</div></div>
+      <div><div class="n" data-i18n="pjN3">ML Model</div><div class="p" data-i18n="pjP3">From RM 8,000</div><div class="t" data-i18n="pjT3">Prediction, classification or recommendation built on your own data.</div></div>
+      <div><div class="n" data-i18n="pjN4">AI Integration</div><div class="p" data-i18n="pjP4">From RM 2,500</div><div class="t" data-i18n="pjT4">Wire AI into the systems you already run. The usual starting point.</div></div>
+      <div><div class="n" data-i18n="pjN5">Cloud Migration</div><div class="p" data-i18n="pjP5">From RM 4,000</div><div class="t" data-i18n="pjT5">Planning, execution and post-migration support included.</div></div>
+      <div class="free"><div class="n" data-i18n="pjN6">PDPA Gap Check</div><div class="p" data-i18n="pjP6">Free</div><div class="t" data-i18n="pjT6">Where your privacy notice and consent capture fall short — written summary, no charge.</div></div>
+    </div>
+
+    <div class="center rv" style="margin-top:34px">
+      <a class="btn btn-primary" href="#audit"><span data-i18n="prCta">Get my exact price</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US / GUARANTEES ===== -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow" data-i18n="whyEyebrow">Why us</p>
+      <h2 class="h2" data-i18n="whyH2">Four promises you can hold us to.</h2>
+      <p class="lede" data-i18n="whyLede">We're building this on trust we can earn, not logos we can borrow. You've probably been
+        burned before: a long contract, an invoice nobody explained, a vendor who vanished after go-live.
+        So here are four commitments instead — each one something you can check.</p>
+    </div>
+
+    <div class="grid g-2 rv" style="margin-top:36px">
+      <div class="guar">
+        <div class="num">01</div>
+        <h3 data-i18n="g1h">A real price, in writing, in 3 working days</h3>
+        <p data-i18n="g1p">You get a fixed scope and a fixed figure. If we can't hold the price, we say so before we start — not on the invoice.</p>
+      </div>
+      <div class="guar">
+        <div class="num">02</div>
+        <h3 data-i18n="g2h">Month-to-month. Cancel any month.</h3>
+        <p data-i18n="g2p">No lock-in, no notice period traps, no exit fees. We keep your business by being useful, not by making you leave-proof.</p>
+      </div>
+      <div class="guar">
+        <div class="num">03</div>
+        <h3 data-i18n="g3h">We'll tell you if you don't need us</h3>
+        <p data-i18n="g3p">If the audit shows your setup is sound, you'll get that in writing plus a checklist to keep it that way. We'd rather be trusted than paid once.</p>
+      </div>
+      <div class="guar">
+        <div class="num">04</div>
+        <h3 data-i18n="g4h">The person who scoped it is there when it ships</h3>
+        <p data-i18n="g4p">Cyberjaya-based, Malaysian-owned, support 9am–6pm MYT. No offshore queue, no account manager who's never seen your network.</p>
+      </div>
+    </div>
+
+    <div class="founder rv" style="margin-top:26px">
+      <div class="avatar" aria-hidden="true">S</div>
+      <div>
+        <blockquote data-i18n="fQuote">"I spent years watching capable Malaysian businesses lose time and money to technology chosen
+          for them rather than with them. So we built the partner we wished existed — one that explains the
+          trade-offs, rightsizes the solution, and stays accountable after go-live."</blockquote>
+        <p class="attrib" data-i18n="fAttrib"><b>Shamel</b> — Founder &amp; CEO, Duta Integra Solutions</p>
+      </div>
+    </div>
+
+    <div class="card" id="projects" style="margin-top:32px">
+      <p class="eyebrow" data-i18n="workEyebrow">Ongoing projects</p>
+      <h3 data-i18n="workTitle">See what we're building.</h3>
+      <p class="d" data-i18n="workDesc">AGMX, our cooperative AGM platform. Follow the current preview and our published progress updates.</p>
+      <div class="project-links">
+        <a class="btn btn-ghost" href="https://agmx.dutaintegra.my" target="_blank" rel="noopener noreferrer">AGMX ↗</a>
+          <a class="btn btn-primary" href="/#projects" data-i18n="navProjects">Project progress</a>
+      </div>
+    </div>
+
+    <!--
+      ==========================================================
+      TESTIMONIALS / CASE STUDIES — deliberately empty.
+      Do NOT ship invented client quotes or made-up metrics;
+      for a company selling PDPA compliance it's a credibility
+      and legal risk. When you have 2 real quotes, uncomment
+      and fill this in. Interview template + what to ask for:
+      see CONVERSION-NOTES.md
+      ==========================================================
+      <div class="grid g-3 rv" style="margin-top:26px">
+        <figure class="card">
+          <blockquote>"..."</blockquote>
+          <figcaption><b>Name</b> — Role, Company (industry, state)</figcaption>
+        </figure>
+      </div>
+    -->
+  </div>
+</section>
+
+<!-- ===== PDPA / COMPLIANCE ===== -->
+<section class="sec" id="pdpa">
+  <div class="wrap">
+    <div class="grid g-2" style="align-items:center;gap:clamp(28px,4vw,54px)">
+      <div class="rv">
+        <p class="eyebrow" data-i18n="pdEyebrow">Malaysia's rules changed</p>
+        <h2 class="h2" data-i18n="pdH2">Your privacy notice is probably out of date.</h2>
+        <p class="lede" style="margin-bottom:16px" data-i18n="pdLede1">
+          Since 1 June 2025 the amended PDPA has required breach notification within 72 hours, a Data Protection
+          Officer for qualifying organisations, and data portability. And section 7(3) has always required your
+          privacy notice in <strong>Bahasa Malaysia <em>and</em> English</strong> — which is the gap we find most often.
+        </p>
+        <p class="lede" style="margin-bottom:22px" data-i18n="pdLede2">
+          Most SMEs we check are missing two or three specific things. Fixing them takes days, not months —
+          and it's the first thing a larger client will ask you about before they sign.
+        </p>
+        <div class="hero-cta" style="margin-top:0">
+          <a class="btn btn-primary" href="/pdpa-checklist"><span data-i18n="pdBtn1">See the free checklist</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="https://wa.me/601154034051?text=Hi%20Duta%20Integra!%20Can%20you%20check%20my%20privacy%20notice%3F" target="_blank" rel="noopener" data-i18n="pdBtn2">Ask us to check it</a>
+        </div>
+      </div>
+
+      <div class="rv">
+        <div class="calc" style="padding:clamp(20px,3vw,28px)">
+          <h3 style="font-size:1.06rem;margin-bottom:4px">PDPA Starter Pack</h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-bottom:16px" data-i18n="pdPackP">
+            Choose the scope you need. Fixed-price documentation, with operational support in higher tiers.
+          </p>
+          <ul class="tick" style="margin-bottom:18px">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pdB1">Privacy notice in BM <em>and</em> English</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pdB2">Consent wording you can actually evidence</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pdB3">Retention schedule and staff one-pager</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pdB4">Complete: data inventory, breach plan and rights procedure</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pdB5">Sustained: vendor review, training and 12-month review</span></li>
+          </ul>
+          <div class="meta" style="border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+            <span class="from"><span data-i18n="pdFrom">From RM 599</span> <small data-i18n="pdFromNote">fixed price</small></span>
+            <span class="scope" data-i18n="pdScope">No retainer. No lock-in.</span>
+          </div>
+          <p style="margin-top:14px;color:var(--text)" data-i18n="pdTiers">Essential <b>RM 599</b> · Complete <b>RM 1,999</b> · Sustained <b>RM 3,999</b></p>
+          <a class="btn btn-ghost btn-block" href="/pdpa-starter-pack" style="margin-top:14px" data-i18n="pdCompare">Compare all packages</a>
+          <a class="btn btn-primary btn-block" href="https://wa.me/601154034051?text=Hi%20Duta%20Integra!%20I%27d%20like%20the%20free%20PDPA%20gap%20check%20first." target="_blank" rel="noopener" style="margin-top:16px" data-i18n="pdBtn3">
+            Start with the free gap check
+          </a>
+          <p style="font-size:.82rem;color:var(--muted);margin-top:12px;line-height:1.5" data-i18n="pdFine">
+            30 minutes, no charge. You get a written summary of where the gaps are — and if you're already
+            in good shape, we'll tell you that.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="center rv" style="margin-bottom:36px">
+      <p class="eyebrow" data-i18n="faqEyebrow">Straight answers</p>
+      <h2 class="h2" data-i18n="faqH2">The questions you'd ask on the call</h2>
+      <p class="lede" data-i18n="faqLede">Including the awkward ones about price, disruption and whether AI is actually relevant to you yet.</p>
+    </div>
+
+    <div class="faq rv">
+      <details open>
+        <summary><span data-i18n="faqQ1">How much does this actually cost?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body">
+          <p data-i18n="faqA1a">Managed IT starts at <b>RM 799/month</b> for up to 5 users and <b>RM 2,500/month</b> Foundation for up to 20. Projects start at RM 2,500 (AI integration), RM 4,000 (cloud migration) and RM 5,000 (process automation). PDPA Starter Pack fixed prices: <b>Essential RM 599, Complete RM 1,999 and Sustained RM 3,999</b>. The PDPA gap check is free.</p>
+          <p data-i18n="faqA1b">Your exact figure comes in the written proposal — fixed, with the scope spelled out. If the work ends up smaller than we thought, the invoice is smaller too.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><span data-i18n="faqQ2">Am I signing into a long contract?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body">
+          <p data-i18n="faqA2">No. Retainers are month-to-month and you can stop whenever you want. Project work is priced per engagement with a fixed scope, so there's no rolling commitment after delivery either.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><span data-i18n="faqQ3">We already have an internal IT person.</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body">
+          <p data-i18n="faqA3a">Keep them — they're usually the person who knows your business best. We typically take over the parts that eat their week: monitoring, patching, backups, security and vendor chasing, and act as their escalation layer when something is beyond one pair of hands.</p>
+          <p data-i18n="faqA3b">The result is normally that your internal IT person gets to work on projects instead of tickets.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><span data-i18n="faqQ4">Will migration or new systems disrupt our daily work?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body">
+          <p data-i18n="faqA4">That's what the plan is for. Cutovers are scheduled outside your business hours, we agree a rollback position before we touch anything, and you get weekly check-ins during delivery so there are no surprises on Monday morning.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><span data-i18n="faqQ5">How do you handle our data, and PDPA?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body">
+          <p data-i18n="faqA5a">PDPA compliance isn't a side service for us — it's one of our four pillars, and we hold ourselves to it. Practically: we work inside accounts and systems you own, we take the minimum access needed to do the job, and we document what we touched. We are not an accredited auditor and don't claim to be; we prepare the documentation, training and practices you would normally need before a formal audit.</p>
+          <p data-i18n="faqA5b">The free gap check identifies gaps in your privacy notice and consent capture. The Starter Pack from RM 599 helps address these, including a notice in Bahasa Malaysia and English.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><span data-i18n="faqQ6">We're curious about AI, but I don't think we're ready.</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body">
+          <p data-i18n="faqA6a">You don't need an AI strategy to start, and "not yet" is a legitimate answer. Most clients begin with either the IT audit or one specific automation — an invoice workflow, a customer enquiry chatbot, a reporting job someone does every Friday.</p>
+          <p data-i18n="faqA6b">If we think AI is the wrong tool for your problem, we'll say that and suggest the boring fix instead.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><span data-i18n="faqQ8">Do we need to replace our current systems?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body">
+          <p data-i18n="faqA8">Usually not. Most work starts on the systems you already run — Google Workspace, Microsoft 365, WhatsApp, your accounting package. AI agents sit on top of them rather than replacing them. If something genuinely has to change first, you will hear it in the audit, along with what staying costs you.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><span data-i18n="faqQ9">Is our data safe with AI involved?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body">
+          <p data-i18n="faqA9">Agents are given the access they need and no more. Every action is logged, and a person approves anything that touches a customer or money. We also write the privacy notice in BM and English and align data handling with the PDPA, so the AI decision does not become your compliance problem.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><span data-i18n="faqQ10">Can we start with one workflow?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body">
+          <p data-i18n="faqA10">Yes — that is what we recommend. One workflow, one agent, one fixed price. You see whether it actually works in month one before you commit to the rest.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><span data-i18n="faqQ11">What happens after the website is launched?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body">
+          <p data-i18n="faqA11a">You get it handed over in a state you can understand, with documentation and training. Then there are three sensible next steps, in whatever order suits you: monthly upkeep if you would rather not edit it yourself, the PDPA gap check if you hold customer data, or managed IT if the site is now the thing that keeps the business running. A site that captures leads properly is also the starting point for the first AI agent.</p>
+          <p data-i18n="faqA11b">None of them is a commitment to the next. Each is priced on its own.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><span data-i18n="faqQ7">What happens after I submit the form?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body">
+          <p data-i18n="faqA7a">You get a reply within one business day, from a person, in plain language. We'll ask a couple of questions to understand your setup, then book a short call or come back with the audit scope.</p>
+          <p data-i18n="faqA7b">If we're not the right fit, we'll tell you early rather than burn your time.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BAND ===== -->
+<section class="band sec">
+  <div class="wrap">
+    <h2 data-i18n="bandH2">Get a free operations and AI-readiness assessment.</h2>
+    <p data-i18n="bandP">WhatsApp gets you a reply fastest and needs nothing from you but a message. Or send the form below
+      and we'll come back within one business day with a straight answer about what to fix first — including if the answer is "nothing yet".</p>
+    <div class="hero-cta">
+      <a class="btn btn-wa" href="https://wa.me/601154034051?text=Hi%20Duta%20Integra!%20I%27d%20like%20a%20free%20IT%20audit.%20Here%27s%20my%20situation%3A" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp +60 11-5403 4051
+      </a>
+      <a class="btn btn-primary" href="#audit"><span data-i18n="bandBtn">Send the form instead</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT / LEAD FORM ===== -->
+<section class="sec" id="audit">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="rv">
+        <p class="eyebrow" data-i18n="auEyebrow">Free operations &amp; AI audit</p>
+        <h2 class="h2" data-i18n="auH2">Tell us what's actually going wrong.</h2>
+        <p class="lede" style="margin-bottom:26px" data-i18n="auLede">Six fields, one business day to a reply. You'll get an honest read on
+          what to fix first, what to automate, and what to leave alone.</p>
+        <p class="assessment-shortcut"><a href="/digital-assessment" data-i18n="assessmentShortcut">Prefer a self-guided start? Take the 4-minute digital assessment →</a></p>
+
+        <div class="form-card">
+          <form id="leadForm" novalidate aria-describedby="formMsg">
+            <div class="frow two">
+              <div class="f">
+                <label for="fName"><span data-i18n="lblName">Your name</span> <span class="req">*</span></label>
+                <input id="fName" name="name" type="text" autocomplete="name" placeholder="Ahmad bin Ismail" required>
+              </div>
+              <div class="f">
+                <label for="fCompany" data-i18n="lblCompany">Company</label>
+                <input id="fCompany" name="company" type="text" autocomplete="organization" placeholder="Syarikat Sdn Bhd / Enterprise" data-i18n="phCompany" data-i18n-attr="placeholder">
+              </div>
+            </div>
+
+            <div class="frow two">
+              <div class="f">
+                <label for="fEmail"><span data-i18n="lblEmail">Work email</span> <span class="req">*</span></label>
+                <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com.my" required>
+              </div>
+              <div class="f">
+                <label for="fPhone" data-i18n="lblPhone">WhatsApp number</label>
+                <input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+60 12-345 6789">
+              </div>
+            </div>
+
+            <div class="f">
+              <label for="fService"><span data-i18n="lblService">What do you need most right now?</span> <span class="req">*</span></label>
+              <select id="fService" name="service" required>
+                <option value="" data-i18n="optPlease">Please choose…</option>
+                <!-- value= is pinned to the EN text: the language toggle rewrites the
+                     label only, so payload.service (and the #toForm prefill, which
+                     assigns .value) stay stable in both languages. -->
+                <option value="AI operations — we want to stop manual work" data-i18n="optAi">AI operations — we want to stop manual work</option>
+                <option value="Managed IT and cloud — we need ongoing support" data-i18n="optManaged">Managed IT and cloud — we need ongoing support</option>
+                <option value="Cloud migration" data-i18n="optCloud">Cloud migration</option>
+                <option value="PDPA compliance or security audit" data-i18n="optPdpa">PDPA compliance or security audit</option>
+                <option value="Website or internal tool" data-i18n="optWeb">Website or internal tool</option>
+                <option value="Not sure — help me work it out" data-i18n="optUnsure">Not sure — help me work it out</option>
+              </select>
+            </div>
+
+            <div class="f">
+              <label for="fMsg"><span data-i18n="lblMsg">What's the problem you're trying to solve?</span> <span class="req">*</span></label>
+              <textarea id="fMsg" name="message" placeholder="e.g. Our server drops out a few times a month and nobody knows why. Also three staff spend most of Friday compiling reports by hand." required data-i18n="phMsg" data-i18n-attr="placeholder"></textarea>
+            </div>
+
+            <!-- honeypot: bots fill this, humans never see it -->
+            <div class="hp" aria-hidden="true">
+              <label for="fWebsite">Website</label>
+              <input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="consent">
+              <input id="fConsent" name="consent" type="checkbox" required>
+              <span data-i18n="consent">I agree to Duta Integra contacting me about this enquiry. I've read the
+                <a href="/privacy" target="_blank" rel="noopener">privacy notice</a> and understand my details
+                are used only to respond to this request, in line with Malaysia's PDPA. <span class="req">*</span></span>
+            </label>
+
+            <button class="btn btn-primary btn-block" type="submit" id="submitBtn">
+              <span>Request my free IT audit</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>
+            </button>
+
+            <div class="form-msg" id="formMsg" role="status" aria-live="polite" tabindex="-1"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="rv">
+        <ul class="alt">
+          <li>
+            <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></span>
+            <div>
+              <div class="k" data-i18n="altK1">WhatsApp — fastest</div>
+              <div class="v"><a href="https://wa.me/601154034051?text=Hi%20Duta%20Integra!%20I%27d%20like%20a%20free%20IT%20audit." target="_blank" rel="noopener">+60 11-5403 4051</a><br><span data-i18n="altV1">Usually replies the same business day.</span></div>
+            </div>
+          </li>
+          <li>
+            <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <div>
+              <div class="k" data-i18n="altK2">Email</div>
+              <div class="v"><a href="mailto:support@dutaintegra.my">support@dutaintegra.my</a><br><span data-i18n="altV2">Best for detailed specs or RFPs.</span></div>
+            </div>
+          </li>
+          <li>
+            <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <div>
+              <div class="k" data-i18n="altK3">Business hours</div>
+              <div class="v" data-i18n="altV3">Monday–Friday, 9am–6pm MYT<br>Existing managed clients: 24/7 monitoring &amp; alerting.</div>
+            </div>
+          </li>
+          <li>
+            <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <div>
+              <div class="k" data-i18n="altK4">Where we are</div>
+              <div class="v" data-i18n="altV4">F2-22-15, Tamarind Suites, Tamarind Square, Persiaran Multimedia, Cyber 11, 63000 Cyberjaya, Selangor<br>On-site visits across Klang Valley; remote support nationwide.</div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="guar" style="margin-top:16px">
+          <h3 style="margin-bottom:10px" data-i18n="suH3">What we do with your details</h3>
+          <p data-i18n="suP">We use them to answer this enquiry and nothing else — no marketing lists, no reselling, no
+            "partner offers". Ask us to delete them at any time and it's done.</p>
+          <!-- The /privacy link above is live: public/privacy.html (bilingual, PDPA s.7
+               compliant) is served at /privacy via _redirects. BEFORE PUBLISHING, clear the
+               remaining .fill placeholders (check: python3 tools/fill.py --check) —
+               currently only the EN/BM effective dates. Processor list (EN + BM) already
+               names Cloudflare + Brevo. The SSM number, the registered address
+               and the mailbox (support@) are already applied from config/identity.json.
+               Note: `fill.py --check` also reports 6, but it counts different things — it includes
+               the effective date in BM and the SOW proprietor name, which have no placeholder here.
+               Check with: grep -c 'class="fill"' privacy.html — expected before launch: 0.
+               You sell PDPA compliance — an unfinished privacy notice on your own site is the
+               worst possible look. -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#top" style="margin-bottom:4px">
+          <span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+          Duta Integra
+        </a>
+        <p class="fdesc" data-i18n="fDesc">The AI-first IT partner for Malaysian SMEs. Infrastructure, security, sales automation and process automation
+          under one accountable roof. Cyberjaya, Selangor.</p>
+      </div>
+      <div>
+        <h4 data-i18n="fH4a">Services</h4>
+        <ul>
+          <li><a href="#services" data-i18n="fL1">Managed IT Services</a></li>
+          <li><a href="#services" data-i18n="fL2">AI Software &amp; Automation</a></li>
+          <li><a href="#services" data-i18n="fL3">Cloud Migration</a></li>
+           <li><a href="#services" data-i18n="fL4">Security &amp; PDPA Compliance</a></li>
+           <li><a href="#services" data-i18n="fL7">Sales &amp; Marketing Automation</a></li>
+           <li><a href="/pdpa-checklist" data-i18n="fL5">PDPA checklist (free)</a></li>
+          <li><a href="#pricing" data-i18n="navPricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="fH4b">Company</h4>
+        <ul>
+          <li><a href="#why" data-i18n="navWhy">Why us</a></li>
+          <li><a href="#process" data-i18n="fL6">How we work</a></li>
+        <li><a href="/#projects" data-i18n="navProjects">Project progress</a></li>
+          <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
+          <li><a href="#audit" data-i18n="navCta">Free IT audit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="fH4c">Talk to us</h4>
+        <ul>
+          <li><a href="https://wa.me/601154034051" target="_blank" rel="noopener">WhatsApp +60 11-5403 4051</a></li>
+          <li><a href="mailto:support@dutaintegra.my">support@dutaintegra.my</a></li>
+          <li data-i18n="fHours">Mon–Fri, 9am–6pm MYT</li>
+          <li>F2-22-15, Tamarind Suites, Tamarind Square, Persiaran Multimedia, Cyber 11, 63000 Cyberjaya, Selangor</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© <span id="yr">2026</span> <span data-i18n="rights">Duta Integra Solutions. All rights reserved.</span></span>
+      <span>SSM 202503195000 (TR0325441-K) · <span data-i18n="owned">100% Malaysian-owned</span> · <a href="/privacy" style="color:inherit;text-decoration:underline" data-i18n="fPrivacy">Privacy notice</a> · <a href="/terms" style="color:inherit;text-decoration:underline" data-i18n="fTerms">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== sticky mobile CTA ===== -->
+<div class="mbar">
+  <a class="btn btn-wa" href="https://wa.me/601154034051?text=Hi%20Duta%20Integra!%20I%27d%20like%20a%20free%20IT%20audit." target="_blank" rel="noopener">
+    <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp
+  </a>
+  <a class="btn btn-primary" href="#audit" data-i18n="navCta">Free IT audit</a>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* ============================================================
+     Language — EN / BM.
+     Nothing is written to storage (no cookie, no localStorage):
+     privacy.html §11 says we store nothing in your browser, so the
+     choice survives only as ?lang=bm in the URL.
+     BM = strings swapped into the markup via [data-i18n] (below).
+     DYN = strings *this script* writes into the DOM itself, so they
+     cannot be data-i18n (the DOM node they live in is rebuilt or
+     overwritten at runtime): slider units, form status, validation,
+     and the prefilled WhatsApp texts.
+     ============================================================ */
+  var LANG = 'en';
+  var DYN = {
+    uPerson:   { en:' person',        bm:' orang' },
+    uPeople:   { en:' people',        bm:' orang' },
+    uHr:       { en:' hr',            bm:' jam' },
+    uHrs:      { en:' hrs',           bm:' jam' },
+    sending:   { en:'Sending…',       bm:'Menghantar…' },
+    submitCta: { en:'Request my free IT audit', bm:'Mohon audit IT percuma saya' },
+    honeypot:  { en:'Thanks — we\'ll be in touch.', bm:'Terima kasih — kami akan menghubungi anda.' },
+    vName:     { en:'Please tell us your name.', bm:'Sila beritahu kami nama anda.' },
+    vEmail:    { en:'That email address looks incomplete.', bm:'Alamat emel itu kelihatan tidak lengkap.' },
+    vService:  { en:'Please pick what you need most right now.', bm:'Sila pilih apa yang anda paling perlukan sekarang.' },
+    vMsg:      { en:'A sentence or two about the problem is enough — we just need somewhere to start.',
+                 bm:'Satu dua ayat tentang masalah itu sudah memadai — kami hanya perlukan tempat untuk mula.' },
+    vConsent:  { en:'Please tick the consent box so we can reply to you.',
+                 bm:'Sila tikan kotak persetujuan supaya kami boleh membalas kepada anda.' },
+    okMsg:     { en:'Got it — your enquiry is in. You\'ll hear from a human within one business day. In a hurry? %a.',
+                 bm:'Berjaya — permintaan anda telah diterima. Anda akan mendengar daripada seorang manusia dalam satu hari bekerja. Terdesak? %a.' },
+    errMsg:    { en:'We couldn\'t reach the server just now. %a — it\'s already written out for you.',
+                 bm:'Kami tidak dapat menghubungi pelayan buat masa ini. %a — ia sudah ditulis untuk anda.' },
+    waNow:     { en:'Message us on WhatsApp now',  bm:'Hantar mesej kepada kami di WhatsApp sekarang' },
+    waSame:    { en:'Send the same details on WhatsApp instead', bm:'Hantar butiran yang sama melalui WhatsApp' },
+    waHead:    { en:'Hi Duta Integra, I\'d like a free IT audit.', bm:'Hai Duta Integra, saya mahu audit IT percuma.' },
+    waName:    { en:'Name:',     bm:'Nama:' },
+    waCompany: { en:'Company:',  bm:'Syarikat:' },
+    waEmail:   { en:'Email:',    bm:'Emel:' },
+    waPhone:   { en:'WhatsApp:', bm:'WhatsApp:' },
+    waInterest:{ en:'Interested in:', bm:'Berminat dalam:' },
+    waCalc: {
+      en:'Hi Duta Integra, I used the savings calculator on your site.\n\nMy numbers:\n' +
+         '- %s staff doing repetitive admin, %h hrs/week each\n' +
+         '- Estimated cost of that work: RM %m/month (RM %y/year)\n' +
+         '- Realistically recoverable: about RM %r/month\n\n' +
+         'Can you tell me the 3 tasks you would automate first, and what it would cost?',
+      bm:'Hai Duta Integra, saya guna kiraan penjimatan di laman anda.\n\nAngka saya:\n' +
+         '- %s kakitangan buat kerja pentadbiran berulang, %h jam/minggu seorang\n' +
+         '- Anggaran kos kerja itu: RM %m/sebulan (RM %y/tahun)\n' +
+         '- Benar-benar boleh dipulihkan: kira-kira RM %r/sebulan\n\n' +
+         'Boleh beritahu 3 tugas yang anda akan automatikkan dahulu, dan berapa kosnya?'
+    },
+    calcToForm: {
+      en:'From the calculator: %s staff x %h hrs/week, approx RM %m/month in repetitive work. ' +
+         'I\'d like the audit to confirm which tasks to automate first.',
+      bm:'Daripada kiraan: %s kakitangan x %h jam/minggu, kira-kira RM %m sebulan kerja berulang. ' +
+         'Saya mahu audit mengesahkan tugas mana yang perlu saya automatikkan dahulu.'
+    }
+  };
+  function t(k){ var d = DYN[k]; return d ? (LANG === 'bm' && d.bm ? d.bm : d.en) : ''; }
+  function tpl(k, vars){
+    var s = t(k);
+    for (var p in vars) s = s.split('%' + p).join(vars[p]);
+    return s;
+  }
+
+  /* ---------- year ---------- */
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* ---------- mobile nav ---------- */
+  var burger = $('.burger'), mnav = $('#mnav');
+  if (burger && mnav){
+    burger.addEventListener('click', function(){
+      var open = mnav.getAttribute('data-open') === 'true';
+      mnav.setAttribute('data-open', open ? 'false' : 'true');
+      burger.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+    $$('#mnav a').forEach(function(a){
+      a.addEventListener('click', function(){
+        mnav.setAttribute('data-open','false');
+        burger.setAttribute('aria-expanded','false');
+      });
+    });
+  }
+
+  /* ---------- desktop dropdowns ----------
+     Hover opens on pointer devices, click toggles for keyboard and touch,
+     Escape closes and returns focus, and aria-expanded always mirrors the
+     real state so the two never disagree. */
+  (function(){
+    var groups = $$('.nav-group');
+    function closeAll(keep){
+      groups.forEach(function(g){
+        if (g === keep) return;
+        g.setAttribute('data-open','false');
+        var b = g.querySelector('.nav-trigger');
+        if (b) b.setAttribute('aria-expanded','false');
+      });
+    }
+    groups.forEach(function(g){
+      var btn = g.querySelector('.nav-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', function(){
+        var open = g.getAttribute('data-open') === 'true';
+        closeAll(g);
+        g.setAttribute('data-open', open ? 'false' : 'true');
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      });
+      g.addEventListener('mouseenter', function(){
+        if (!window.matchMedia('(min-width:1041px)').matches) return;
+        closeAll(g);
+        g.setAttribute('data-open','true');
+        btn.setAttribute('aria-expanded','true');
+      });
+    });
+    var nav = $('.nav');
+    if (nav){
+      nav.addEventListener('mouseleave', function(){
+        if (!window.matchMedia('(min-width:1041px)').matches) return;
+        closeAll(null);
+      });
+    }
+    document.addEventListener('click', function(e){
+      closeAll(e.target.closest ? e.target.closest('.nav-group') : null);
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key !== 'Escape') return;
+      var open = $('.nav-group[data-open="true"]');
+      if (!open) return;
+      var b = open.querySelector('.nav-trigger');
+      closeAll(null);
+      if (b) b.focus();
+    });
+  })();
+
+  /* ============================================================
+     ROI estimator
+     Assumptions kept explicit and shown to the user on purpose.
+     ============================================================ */
+  var HOURS_PER_MONTH = 173.33;   // 40h/week x 52 / 12
+  var RECOVERABLE     = 0.60;     // share of repeated hours we treat as automatable
+
+  var els = {
+    staff:$('#rStaff'), hours:$('#rHours'), salary:$('#rSalary'),
+    vStaff:$('#vStaff'), vHours:$('#vHours'), vSalary:$('#vSalary'),
+    year:$('#outYear'), month:$('#outMonth'), hrs:$('#outHours'), recover:$('#outRecover'),
+    wa:$('#waCalc')
+  };
+
+  var rm0 = new Intl.NumberFormat('en-MY',{maximumFractionDigits:0});
+  var n = function(v){ return rm0.format(Math.round(v)); };
+  var state = {};
+
+  function compute(){
+    var staff  = +els.staff.value;
+    var hrsWk  = +els.hours.value;
+    var salary = +els.salary.value;
+
+    var hourly      = salary / HOURS_PER_MONTH;
+    var monthlyHrs  = staff * hrsWk * 4.333;
+    var monthlyCost = monthlyHrs * hourly;
+    var yearCost    = monthlyCost * 12;
+    var recoverable = monthlyCost * RECOVERABLE;
+
+    els.vStaff.textContent  = staff + (staff === 1 ? t('uPerson') : t('uPeople'));
+    els.vHours.textContent  = hrsWk + (hrsWk === 1 ? t('uHr') : t('uHrs'));
+    els.vSalary.textContent = 'RM ' + n(salary);
+    els.year.textContent    = n(yearCost);
+    els.month.textContent   = 'RM ' + n(monthlyCost);
+    els.hrs.textContent     = n(monthlyHrs);
+    els.recover.textContent = n(recoverable);
+
+    state = {staff:staff, hrsWk:hrsWk, salary:salary, monthlyCost:monthlyCost,
+             yearCost:yearCost, monthlyHrs:monthlyHrs, recoverable:recoverable};
+    updateWa();
+  }
+
+  function updateWa(){
+    var msg = tpl('waCalc', { s: state.staff, h: state.hrsWk,
+                              m: n(state.monthlyCost), y: n(state.yearCost),
+                              r: n(state.recoverable) });
+    els.wa.href = 'https://wa.me/601154034051?text=' + encodeURIComponent(msg);
+  }
+
+  ['staff','hours','salary'].forEach(function(k){
+    els[k].addEventListener('input', compute);
+  });
+  compute();
+
+  /* "or request the free audit" — carry the numbers into the form */
+  $('#toForm').addEventListener('click', function(){
+    $('#fMsg').value = tpl('calcToForm', { s: state.staff, h: state.hrsWk,
+                                           m: n(state.monthlyCost) });
+    $('#fService').value = 'AI operations \u2014 we want to stop manual work';
+  });
+
+  /* ============================================================
+     Lead form.
+     Posts to the existing /api/send-email endpoint. IMPORTANT:
+     your server checks the request Origin against ALLOWED_ORIGINS
+     and 403s anything not on the list — make sure the deployed
+     domain is allowlisted, or the form will fall back to WhatsApp
+     every time.
+     ============================================================ */
+  var form = $('#leadForm'), msgBox = $('#formMsg'), btn = $('#submitBtn');
+
+  function show(kind, html){
+    msgBox.className = 'form-msg ' + kind;
+    msgBox.innerHTML = html;
+  }
+
+  var validationFields = ['fName', 'fEmail', 'fService', 'fMsg', 'fConsent'];
+  function clearValidation(){
+    validationFields.forEach(function(id){
+      var field = $('#' + id);
+      if (field) field.removeAttribute('aria-invalid');
+    });
+  }
+  function markValidation(problem){
+    clearValidation();
+    var fieldByProblem = {vName:'fName', vEmail:'fEmail', vService:'fService', vMsg:'fMsg', vConsent:'fConsent'};
+    var id = fieldByProblem[problem];
+    var field = id ? $('#' + id) : null;
+    if (field){
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+    }
+  }
+
+  function validate(){
+    // returns a DYN key, not a sentence: the message is translated at
+    // display time and analytics gets a stable, language-free value
+    var bad = null;
+    if (!$('#fName').value.trim()) bad = 'vName';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#fEmail').value.trim())) bad = 'vEmail';
+    else if (!$('#fService').value) bad = 'vService';
+    else if (!$('#fMsg').value.trim()) bad = 'vMsg';
+    else if (!$('#fConsent').checked) bad = 'vConsent';
+    return bad;
+  }
+
+  function waFallback(payload){
+    var txt = t('waHead') + '\n\n' +
+              t('waName') + ' ' + payload.name + '\n' +
+              (payload.company ? t('waCompany') + ' ' + payload.company + '\n' : '') +
+              t('waEmail') + ' ' + payload.email + '\n' +
+              (payload.phone ? t('waPhone') + ' ' + payload.phone + '\n' : '') +
+              t('waInterest') + ' ' + payload.service + '\n\n' +
+              payload.message;
+    return 'https://wa.me/601154034051?text=' + encodeURIComponent(txt);
+  }
+
+  if (form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var problem = validate();
+      if (problem){
+        markValidation(problem);
+        show('err', t(problem));
+        if (window.__di_trackForm) window.__di_trackForm('error', { reason: problem });
+        return;
+      }
+
+      clearValidation();
+
+      var payload = {
+        name:    $('#fName').value.trim(),
+        email:   $('#fEmail').value.trim(),
+        company: $('#fCompany').value.trim(),
+        phone:   $('#fPhone').value.trim(),
+        service: $('#fService').value,
+        message: $('#fMsg').value.trim(),
+        consent: true,
+        source:  (window.__di_attribution ? window.__di_attribution() : 'direct'),
+        page:    location.href
+      };
+
+      if ($('#fWebsite').value) { show('ok', t('honeypot')); return; } // honeypot tripped
+
+      btn.disabled = true;
+      $('#submitBtn span').textContent = t('sending');
+
+      fetch('/api/send-email', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(payload)
+      })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json().catch(function(){return{};}); })
+      .then(function(){
+        form.reset();
+        clearValidation();
+        btn.disabled = false;
+        $('#submitBtn span').textContent = t('submitCta');
+        if (window.__di_trackForm) window.__di_trackForm('success', { service: payload.service, source: payload.source });
+        show('ok', tpl('okMsg', { a: '<a href="' + waFallback(payload) +
+                  '" target="_blank" rel="noopener" style="color:#b6f0cc;text-decoration:underline">' +
+                  t('waNow') + '</a>' }));
+      })
+      .catch(function(){
+        btn.disabled = false;
+        $('#submitBtn span').textContent = t('submitCta');
+        // Static preview, offline, or origin not allowlisted — hand off to WhatsApp so the lead isn't lost.
+        if (window.__di_trackForm) window.__di_trackForm('fallback', { reason: 'api_unreachable_or_forbidden' });
+        show('err', tpl('errMsg', { a: '<a href="' + waFallback(payload) +
+                   '" target="_blank" rel="noopener" style="color:#f6c2c2;text-decoration:underline">' +
+                   t('waSame') + '</a>' }));
+      });
+    });
+  }
+
+  /* ---------- scroll reveal ---------- */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = $$('.rv');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- EN / BM toggle ----------
+     One [data-i18n] key per localisable element; the English original is
+     cached on first switch (el.dataset.en) so switching back is lossless.
+     [data-i18n-attr] swaps an attribute (placeholder, aria-label) instead of
+     innerHTML. Strings this script itself writes live in DYN above. */
+  var BM = {
+    ann:'<b>Audit IT &amp; AI percuma.</b> Sebut harga tetap dalam 3 hari bekerja. Bulan-ke-bulan — tiada ikatan kontrak.',
+    annLink:'Mula di sini',
+    navServices:'Perkhidmatan',
+    navChecklist:'Senarai semak PDPA',
+    navHealth:'Semakan kesihatan AI',
+    navProjects:'Kemajuan projek',
+    workEyebrow:'Projek sedang dibangunkan',
+    workTitle:'Lihat apa yang kami bangunkan.',
+    workDesc:'AGMX, platform mesyuarat agung tahunan koperasi kami. Ikuti pratonton terkini dan kemas kini kemajuan yang kami terbitkan.',
+    navPricing:'Harga',
+    navWhy:'Kenapa kami',
+    navFaq:'Soalan Lazim',
+    navOpsDemo:'Demo operasi',
+    healthEyebrow:'Semakan kesihatan perniagaan AI',
+    healthH2:'Berikan nama syarikat dan laman web. Dapatkan titik mula yang diprioritikan.',
+    healthLede:'AI kami menyemak laman web awam, mengenal pasti isyarat jualan, pemasaran, IT dan PDPA yang kelihatan, kemudian memadankannya dengan perkhidmatan yang paling mungkin membantu. Anda hanya menjawab perkara yang tidak boleh diketahui daripada laman web awam.',
+    healthP1:'Bukti awam dahulu: halaman, borang, seruan tindakan dan polisi yang diterbitkan.',
+    healthP2:'Cadangan menerangkan perkara yang ditemui, perkara yang belum pasti dan perkara yang patut dibetulkan dahulu.',
+    healthP3:'Tiada kata laluan, rekod pelanggan atau akses sistem diperlukan. Keputusan ialah titik mula yang berinformasi, bukan pensijilan pematuhan.',
+    healthFormH:'Mulakan semakan',
+    healthFormHint:'Nama syarikat dan laman web sudah memadai untuk bermula. Nombor pendaftaran membantu membezakan syarikat yang namanya serupa.',
+    healthCompany:'Nama syarikat',
+    healthCompanyPh:'contoh: Contoh Sdn Bhd',
+    healthReg:'Nombor syarikat / SSM (pilihan)',
+    healthRegPh:'contoh: 202503195000',
+    healthWebsite:'Laman web syarikat',
+    healthWebsitePh:'https://contoh.com',
+    healthSignals:'Perkara yang perlu diberi perhatian tambahan?',
+    healthSignalSales:'Susulan jualan dan pemasaran',
+    healthSignalManual:'Kerja berulang dan peluang automasi',
+    healthSignalPdpa:'Jurang PDPA, notis privasi dan keizinan',
+    healthSignalIt:'Kebolehpercayaan IT, keselamatan dan sandaran',
+    healthSubmit:'Jalankan semakan kesihatan AI',
+    hoursHelp:'Ini bermaksud kerja berulang yang boleh dielakkan untuk seorang kakitangan setiap minggu — bukan jumlah jam bekerja atau penilaian prestasi.',
+    navCta:'Audit IT percuma',
+    pill:'Rakan operasi AI untuk PKS Malaysia · Cyberjaya',
+    h1a:'Jalankan PKS anda dengan sistem selamat',
+    h1b:'dan operasi berbantu AI.',
+    sub:'Kami menguruskan IT, keselamatan, awan dan automasi anda — kemudian menambah agen AI di tempat yang paling menjimatkan masa. Mulakan dengan audit percuma. <b>Retainer dari RM 2,500 sebulan, bulan-ke-bulan.</b>',
+    ctaMain:'Tempah audit IT &amp; AI percuma saya',
+    ctaWa:'WhatsApp kami sekarang',
+    note:'Tiada paksaan. Tiada tekanan jualan. Kami balas dalam satu hari bekerja.',
+    a1:'Sebut harga tetap dalam 3 hari bekerja — atau kami beritahu mengapa tidak',
+    a2:'Batal bila-bila masa. Tiada kontrak panjang, tiada caj penamatan',
+    a3:'Jika audit mendapati tiada masalah besar untuk dibetulkan, kami akan kata begitu',
+    calcForm:'Atau mohon audit IT percuma',
+    skipLink:'Langkau ke kandungan',
+    ariaMain:'Menu utama',
+    ariaLang:'Bahasa',
+    ariaBurger:'Buka menu',
+    ffTag:'Percuma · Tiada pendaftaran',
+    ffH:'Adakah notis privasi anda benar-benar mematuhi undang-undang?',
+    ffP:'Perkara 7(3) PDPA memerlukannya dalam <strong>Bahasa Malaysia dan Inggeris</strong>. Kebanyakan notis privasi PKS Malaysia hanya dalam bahasa Inggeris. Semak notis anda dalam lima minit dengan senarai semak percuma kami.',
+    ffL:'Buka senarai semak PDPA percuma',
+    live:'Anggaran langsung',
+    calcH2:'Apakah kos kerja manual bagi anda?',
+    calcSub:'Kebanyakan PKS yang kami audit kehilangan 20–30% jam pentadbiran kepada kerja yang boleh dilakukan perisian. Gerakkan penunjuk untuk melihat angka anda.',
+    lblStaff:'Kakitangan yang buat kerja pentadbiran berulang',
+    lblHours:'Jam seorang hilang setiap minggu',
+    lblSalary:'Gaji bulanan purata',
+    calcK:'Kos kerja berulang, setahun',
+    splitL1:'Benar-benar boleh dipulihkan sebulan (60% daripada jumlah jam)',
+    splitL2:'Retainer Foundation, semua termasuk — bandingkan dengan apa yang anda boleh pulihkan',
+    perMo:'/bulan',
+    waCalcBtn:'Hantar pecahan ini kepada kami di WhatsApp',
+    calcFoot:'Anggaran sahaja. Andaian 173 jam bekerja seorang sebulan dan kira-kira 60% daripada jam berulang boleh diautomasikan. Audit percuma menggantikan ini dengan angka sebenar anda — dan memberitahu anda jika jawapannya ialah "jangan diautomasikan dulu".',
+    trust1:'100% milik Malaysia · Cyberjaya',
+    trust2:'Bulan-ke-bulan, tiada ikatan kontrak',
+    trust3:'Berkotestasi sejak 2023 · sokongan 9 pagi–6 petang MYT',
+    trust4:'Prihatin PDPA secara lalai',
+    perMonth:'sebulan',
+    perHours:'jam hilang sebulan',
+    biDash:'Papan pemuka Business Intelligence',
+    rights:'Duta Integra Solutions. Hak cipta terpelihara.',
+    owned:'100% milik Malaysia',
+    svcEyebrow:'Apa yang kami lakukan',
+    svcH2:'Empat perkhidmatan. Satu pasukan yang bertanggungjawab. Satu laluan.',
+    svcLede:'Kebanyakan PKS bergelut dengan seorang pekerja IT, satu agensi web, dan seorang "perunding awan" yang tidak pernah menjawab. Kami meliputi keseluruhan timbunan di bawah satu bumbung — dan setiap perkhidmatan adalah satu langkah dalam laluan yang sama: laman web, IT terurus, automasi, ejen AI. Setiap harga ialah titik permulaan sebenar, bukan "minta sebut harga".',
+    svc1T:'Operasi AI',
+    svc1D:'Kami automatikkan tugas khusus yang pasukan anda ulang setiap minggu, kemudian menambah ejen AI di mana pena masa adalah nyata — dengan kelulusan manusia untuk apa yang menghadapi pelanggan.',
+    svc1b1:'Ejen untuk jualan, sokongan, HR, kewangan dan laporan',
+    svc1b2:'Automasi CRM, WhatsApp, emel dan spreadsheet',
+    svc1b3:'Tadbir urus, kawalan akses dan jejak audit',
+    svc2T:'IT Terurus &amp; Awan',
+    svc2D:'Asas yang boleh dipercayai yang semua duduk di atasnya: peranti, rangkaian, sokongan pengguna, awan, sandaran dan pemantauan — satu pasukan, satu nombor untuk dihubungi.',
+    svc2b1:'Helpdesk untuk pasukan anda, jarak jauh dahulu',
+    svc2b2:'Pentadbiran Microsoft 365 / Google Workspace',
+    svc2b3:'Migrasi awan, perkhidmatan, sandaran dan penskalan',
+    svc3T:'Keselamatan, Pematuhan &amp; PDPA',
+    svc3D:'Tahuki data peribadi yang anda simpan, di mana ia tinggal, dan apa yang perlu dilakukan apabila sesuatu berlaku. Gangguan dan kehilangan data adalah risiko perniagaan, bukan perkara IT sepele.',
+    svc3b1:'Semakan jurang percuma: kedudukan anda hari ini',
+    svc3b2:'Notis privasi dalam BM dan Inggeris, perkataan persetujuan',
+    svc3b3:'Sandaran yang diuji &amp; perancangan tanggap insiden',
+    svc4T:'Laman Web &amp; Alat Perniagaan',
+    svc4D:'Mulakan dengan sesuatu yang kecil dan berguna: sebuah laman yang menangkap pertanyaan, menjemput janji temu dan memberi sebut harga dengan betul — kemudian tumbuh ke arah automasi dan AI.',
+    svc4b1:'Semakan jurang percuma: kedudukan anda hari ini',
+    svc4b2:'Notis privasi dalam BM dan Inggeris, perkataan persetujuan',
+    svc4b3:'Pakej Complete menambah pelan tindak balas pelanggaran dan inventori data',
+    svc4Scope:'Harga tetap sekali sahaja',
+    biSoon:'Akan dilancarkan',
+    biTell:'Beri tahu saya apabila ia sedia',
+    prEyebrow:'Harga',
+    prH2:'Harga ada di halaman ini. Itu memang sengaja.',
+    prLede:'"Hubungi kami untuk harga" membazir masa anda dan kami. Berikut kos IT terurus, dan kos sesebuah projek untuk bermula. Sebut harga tepat anda diberikan secara bertulis dalam 3 hari bekerja.',
+    pr1T:'Pemula',
+    pr1Who:'pasukan kecil yang mula mengurus IT dengan betul buat kali pertama.',
+    pr2T:'Foundation',
+    pr2Who:'PKS yang berkembang dan tidak mampu kehilangan sehari akibat downtime.',
+    pr3T:'Korporat',
+    pr3Who:'Operasi besar atau berbilang cawangan dengan keperluan pematuhan yang serius.',
+    prTag:'Disyorkan',
+    prMonth:'/bulan',
+    pr1b1:'Sehingga 5 pengguna disokong',
+    pr1b2:'Helpdesk jarak jauh, waktu perniagaan',
+    pr1b3:'Semakan kesihatan sistem bulanan',
+    pr1b4:'Perlindungan antivirus &amp; endpoint',
+    pr1b5:'Monitoring emel &amp; rangkaian',
+    prCustom:'Tersuai',
+    pr2b1:'Sehingga 20 pengguna disokong',
+    pr2b2:'Helpdesk jarak jauh, waktu lanjutan',
+    pr2b3:'Monitoring &amp; amaran 24/7',
+    pr2b4:'Sandaran awan &amp; pemulihan bencana',
+    pr2b5:'Laporan prestasi bulanan',
+    pr2b6:'Pengurus akaun khusus &amp; sokongan PDPA',
+    pr2b7:'Satu kemenangan automasi kecil setiap suku tahun (berskop, tetap)',
+    pr3b1:'Pengguna tanpa had',
+    pr3b2:'Helpdesk 24/7 &amp; sokongan di lokasi',
+    pr3b3:'Pengurusan rangkaian &amp; pelayan penuh',
+    pr3b4:'Audit penuh PDPA &amp; pematuhan',
+    pr3b5:'SLA tersuai &amp; respons keutamaan',
+    pr3b6:'Semakan IT perniagaan setiap suku tahun',
+    prBtn:'Mula dengan audit percuma',
+    pr3Btn:'Minta sebut harga dengan skop',
+    prNote:'Setiap pelan merangkumi audit IT awal percuma. Kontrak bulan-ke-bulan — batal bila-bila masa.',
+    pjN1:'Chatbot AI',
+    pjP1:'Dari RM 3,500',
+    pjT1:'Dilatih pada data anda, untuk laman, WhatsApp atau kegunaan dalaman.',
+    pjN2:'Automasi Proses',
+    pjP2:'Dari RM 5,000',
+    pjT2:'Kemasukan data, kelulusan, pelaporan — rutin mingguan, dibuang.',
+    pjN3:'Model ML',
+    pjP3:'Dari RM 8,000',
+    pjT3:'Ramalan, klasifikasi atau syor dibina atas data anda sendiri.',
+    pjN4:'Integrasi AI',
+    pjP4:'Dari RM 2,500',
+    pjT4:'Sambungkan AI ke sistem yang sudah anda jalankan. Titik permulaan biasa.',
+    pjN5:'Migrasi Awan',
+    pjP5:'Dari RM 4,000',
+    pjT5:'Perancangan, pelaksanaan dan sokongan selepas migrasi termasuk.',
+    pjN6:'Semakan Jurang PDPA',
+    pjP6:'Percuma',
+    pjT6:'Di mana notis privasi dan tangkapan persetujuan anda kurang — ringkasan bertulis, tanpa caj.',
+    prCta:'Dapatkan harga tepat saya',
+    whyEyebrow:'Kenapa kami',
+    whyH2:'Empat janji yang boleh anda tuntut daripada kami.',
+    whyLede:'Kami membina ini atas kepercayaan yang boleh kami peroleh, bukan logo yang boleh kami pinjam. Anda mungkin pernah terpaksa berdepan perkara ini sebelum ini: kontrak panjang, invois yang tidak pernah dijelaskan, pembekal yang hilang selepas lancar. Jadi berikut empat komitmen sebaliknya — setiap satu sesuatu yang boleh anda semak.',
+    g1h:'Harga sebenar, secara bertulis, dalam 3 hari bekerja',
+    g1p:'Anda mendapat skop tetap dan angka tetap. Jika kami tidak dapat mengekalkan harga, kami beritahu sebelum mula — bukan pada invois.',
+    g2h:'Bulan-ke-bulan. Batal bila-bila masa.',
+    g2p:'Tiada ikatan, tiada perangkap tempoh notis, tiada caj keluar. Kami mengekalkan perniagaan anda dengan menjadi berguna, bukan dengan membuat anda sukar keluar.',
+    g3h:'Kami akan beritahu jika anda tidak perlukan kami',
+    g3p:'Jika audit menunjukkan susun atur anda baik, anda akan menerimanya secara bertulis beserta senarai semak untuk mengekalkannya. Kami lebih suka dipercayai daripada dibayar sekali.',
+    g4h:'Orang yang menyusun skop turut ada semasa ia dilancarkan',
+    g4p:'Berasas di Cyberjaya, milik Malaysia, sokongan 9 pagi–6 petang MYT. Tiada antrean luar negara, tiada pengurus akaun yang tidak pernah melihat rangkaian anda.',
+    fQuote:'"Saya bertahun-tahun memerhatikan perniagaan Malaysia yang berkeupayaan kehilangan masa dan wang kerana teknologi yang dipilih untuk mereka dan bukan bersama mereka. Jadi kami membina rakan kongsi yang kami harapkan wujud — yang menerangkan pertimbangan, memadankan skala penyelesaian, dan kekal bertanggungjawab selepas lancar."',
+    fAttrib:'<b>Shamel</b> — Pengasas &amp; CEO, Duta Integra Solutions',
+    prcEyebrow:'Bagaimana ia berfungsi',
+    prcH2:'Empat langkah, dan anda boleh berhenti selepas langkah kedua.',
+    prcLede:'Dua langkah pertama percuma dan tanpa komitmen. Ramai perniagaan mengambil audit dan sebut harga, kemudian memutuskan untuk menunggu satu suku tahun. Itu hasil yang baik.',
+    st1h:'Audit percuma',
+    st1p:'Kami melihat susun atur atau aliran kerja anda dan memberitahu apa yang perlu dibetulkan dahulu, serta anggaran kasarnya. Tiada paksaan.',
+    st1w:'Dalam beberapa hari selepas hubungan pertama',
+    st2h:'Sebut harga tetap',
+    st2p:'Skop, garis masa dan harga secara bertulis. Anda juga akan tahu apa yang kami sengaja biarkan buat masa ini.',
+    st2w:'3 hari bekerja',
+    st3h:'Penyampaian',
+    st3p:'Kami laksanakan dengan semakan mingguan, kerja yang menghormati waktu perniagaan anda, dan tiada jargon dalam kemas kini.',
+    st3w:'Semakan mingguan',
+    st4h:'Sokongan yang kekal',
+    st4p:'Monitoring berterusan, helpdesk dan pelaporan. Jika sesuatu yang kami bina berhenti berfungsi, membaikinya adalah tugas kami — bukan penemuan anda.',
+    st4w:'Bulan-ke-bulan, bila-bila masa',
+    pdEyebrow:'Peraturan Malaysia telah berubah',
+    pdH2:'Notis privasi anda mungkin sudah lapuk.',
+    pdLede1:'Sejak 1 Jun 2025, PDPA pindaan telah memerlukan notis pelanggaran dalam 72 jam, seorang Pegawai Perlindungan Data untuk organisasi yang layak, dan keterpindahan data. Manakala Perkara 7(3) sejak dahulu lagi memerlukan notis privasi anda dalam <strong>Bahasa Malaysia <em>dan</em> Inggeris</strong> — itulah jurang yang paling kerap kami jumpai.',
+    pdLede2:'Kebanyakan PKS yang kami semak ketinggalan dua atau tiga perkara khusus. Membaikinya mengambil hari, bukan bulan — dan ia perkara pertama yang pelanggan besar akan tanya sebelum mereka menandatangani.',
+    pdBtn1:'Lihat senarai semak percuma',
+    pdBtn2:'Minta kami semaknya',
+    pdPackP:'Pilih skop yang anda perlukan. Dokumentasi pada harga tetap, dengan sokongan operasi dalam pakej yang lebih menyeluruh.',
+    pdB1:'Notis privasi dalam BM <em>dan</em> Inggeris',
+    pdB2:'Perkataan persetujuan yang benar-benar boleh dibuktikan',
+    pdB3:'Jadual penyimpanan data dan panduan ringkas kakitangan',
+    pdB4:'Complete: inventori data, pelan pelanggaran dan prosedur hak subjek data',
+    pdB5:'Sustained: semakan pembekal, latihan dan semakan selepas 12 bulan',
+    pdFrom:'Dari RM 599',
+    pdTiers:'Essential <b>RM 599</b> · Complete <b>RM 1,999</b> · Sustained <b>RM 3,999</b>',
+    pdCompare:'Bandingkan semua pakej',
+    pdFromNote:'harga tetap',
+    pdScope:'Tiada retainer. Tiada ikatan kontrak.',
+    pdBtn3:'Mula dengan semakan jurang percuma',
+    pdFine:'30 minit, tanpa caj. Anda akan menerima ringkasan bertulis tentang jurang yang ada — dan jika anda sudah dalam keadaan baik, kami akan beritahu anda begitu.',
+    faqEyebrow:'Jawapan yang terus',
+    faqH2:'Soalan yang anda akan tanya semasa panggilan',
+    faqLede:'Termasuk soalan yang janggal tentang harga, gangguan, dan sama ada AI benar-benar relevan untuk anda lagi.',
+    faqQ1:'Berapa kosnya yang sebenar?',
+    faqA1a:'IT terurus bermula pada <b>RM 799/sebulan</b> untuk sehingga 5 pengguna dan <b>RM 2,500/sebulan</b> Foundation untuk sehingga 20. Projek bermula pada RM 2,500 (integrasi AI), RM 4,000 (migrasi awan) dan RM 5,000 (automasi proses). Harga tetap PDPA Starter Pack: <b>Essential RM 599, Complete RM 1,999 dan Sustained RM 3,999</b>. Semakan jurang PDPA adalah percuma.',
+    faqA1b:'Angka tepat anda datang dalam sebut harga bertulis — tetap, dengan skop dinyatakan. Jika kerja ternyata lebih kecil daripada yang kami sangka, invois juga lebih kecil.',
+    faqQ2:'Adakah saya menandatangani kontrak panjang?',
+    faqA2:'Tidak. Retainer adalah bulan-ke-bulan dan anda boleh berhenti bila-bila masa. Kerja projek dikenakan harga setiap penglibatan dengan skop tetap, jadi tiada komitmen berterusan selepas penyampaian.',
+    faqQ3:'Kami sudah ada orang IT dalaman.',
+    faqA3a:'Kekalkan mereka — biasanya merekalah yang paling kenal perniagaan anda. Kami biasanya mengambil alih bahagian yang memakan minggu mereka: monitoring, patching, sandaran, keselamatan dan mengejar pembekal, serta menjadi lapisan eskalasi mereka apabila sesuatu melebihi satu pasangan tangan.',
+    faqA3b:'Hasilnya biasanya orang IT dalaman anda dapat bekerja pada projek dan bukan pada tiket.',
+    faqQ4:'Adakah migrasi atau sistem baharu mengganggu kerja harian kami?',
+    faqA4:'Itulah tujuannya pelan. Peralihan dijadualkan di luar waktu perniagaan anda, kami bersetuju dengan kedudukan rollback sebelum menyentuh apa-apa, dan anda mendapat semakan mingguan semasa penyampaian supaya tiada kejutan pada Isnin pagi.',
+    faqQ5:'Bagaimana anda kendalikan data kami, dan PDPA?',
+    faqA5a:'Pematuhan PDPA bukan perkhidmatan sampingan bagi kami — ia salah satu daripada empat tiang kami, dan kami memegang diri kami padanya. Secara praktikal: kami bekerja dalam akaun dan sistem yang anda miliki, kami ambil akses minimum yang diperlukan untuk melakukan kerja, dan kami mendokumen apa yang kami sentuh. Kami bukan juruaudit bertauliah dan tidak berpura-pura sedemikian; kami menyediakan dokumentasi, latihan dan amalan yang biasanya diperlukan sebelum audit rasmi.',
+    faqA5b:'Semakan jurang percuma mengenal pasti kekurangan dalam notis privasi dan rekod persetujuan anda. Starter Pack dari RM 599 membantu menanganinya, termasuk notis dalam Bahasa Malaysia dan Inggeris.',
+    faqQ6:'Kami berminat dengan AI, tetapi fikir kami belum bersedia.',
+    faqA6a:'Anda tidak perlukan strategi AI untuk bermula, dan "belum lagi" ialah jawapan yang sah. Kebanyakan pelanggan bermula dengan audit IT atau satu automasi khusus — aliran kerja invois, chatbot pertanyaan pelanggan, atau kerja pelaporan yang seseorang buat setiap Jumaat.',
+    faqA6b:'Jika kami fikir AI adalah alat yang salah untuk masalah anda, kami akan kata begitu dan mencadangkan pembaikan biasa sebaliknya.',
+    faqQ7:'Apa yang berlaku selepas saya hantar borang?',
+    faqA7a:'Anda mendapat balasan dalam satu hari bekerja, daripada seorang manusia, dalam bahasa mudah. Kami akan bertanya beberapa soalan untuk memahami susun atur anda, kemudian menempah panggilan pendek atau kembali dengan skop audit.',
+    faqA7b:'Jika kami bukan yang tepat, kami akan beritahu awal daripada membazir masa anda.',
+    faqQ8:'Perlu kami ganti sistem terkini kami?',
+    faqA8:'Biasanya tidak. Kebanyakan kerja mula pada sistem yang anda sudah gunakan — Google Workspace, Microsoft 365, WhatsApp, perakaunan anda. Ejen AI duduk di atas sistem mereka bukan menggantikan mereka. Jika sesuatu memerlukan perubahan terlebih dahulu, anda akan dengar dalam audit, bersama dengan apa yang memulanya kosten anda.',
+    faqQ9:'Data kami selamat dengan AI terlibat?',
+    faqA9:'Ejen diberi akses yang mereka perlukan dan tidak lebih. Setiap tindakan dicatat, dan seorang orang meluluskan apa yang menyentuh pelanggan atau wang. Kami juga tulis notis privasi dalam BM dan Inggeris dan serasi amalan data dengan PDPA, sehingga keputusan AI tidak menjadi masalah pematuhan anda.',
+    faqQ10:'Boleh kami mulakan dengan satu aliran kerja?',
+    faqA10:'Ya — itulah yang kami syorkan. Satu aliran kerja, satu ejen, satu harga tetap. Anda lihat apakah ia berfungsi pada bulan pertama sebelum komitmen kepada yang lain.',
+    faqQ11:'Apa yang berlaku selepas laman web dilancarkan?',
+    faqA11a:'Anda mendapat serahan dalam keadaan yang anda fahami, dengan dokumentasi dan latihan. Kemudian ada tiga langkah seterusnya, dalam mana-mana urutan yang sesuai anda: penyelenggaraan bulanan jika anda tidak mahu edit sendiri, semakan jurang PDPA jika anda simpan data pelanggan, atau IT terurus jika laman adalah perkara yang menjalankan perniagaan anda. Laman yang menangkap leads dengan betul adalah titik permulaan untuk ejen AI pertama anda.',
+    faqA11b:'Tiada satupun adalah komitmen kepada yang seterusnya. Setiap satu diberi harga atas dasar sendiri.',
+    bandH2:'Dapatkan penilaian operasi dan kesiapan AI percuma.',
+    bandP:'WhatsApp memberi anda balasan paling pantas dan tidak memerlukan apa-apa selain satu mesej. Atau hantar borang di bawah dan kami akan kembali dalam satu hari bekerja dengan jawapan yang terus tentang apa yang perlu dibetulkan dahulu — termasuk jika jawapannya "belum apa-apa".',
+    bandBtn:'Hantar borang sebaliknya',
+    auEyebrow:'Audit operasi &amp; AI percuma',
+    auH2:'Beritahu kami apa yang sebenarnya sedang salah.',
+    auLede:'Enam medan, satu hari bekerja untuk balasan. Anda akan mendapat bacaan jujur tentang apa yang perlu dibetulkan dahulu — dan apa yang perlu dibiarkan.',
+    assessmentShortcut:'Mahukan permulaan kendiri? Lengkapkan penilaian digital 4 minit →',
+    lblName:'Nama anda',
+    lblCompany:'Syarikat',
+    lblEmail:'Emel pekerjaan',
+    lblPhone:'Nombor WhatsApp',
+    lblService:'Apakah yang anda paling perlukan sekarang?',
+    lblMsg:'Apakah masalah yang anda cuba selesaikan?',
+    phCompany:'Syarikat Sdn Bhd / Perusahaan',
+    phMsg:'contoh: Pelayan kami terputus beberapa kali sebulan dan tiada siapa tahu mengapa. Tiga kakitangan pula menghabiskan sebahagian besar hari Jumaat mengumpul laporan secara manual.',
+    optPlease:'Sila pilih…',
+    optManaged:'IT dan awan terurus — kami perlukan sokongan berterusan',
+    optAi:'Operasi AI — kami mahu menghentikan kerja manual',
+    optCloud:'Migrasi awan',
+    optPdpa:'Pematuhan PDPA atau audit keselamatan',
+    optWeb:'Laman web atau alat dalaman',
+    optUnsure:'Tidak pasti — bantu saya fahamkannya',
+    consent:'Saya bersetuju Duta Integra menghubungi saya mengenai pertanyaan ini. Saya telah membaca <a href="/privacy" target="_blank" rel="noopener">notis privasi</a> dan memahami butiran saya hanya digunakan untuk membalas permintaan ini, selaras dengan PDPA Malaysia. <span class="req">*</span>',
+    altK1:'WhatsApp — paling pantas',
+    altK2:'Emel',
+    altK3:'Waktu perniagaan',
+    altK4:'Di mana kami berada',
+    altV1:'Biasanya membalas pada hari bekerja yang sama.',
+    altV2:'Terbaik untuk spesifikasi terperinci atau RFP.',
+    altV3:'Isnin–Jumaat, 9 pagi–6 petang MYT<br>Klien terurus sedia ada: pemantauan &amp; amaran 24/7.',
+    altV4:'F2-22-15, Tamarind Suites, Tamarind Square, Persiaran Multimedia, Cyber 11, 63000 Cyberjaya, Selangor<br>Kunjungan ke lokasi di seluruh Lembah Klang; sokongan jarak jauh ke seluruh negara.',
+    suH3:'Apa kami lakukan dengan butiran anda',
+    suP:'Kami gunakannya untuk menjawab pertanyaan ini dan tiada yang lain — tiada senarai pemasaran, tiada jualan semula, tiada "tawaran rakan kongsi". Mintanya dipadam pada bila-bila masa dan ia selesai.',
+    fDesc:'Rakan IT AI-first untuk PKS Malaysia. Infrastruktur, keselamatan, automasi jualan dan automasi proses di bawah satu bumbung yang bertanggungjawab. Cyberjaya, Selangor.',
+    fH4a:'Perkhidmatan',
+    fH4b:'Syarikat',
+    fH4c:'Bercakap dengan kami',
+    fL1:'Perkhidmatan IT Terurus',
+    fL2:'Perisian &amp; Automasi AI',
+    fL3:'Migrasi Awan',
+    fL4:'Keselamatan &amp; Pematuhan PDPA',
+    fL7:'Automasi Jualan &amp; Pemasaran',
+    fL5:'Senarai semak PDPA (percuma)',
+    fL6:'Cara kami bekerja',
+    fHours:'Isnin–Jumaat, 9 pagi–6 petang MYT',
+    fPrivacy:'Notis privasi',
+    fTerms:'Syarat penggunaan',
+    navProducts:'Produk',
+    navBuiltByUs:'Dibina oleh kami',
+    navAgmxD:'Tadbir urus AGM dengan ejen AI',
+    navDcD:'Dalam pembangunan — perisian penghantaran',
+    navRes:'Percuma',
+    navPortal:'Portal pelanggan',
+    navAiOpsD:'Ejen yang menghapus kerja manual',
+    navMitD:'Asas yang boleh diharap di bawahnya',
+    navSecD:'Risiko, gangguan dan data',
+    navWebD:'Mula kecil, kemudian berkembang',
+    trust6:'Produk dalaman, bukan jualan semula',
+    prbEyebrow:'Situasi yang kebanyakan PKS hadapi',
+    prbH2:'Masih mengejar masalah IT, kelulusan manual dan kerja pentadbiran berulang?',
+    prbLede:'Tiada yang dramatik. Ia hanya empat perkara yang senyap-senyap menguras minggu anda, setiap minggu, dalam hampir setiap perniagaan yang kami audit.',
+    prb1T:'Sokongan yang tidak pernah tiba',
+    prb1D:'Masalah menunggu dalam benang WhatsApp sehingga menjadi downtime. Tiada yang memegang barisan itu, jadi tiada yang boleh berjanji kepada anda satu masa.',
+    prb2T:'Sistem yang tidak bercakap antara satu sama lain',
+    prb2D:'Pertanyaan di WhatsApp, pesanan di satu tempat, stok dalam spreadsheet, akaun di tempat lain. Data yang sama menaip ulang empat kali.',
+    prb3T:'Risiko yang belum diukur',
+    prb3D:'Kata laluan dikongsi, sandaran yang tidak pernah diuji, notis privasi dalam English sahaja. Tiada yang berlaku pada hari anda lakukannya — ia berlaku pada hari orang lain menemukannya.',
+    prb4T:'Kerja manual yang tidak skalabil',
+    prb4D:'Kelulusan, sebut harga dan laporan yang sama dibuat secara manual setiap minggu. Ia berfungsi dengan lapan kakitangan. Ia tidak berfungsi dengan lapan belas.',
+    prbFoot:'Audit percuma memberitahu anda yang mana antara ini patut dibetulkan dahulu — dan yang mana tidak berbaloi untuk dibayar.',
+    svc1From:'IT terurus dari RM 799/sebulan',
+    svc1Scope:'Tahap premium',
+    svc1Cta:'Terokai Operasi AI',
+    svc2From:'Foundation RM 2,500/sebulan',
+    svc2Scope:'Sebanyak 20 pengguna',
+    svc2Cta:'Terokai IT &amp; Awan Terurus',
+    svc3From:'Semakan jurang percuma',
+    svc3Scope:'Starter Pack dari RM 599 tetap',
+    svc3Cta:'Terokai Keselamatan &amp; PDPA',
+    svc4From:'Projek dari RM 2,500',
+    svc4Cta:'Terokai Laman Web &amp; Alat',
+    pfEyebrow:'Bukti keupayaan',
+    pfH2:'Kami membina produk sendiri, bukan sekadar projek orang lain.',
+    pfLede:'Dua perkara dalam pembangunan, dibina oleh pasukan yang sama yang akan mengendalikan sistem anda. Satu sudah hidup untuk anda lihat hari ini; satu lagi masih dibina, dan kami lebih suka memberitahu anda daripada berpura-pura ia sudah siap.',
+    pfAgmxT:'AGMX — platform tadbir urus AGM',
+    pfAgmxD:'Aliran kerja AGM berbantu AI untuk koperasi Malaysia: penyediaan notis, pengesahan kehadiran, resolusi dan minit, dengan ejen AI mengendalikan kertas kerja dan manusia meluluskan apa yang keluar.',
+    pfAgmxStatus:'Pratonton langsung',
+    pfAgmxScope:'Anda boleh buka sekarang',
+    pfAgmxCta:'Buka AGMX',
+    pfDcT:'Duta Connect — perisian penghantaran untuk penjual Malaysia',
+    pfDcD:'Setiap pesanan dari Shopee, Lazada, TikTok Shop dan webstore pada satu skrin, dengan kadar kurier dibandingkan sebelum anda cetak airway bill, dan kemas kini pelanggan dalam BM atau English.',
+    pfDcStatus:'Dalam pembangunan',
+    pfDcScope:'Belum boleh dibeli',
+    pfDcNote:'Kami sedang membina ini. Tiada percubaan untuk didaftar dan tiada harga untuk dibayar, kerana ia belum siap. Jika ia berguna kepada anda, beritahu kami dan kami akan libatkan anda dalam pilot.',
+    pfDcCta:'Beritahu saya apabila siap',
+    pfScnEyebrow:'Contoh ilustrasi',
+    pfScnH2:'Sebelum dan selepas',
+    pfScnLede:'Dua senario yang kami bina dalam cadangan. Ia ilustrasi, bukan hasil klien, dan kami tidak membuat tuntutan prestasi yang diukur.',
+    pfScn1Tag:'Ilustrasi 1',
+    pfScn1T:'Pertanyaan pra-pesanan di WhatsApp',
+    pfScn1B:'Pertanyaan masuk, seseorang menyalin ke spreadsheet untuk menyemak stok, kemudian menulis setiap balasan dengan tangan.',
+    pfScn1A:'Ejen menyemak stok dan harga daripada sistem anda sendiri, menyediakan draf balasan dan sebut harga, dan seseorang meluluskan sebelum ia dihantar.',
+    pfScn2Tag:'Ilustrasi 2',
+    pfScn2T:'Laporan Jumaat',
+    pfScn2B:'Seorang menggabungkan empat spreadsheet setiap Jumaat, menyemak silang nombor dengan tangan, kemudian menghantar e-mel.',
+    pfScn2A:'Ejen berjadual mengumpulkan data semalaman, menandakan apa yang tidak sepadan, dan menyediakan draf ringkasan untuk diluluskan manager.',
+    beforeLbl:'Sebelum',
+    afterLbl:'Selepas',
+  };
+
+  function syncUrl(bm){
+    // Nothing is stored (privacy.html §11), so ?lang=bm is the only way the
+    // choice survives a reload — read once here, written back on toggle.
+    try{
+      var u = new URL(location.href);
+      if (bm) u.searchParams.set('lang', 'bm'); else u.searchParams.delete('lang');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    }catch(e){ /* file:// or a sandboxed frame — the toggle still works */ }
+  }
+
+  function setLang(bm){
+    LANG = bm ? 'bm' : 'en';
+    $$('.lang button').forEach(function(x){
+      x.setAttribute('aria-pressed', String((x.getAttribute('data-lang') === 'bm') === bm));
+    });
+    $$('[data-i18n]').forEach(function(el){
+      var k  = el.getAttribute('data-i18n');
+      var at = el.getAttribute('data-i18n-attr');   // swaps an attribute instead of innerHTML
+      if (el.dataset.en === undefined) el.dataset.en = at ? el.getAttribute(at) : el.innerHTML;
+      var v = bm ? (BM[k] || el.dataset.en) : el.dataset.en;
+      if (at) el.setAttribute(at, v); else el.innerHTML = v;
+    });
+    document.documentElement.lang = bm ? 'ms' : 'en';
+    compute();                                      // slider units + WhatsApp text
+    var sb = document.querySelector('#submitBtn span');
+    if (sb && !(btn && btn.disabled)) sb.textContent = t('submitCta');
+    syncUrl(bm);
+  }
+
+  $$('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang') === 'bm'); });
+  });
+
+  // BM is the site default; ?lang=en opts out (nothing is stored)
+  if (new URLSearchParams(location.search).get('lang') !== 'en') setLang(true);
+})();
+</script>
+<aside id="ask-ai" class="ask-ai" aria-label="Duta Integra Ask AI assistant">
+  <section class="ask-panel" data-ask-panel id="ask-ai-panel" role="dialog" aria-modal="true" hidden aria-labelledby="ask-title">
+    <div class="ask-header"><div><p class="ask-kicker">Duta Integra</p><h2 id="ask-title">Ask AI</h2></div><button type="button" class="ask-close" data-ask-close aria-label="Close Ask AI">×</button></div>
+    <div class="ask-language" data-ask-language>
+      <p class="ask-language-title">Choose a language / Pilih bahasa</p>
+      <p class="ask-language-copy">Select one before asking a question. / Pilih satu bahasa sebelum bertanya.</p>
+      <div class="ask-language-options" role="group" aria-label="Ask AI language / Bahasa Ask AI">
+        <button type="button" data-ask-language-option="en">English</button>
+        <button type="button" data-ask-language-option="bm">Bahasa Malaysia</button>
+      </div>
+    </div>
+    <div class="ask-content" data-ask-content hidden>
+      <p class="ask-disclosure" data-ask-disclosure>A fast website guide using published Duta Integra information. No personal data is required and no live infrastructure action is possible here.</p>
+      <div class="ask-messages" data-ask-messages aria-live="polite"><div class="ask-message ask-assistant"><p data-ask-welcome>Hi. Ask me about the gap check, free IT audit, scorecard, pricing, or the hours calculator.</p></div></div>
+      <div class="ask-suggestions" data-ask-suggestions><button type="button" data-question="How do I use the audit scorecard?" data-question-bm="Bagaimana cara menggunakan scorecard audit?">Scorecard guide</button><button type="button" data-question="What is the free PDPA gap check?" data-question-bm="Apakah semakan jurang PDPA percuma?">Gap check</button><button type="button" data-question="What do hours each loses per week mean?" data-question-bm="Apakah maksud jam yang hilang setiap minggu?">Explain hours</button></div>
+      <form class="ask-form" data-ask-form><label class="sr-only" for="ask-ai-input" data-ask-input-label>Ask a question</label><input id="ask-ai-input" data-ask-input type="text" autocomplete="off" placeholder="Ask about the audit…"><button type="submit" data-ask-submit>Ask</button></form>
+    </div>
+  </section>
+  <button type="button" class="ask-toggle" data-ask-toggle aria-expanded="false" aria-controls="ask-ai-panel"><span aria-hidden="true">✦</span> Ask AI</button>
+</aside>
+<script src="/health-check.js" defer></script>
+<script src="/ask-ai.js" defer></script>
+</body>
+</html>

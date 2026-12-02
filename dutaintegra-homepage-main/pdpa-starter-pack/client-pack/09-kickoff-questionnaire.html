@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Kickoff Questionnaire — Duta Integra PDPA Starter Pack</title>
+<meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_pack.css">
+<style>
+  .qgrid{display:grid;gap:8px}
+  label.q{display:block;margin:14px 0 5px;font-weight:600;font-size:.93rem;color:var(--ink)}
+  label.q span.hint{display:block;font-weight:400;font-size:.84rem;color:var(--muted);margin-top:2px}
+  input[type=text],input[type=email],input[type=number],select,textarea{
+    width:100%;font-family:inherit;font-size:.9rem;color:var(--ink);background:#fff;
+    border:1px solid #cbd6e2;border-radius:7px;padding:8px 10px;line-height:1.5}
+  textarea{min-height:64px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid #7fd0e6;outline-offset:1px;border-color:#0b7ea0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  @media (max-width:560px){.two,.three{grid-template-columns:1fr}}
+  fieldset{border:0;padding:0;margin:0}
+  .qsec{margin-top:26px}
+  .opts{display:flex;gap:16px;flex-wrap:wrap;font-size:.88rem;padding-top:4px}
+  .opts label{display:flex;gap:7px;align-items:center;font-weight:500;color:var(--ink)}
+  .opts input{width:auto;margin:0}
+  #result{font-family:var(--font-head);font-weight:700;font-size:1rem;padding:8px 12px;border-radius:7px;display:inline-block;margin-top:6px}
+  .r-yes{background:#fee2e2;color:#b91c1c}
+  .r-no{background:#dcfce7;color:#15803d}
+  .r-maybe{background:#fef3c7;color:#92400e}
+  #dump{display:none;width:100%;min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;margin-top:14px}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .b2{font-family:var(--font-head);font-weight:600;font-size:.86rem;padding:10px 16px;border-radius:8px;border:1px solid #0b7ea0;background:#0b7ea0;color:#fff;cursor:pointer}
+  .b2.ghost{background:#fff;color:#0b7ea0}
+  .b2:hover{opacity:.9}
+  @media print{
+    input,select,textarea{border:0!important;border-bottom:1px solid #b9c5d4!important;border-radius:0!important;padding:2px 2px!important;background:none!important}
+    textarea{min-height:26px!important;height:auto!important}
+    .btnrow,#dump,.hint{display:none!important}
+    .qsec{margin-top:11px}
+    label.q{margin-top:6px;margin-bottom:3px}
+    h2{margin-top:12px!important}
+    .opts{padding-top:1px;gap:13px}
+    .two,.three{gap:11px}
+    .plain{padding:8px 11px!important;margin:9px 0!important}
+    #result{font-size:.86rem;padding:5px 9px}
+  }
+</style>
+</head>
+<body>
+<button class="printbtn noprint" onclick="window.print()">Print / Save as PDF</button>
+<div class="sheet">
+  <div class="dochead">
+    <div class="brand">DUTA INTEGRA SOLUTIONS · PDPA STARTER PACK</div>
+    <h1>Client Kickoff Questionnaire</h1>
+    <p>Fill this in and send it back. It is the input to every document we produce for you — the more precise your answers, the fewer revisions we need and the faster you get your pack.</p>
+    <div class="docmeta">
+      <span>Document 09</span>
+      <span>Version 1.0</span>
+      <span>Client: <span class="f">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span>
+      <span>Date: <span class="f">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span>
+    </div>
+  </div>
+  <div class="pad">
+
+<div class="note noprint">
+  <p style="margin-bottom:0"><strong>Three ways to complete this:</strong> type into it on screen and press <em>Copy answers</em> at the end to paste into an email · print it and write on it · or fill it in during the kickoff call with us. <strong>Don't skip questions you think don't apply</strong> — write "not applicable" and we'll move on. A blank answer costs us a phone call to resolve, and that slows your delivery.</p>
+</div>
+
+<div class="plain">
+  <p style="margin-bottom:0"><strong>Duta Integra Solutions is not a law firm and does not provide legal advice.</strong> This questionnaire is a working document used to gather the facts we need to prepare practical compliance documents for you. It is not a legal opinion, and completing it does not create any professional relationship. Where your circumstances require a legal opinion, we will tell you and recommend a qualified Malaysian lawyer. Your answers are treated as confidential and used only for this engagement.</p>
+</div>
+
+<form id="kf" onsubmit="return false">
+
+<fieldset>
+<h2 class="qsec" style="border-top:0;padding-top:0;margin-top:14px">A · Your organisation</h2>
+<div class="two">
+  <div><label class="q">Registered name (as per SSM)</label><input type="text" data-q="Registered name"></div>
+  <div><label class="q">SSM registration number<span class="hint">Company number (e.g. 202401000000 (1234567-A)) or business registration number (e.g. 202403123456)</span></label><input type="text" data-q="SSM registration number"></div>
+</div>
+<label class="q">Registered address<span class="hint">As it appears on your SSM certificate — this goes into the privacy notice</span></label>
+<input type="text" data-q="Registered address">
+<label class="q">What does the business actually do?<span class="hint">One sentence, plain language. Avoid industry jargon — we have to describe it to your customers.</span></label>
+<input type="text" data-q="Business description">
+<div class="three">
+  <div><label class="q">Number of staff</label><input type="text" data-q="Staff count"></div>
+  <div><label class="q">Approximate number of customers</label><input type="text" data-q="Customer count"></div>
+  <div><label class="q">Sector</label><input type="text" data-q="Sector"></div>
+</div>
+<label class="q">Website address</label>
+<input type="text" data-q="Website">
+
+<h2>B · The customer journey — where data actually lands</h2>
+<label class="q">Walk through what happens from a customer first contacting you to the job being finished. Where does their information go at each step?<span class="hint">Be concrete. "They WhatsApp us, I quote, then I put their details in the accounting system" tells us more than "we use a CRM".</span></label>
+<textarea data-q="Customer journey"></textarea>
+<label class="q">What information do you collect from a customer?</label>
+<textarea data-q="Customer data collected"></textarea>
+<label class="q">What do you use it for — each purpose, specifically?<span class="hint">"To send invoices", "to arrange delivery", "to follow up on quotes", "to send promotions". Each purpose needs its own justification.</span></label>
+<textarea data-q="Purposes"></textarea>
+
+<h2>C · Systems — where the data lives</h2>
+<p class="hint" style="margin-top:-2px">Tick everything you use. This becomes your data inventory, so accuracy matters more than completeness.</p>
+<div class="opts" id="syswrap">
+  <label><input type="checkbox" data-q="Systems" value="Accounting software"> Accounting software</label>
+  <label><input type="checkbox" data-q="Systems" value="CRM"> CRM</label>
+  <label><input type="checkbox" data-q="Systems" value="POS system"> POS system</label>
+  <label><input type="checkbox" data-q="Systems" value="E-commerce site"> E-commerce site</label>
+  <label><input type="checkbox" data-q="Systems" value="HR / payroll system"> HR / payroll</label>
+  <label><input type="checkbox" data-q="Systems" value="Spreadsheets"> Spreadsheets</label>
+  <label><input type="checkbox" data-q="Systems" value="Email inbox"> Email inbox</label>
+  <label><input type="checkbox" data-q="Systems" value="WhatsApp"> WhatsApp</label>
+  <label><input type="checkbox" data-q="Systems" value="Cloud drive"> Cloud drive</label>
+  <label><input type="checkbox" data-q="Systems" value="Paper files"> Paper files</label>
+</div>
+<label class="q">Name the specific products, and say who can access each one<span class="hint">e.g. "AutoCount — me and the accounts clerk", "Google Drive shared folder — everyone". Access matters as much as storage.</span></label>
+<textarea data-q="Systems detail and access"></textarea>
+<label class="q">Is there a customer list in a spreadsheet somewhere?<span class="hint">There almost always is. This isn't a crime — it just has to be in the inventory, and ideally somewhere less exposed.</span></label>
+<textarea data-q="Spreadsheet customer lists"></textarea>
+
+<h2>D · Premises and CCTV</h2>
+<label class="q">Do you have CCTV or any other recording equipment?</label>
+<div class="opts">
+  <label><input type="radio" name="cctv" data-q="CCTV" value="No CCTV"> No</label>
+  <label><input type="radio" name="cctv" data-q="CCTV" value="Yes - cameras on premises"> Yes — cameras</label>
+  <label><input type="radio" name="cctv" data-q="CCTV" value="Yes - audio recording"> Yes — audio too</label>
+</div>
+<label class="q">If yes: how long is footage kept, who can view it, and is there signage?</label>
+<textarea data-q="CCTV detail"></textarea>
+<label class="q">Do visitors or contractors sign in? Where is that record kept?</label>
+<input type="text" data-q="Visitor sign-in">
+
+<h2>E · Staff and recruitment</h2>
+<label class="q">What employee information do you hold, and where?<span class="hint">IC numbers, bank details, medical certificates, employment history, performance records.</span></label>
+<textarea data-q="Employee data"></textarea>
+<label class="q">Is payroll handled in-house or outsourced? If outsourced, to whom?</label>
+<input type="text" data-q="Payroll">
+<label class="q">What happens to CVs of unsuccessful applicants? How long are they kept?</label>
+<textarea data-q="CVs"></textarea>
+
+<h2>F · Marketing and consent</h2>
+<div class="opts">
+  <label><input type="checkbox" data-q="Marketing channels" value="Email"> Email newsletters</label>
+  <label><input type="checkbox" data-q="Marketing channels" value="WhatsApp broadcast"> WhatsApp broadcasts</label>
+  <label><input type="checkbox" data-q="Marketing channels" value="SMS"> SMS</label>
+  <label><input type="checkbox" data-q="Marketing channels" value="Social media"> Social media ads</label>
+  <label><input type="checkbox" data-q="Marketing channels" value="None"> None</label>
+</div>
+<label class="q">How do people currently agree to receive marketing from you?<span class="hint">Existing mailing list, bought list, past customers, website signup. If any part of the list was purchased or scraped, tell us — it changes the advice, and it's better we know now.</span></label>
+<textarea data-q="Marketing consent"></textarea>
+
+<h2>G · Payments and sensitive data</h2>
+<label class="q">Do you take payments? If so, how?<span class="hint">Cash, bank transfer, card terminal, online gateway. This determines whether financial data is in scope.</span></label>
+<textarea data-q="Payments"></textarea>
+<label class="q">Do you ever hold any of the following?<span class="hint">Health or medical information · biometric data · religious or political views · criminal records · trade union membership · financial account details.</span></label>
+<textarea data-q="Sensitive data"></textarea>
+
+<h2>H · Overseas processing</h2>
+<label class="q">Do you have customers, suppliers, employees or job applicants outside Malaysia?</label>
+<div class="opts">
+  <label><input type="radio" name="ov" data-q="Overseas" value="No"> No</label>
+  <label><input type="radio" name="ov" data-q="Overseas" value="Yes"> Yes</label>
+  <label><input type="radio" name="ov" data-q="Overseas" value="Not sure"> Not sure</label>
+</div>
+<label class="q">Do any of your systems store data on servers outside Malaysia?<span class="hint">Google Drive, Microsoft 365, Xero, Shopify, Mailchimp and most CRM platforms hold data outside Malaysia by default. The answer is usually yes, and that is fine — we just have to document it.</span></label>
+<textarea data-q="Overseas detail"></textarea>
+
+<h2>I · What has happened so far</h2>
+<label class="q">Has any client ever asked you about data protection, or sent you a compliance questionnaire or contract clause on it?<span class="hint">If yes, tell us who and what they asked for — it sets the urgency and what we prioritise.</span></label>
+<textarea data-q="Client compliance requests"></textarea>
+<label class="q">Has anything ever gone wrong — a lost device, an email to the wrong person, a shared password, a suspected scam pretending to be you?</label>
+<textarea data-q="Past incidents"></textarea>
+<label class="q">Do you have any regulator enquiry, complaint or legal matter already in progress?<span class="hint">Tell us at kickoff rather than later. We can work around almost anything disclosed early.</span></label>
+<textarea data-q="Existing matters"></textarea>
+
+<h2>J · Data Protection Officer assessment</h2>
+<p class="hint" style="margin-top:-2px">The PDPA requires a DPO if any one of these applies. Answer roughly — we verify properly during the engagement.</p>
+<div class="three">
+  <div><label class="q">Data subjects (approx.)</label><input type="number" id="ds" data-q="DPO: data subjects" placeholder="e.g. 15000"></div>
+  <div><label class="q">Sensitive/financial data subjects</label><input type="number" id="sens" data-q="DPO: sensitive data subjects" placeholder="e.g. 0"></div>
+  <div><label class="q">Regular monitoring of individuals?</label>
+    <select id="mon" data-q="DPO: systematic monitoring">
+      <option value="no">No</option><option value="yes">Yes</option><option value="maybe">Not sure</option>
+    </select>
+  </div>
+</div>
+<div id="result" class="r-no">Result appears here</div>
+<p class="hint" style="margin-top:6px">If a threshold is met, a DPO must be appointed <em>and</em> registered with the Commissioner within 21 days. The DPO must be Malaysia-resident (or easily contactable here), proficient in Bahasa Malaysia and English, and must have a dedicated email address — not a shared inbox.</p>
+<label class="q">If a DPO is required, who would it be? Do they meet those requirements?</label>
+<input type="text" data-q="Proposed DPO">
+
+<h2>K · Logistics</h2>
+<div class="two">
+  <div><label class="q">Who is our single approver?</label><input type="text" data-q="Approver"></div>
+  <div><label class="q">Their email</label><input type="email" data-q="Approver email"></div>
+</div>
+<label class="q">Who is the best contact for day-to-day questions?</label>
+<input type="text" data-q="Day-to-day contact">
+<label class="q">Contact email for data protection enquiries<span class="hint">This appears in your privacy notice. If you don't want a public address, we'll use a form instead — tell us which you prefer.</span></label>
+<input type="text" data-q="Public data contact">
+<label class="q">When do you need everything finalised by? Is there a client deadline or audit driving this?</label>
+<input type="text" data-q="Deadline">
+<label class="q">Anything else we should know?</label>
+<textarea data-q="Other notes"></textarea>
+</fieldset>
+
+<div class="btnrow noprint">
+  <button type="button" class="b2" onclick="dumpAnswers()">Copy answers as text</button>
+  <button type="button" class="b2 ghost" onclick="window.print()">Print / Save as PDF</button>
+  <button type="button" class="b2 ghost" onclick="if(confirm('Clear every field?')){document.getElementById('kf').reset();calc();}">Reset</button>
+</div>
+<textarea id="dump" readonly></textarea>
+
+</form>
+
+  </div>
+  <div class="foot">
+    <span>Duta Integra Solutions · F2-22-15, Tamarind Suites, Tamarind Square, Persiaran Multimedia, Cyber 11, 63000 Cyberjaya, Selangor</span>
+    <span>support@dutaintegra.my · +60 11-5403 4051</span>
+  </div>
+</div>
+
+<script>
+function calc(){
+  var ds=parseInt(document.getElementById('ds').value||'0',10)||0;
+  var se=parseInt(document.getElementById('sens').value||'0',10)||0;
+  var mo=document.getElementById('mon').value;
+  var r=document.getElementById('result');
+  var reasons=[];
+  if(ds>20000) reasons.push('over 20,000 data subjects');
+  if(se>10000) reasons.push('over 10,000 sensitive data subjects');
+  if(mo==='yes') reasons.push('regular systematic monitoring');
+  if(reasons.length){
+    r.className='r-yes'; r.textContent='DPO likely REQUIRED — '+reasons.join('; ');
+  } else if(mo==='maybe'){
+    r.className='r-maybe'; r.textContent='Needs review — clarify whether monitoring is regular and systematic';
+  } else {
+    r.className='r-no'; r.textContent='No DPO threshold met on these figures — document the assessment';
+  }
+}
+document.getElementById('ds').addEventListener('input',calc);
+document.getElementById('sens').addEventListener('input',calc);
+document.getElementById('mon').addEventListener('change',calc);
+
+function dumpAnswers(){
+  var order=[], map={};
+  document.querySelectorAll('#kf [data-q]').forEach(function(el){
+    var key=el.getAttribute('data-q'), val=null;
+    if(el.type==='checkbox'||el.type==='radio'){
+      if(!el.checked) return;
+      val=el.value;
+    } else {
+      val=(el.value||'').trim();
+      if(!val) return;
+    }
+    if(!(key in map)){ map[key]=[]; order.push(key); }
+    if(map[key].indexOf(val)<0) map[key].push(val);
+  });
+
+  var out=['Kickoff Questionnaire — PDPA Starter Pack','=========================================',''];
+  order.forEach(function(k){
+    out.push(k.toUpperCase()+':');
+    out.push(map[k].join(', '));
+    out.push('');
+  });
+  out.push('DPO ASSESSMENT RESULT:');
+  out.push(document.getElementById('result').textContent);
+  out.push('');
+
+  var txt=out.join('\n');
+  var d=document.getElementById('dump');
+  d.style.display='block'; d.value=txt;
+  d.focus(); d.select();
+
+  var copied=false;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).catch(function(){});
+      copied=true;
+    }
+  }catch(e){}
+  if(!copied){ try{ copied=document.execCommand('copy'); }catch(e){} }
+
+  alert('Your answers are in the box below (' + txt.length + ' characters).' +
+        (copied ? '\n\nAlso copied to your clipboard — paste it straight into an email, or into the drafting prompt in prompts/draft-the-pack.md.'
+                : '\n\nSelect all (Ctrl/Cmd+A) and copy, then paste it into an email or the drafting prompt.'));
+}
+document.querySelectorAll('#kf input,#kf textarea,#kf select').forEach(function(el){
+  el.addEventListener('input',function(){ el.removeAttribute('aria-invalid'); });
+});
+calc();
+</script>
+</body>
+</html>

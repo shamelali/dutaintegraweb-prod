@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071525">
+<meta name="description" content="Assess your SME's digital readiness and create a practical, prioritised improvement brief with Duta Integra.">
+<link rel="canonical" href="https://dutaintegra.my/digital-assessment">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/digital-assessment.css">
+<title>SME Digital Assessment | Duta Integra</title>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to assessment</a>
+<header class="topbar"><a class="brand" href="/" aria-label="Duta Integra home"><span class="brand-mark">D</span><span>Duta Integra</span></a><a class="back-link" href="/">Back to website ↗</a></header>
+<main id="main" class="wrap">
+  <section class="hero"><p class="eyebrow">SME DIGITAL READINESS</p><h1>Know what to improve.<br><span>Know what to do next.</span></h1><p class="hero-copy">A practical assessment for Malaysian SMEs. Identify gaps, prioritise the next 90 days and create a proposal-ready brief for your team.</p><div class="trust-row"><span>✓ No account required</span><span>✓ Takes about 4 minutes</span><span>✓ Your answers stay in this browser</span></div></section>
+  <section class="panel" id="assessment-panel" aria-labelledby="step-title">
+    <div class="progress-head"><span id="step-count">STEP 1 OF 4</span><span id="progress-label">Business profile</span></div><div class="progress-track"><div id="progress-bar"></div></div>
+    <form id="assessment-form" novalidate>
+      <section class="step active" data-step="0"><h2 id="step-title">Tell us about your business</h2><p class="step-copy">This helps frame recommendations around your operating context.</p>
+        <div class="field-grid"><label class="field">Business name <span class="optional">(optional)</span><input name="business" maxlength="100" placeholder="e.g. ABC Trading"></label><label class="field">Industry<select name="industry"><option value="General SME">Select an industry</option><option>Professional services</option><option>Retail & e-commerce</option><option>Food & hospitality</option><option>Logistics & distribution</option><option>Manufacturing</option><option>Construction & property</option><option>Education & training</option><option>Healthcare & wellness</option><option>General SME</option></select></label><label class="field">Team size<select name="team"><option value="1–5 people">1–5 people</option><option>6–20 people</option><option>21–50 people</option><option>51–100 people</option><option>More than 100 people</option></select></label><label class="field">Main goal<select name="goal"><option value="Save time through automation">Save time through automation</option><option>Generate more qualified leads</option><option>Improve IT reliability and security</option><option>Strengthen PDPA practices</option><option>Build or improve a website</option><option>Connect systems and reporting</option></select></label></div>
+      </section>
+      <section class="step" data-step="1"><h2>Rate your current readiness</h2><p class="step-copy">Choose the option that best describes your current situation. Answer honestly; “not sure” is useful information too.</p><div id="question-list" class="question-list"></div><div class="scale-note"><span>0 = Not in place / unsure</span><span>4 = Consistent and reviewed</span></div></section>
+      <section class="step" data-step="2"><h2>Set your delivery constraints</h2><p class="step-copy">Recommendations should fit your capacity and budget—not the other way around.</p><div class="field-grid"><label class="field">Preferred starting budget<select name="budget"><option value="Under RM1,000">Under RM1,000</option><option value="RM1,000–RM3,000">RM1,000–RM3,000</option><option value="RM3,001–RM8,000">RM3,001–RM8,000</option><option value="RM8,001–RM20,000">RM8,001–RM20,000</option><option value="RM20,000+">RM20,000+</option><option value="Need guidance">Need guidance</option></select></label><label class="field">When would you like to start?<select name="timeline"><option>Within 30 days</option><option>Within 1–3 months</option><option>Within 3–6 months</option><option>Exploring for now</option></select></label><label class="field full">What is the biggest friction today? <span class="optional">(optional)</span><textarea name="friction" maxlength="500" rows="3" placeholder="e.g. enquiries are scattered across WhatsApp, spreadsheets and email"></textarea></label></div></section>
+      <section class="step" data-step="3"><div id="results" aria-live="polite"></div></section>
+      <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+      <div class="form-actions"><button type="button" class="button secondary" id="back-button" disabled>Back</button><span class="action-spacer"></span><button type="button" class="button primary" id="next-button">Continue <span aria-hidden="true">→</span></button></div>
+    </form>
+  </section>
+  <section class="privacy-note"><strong>A planning tool, not a certification.</strong> This self-assessment is an initial discussion aid, not a security audit, legal opinion, or PDPA compliance certification. Your answers are processed in this page and are not submitted to Duta Integra.</section>
+</main>
+<footer class="footer"><span>© 2026 Duta Integra Solutions</span><nav><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@dutaintegra.my">Contact</a></nav></footer>
+<script src="/digital-assessment.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPO Appointment Pack — Duta Integra PDPA Starter Pack</title>
+<meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_pack.css">
+<style>
+/* The appointment letter is a single ~880px panel sitting inside a .plain block,
+   which _pack.css marks break-inside:avoid. That pushed it wholesale to a fresh
+   page and left page 2 at 19% fill. Letting the panel break keeps the flow tight;
+   the inner signature lines stay unbreakable so the letter never splits mid-signature. */
+@media print{
+  .plain.letter{break-inside:auto;page-break-inside:auto}
+  .plain.letter .sign{break-inside:avoid;page-break-inside:avoid}
+  /* The pack ends with a 62px signature block + footer spilling onto a third page
+     at ~33% fill. ~200px of compaction pulls them back onto page 2. */
+  .tw{margin:9px 0!important}
+  table{margin:9px 0!important}
+  th,td{padding:5px 8px!important}
+  ul,ol{margin-bottom:6px!important}
+  li{margin-bottom:2px!important}
+  .plain{padding:10px 13px!important;margin:9px 0!important}
+  .plain.letter p{margin-bottom:7px!important}
+  .sign{margin-top:10px!important;padding-top:8px!important}
+  .sign .line{height:22px!important}
+  .sign .lbl{font-size:.72rem!important}
+  .disclaimer{font-size:.71rem!important;line-height:1.42!important;
+              padding-top:8px!important;margin-top:13px!important}
+}
+</style>
+</head>
+<body>
+<button class="printbtn noprint" onclick="window.print()">Print / Save as PDF</button>
+<div class="sheet">
+  <div class="dochead">
+    <div class="brand">DUTA INTEGRA SOLUTIONS · PDPA STARTER PACK</div>
+    <h1>DPO Appointment Pack</h1>
+    <p>Appointment letter, role requirements and the registration steps — for organisations that meet one of the three thresholds.</p>
+    <div class="docmeta">
+      <span>Document 05</span>
+      <span>Version 1.0</span>
+      <span>Prepared for: <span class="f">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span>
+      <span>Date: <span class="f">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span>
+    </div>
+  </div>
+  <div class="pad">
+
+
+<h2>Should you be reading this?</h2>
+<p>Only organisations meeting <strong>any one</strong> of the three thresholds below must appoint a Data Protection Officer. If you do not meet any of them, you are not required to appoint one — and we will have told you so rather than selling you this document.</p>
+<div class="tw"><table>
+  <tr><th>Threshold (any one triggers the requirement)</th><th>Met?</th><th>How we established this</th></tr>
+  <tr><td>Processing personal data of <b>more than 20,000</b> data subjects</td><td></td><td></td></tr>
+  <tr><td>Processing <b>sensitive personal data</b> (including financial information) of <b>more than 10,000</b> data subjects</td><td></td><td></td></tr>
+  <tr><td>Activities involving <b>regular and systematic monitoring</b> of personal data</td><td></td><td></td></tr>
+</table></div>
+
+<h2>What the person must satisfy</h2>
+<p>These are requirements of the role, not preferences. Check them before you appoint.</p>
+<ul>
+  <li><b>Resident in Malaysia</b> (physically present at least 180 days in a calendar year), <em>or</em> easily contactable in Malaysia by any means.</li>
+  <li><b>Proficient in both Bahasa Malaysia and English.</b></li>
+  <li><b>Sound knowledge</b> of the PDPA and any other applicable data protection law.</li>
+  <li><b>Sound understanding of your operations</b> and the personal data processing you actually carry out.</li>
+  <li><b>Understanding of IT and data security.</b></li>
+  <li><b>Integrity, understanding of corporate governance and professional ethics</b> — and the ability to promote a data protection culture internally.</li>
+  <li><b>No conflict of interest</b>, reporting to top management.</li>
+</ul>
+<div class="note">
+  <p style="margin-bottom:0">The DPO may be an internal employee or an external service provider. A single DPO may serve more than one entity, provided they are easily accessible to each. <strong>The DPO must have a dedicated official business email address</strong> — not a shared inbox like info@ — and a written letter of appointment must be prepared as proof, because the registration system asks you to upload it.</p>
+</div>
+
+<h2>Register within 21 days</h2>
+<p>Once appointed, the appointment must be notified to the Commissioner <strong>within 21 days</strong>, by registering through the Personal Data Protection system at <code>daftar.pdp.gov.my</code>. Gather the following in advance so the 21 days are not spent chasing paperwork:</p>
+<div class="tw"><table>
+  <tr><th>Organisation details</th><th>DPO details</th></tr>
+  <tr>
+    <td>Entity type (Sdn Bhd / Enterprise / etc.)<br>SSM / registration number<br>Sector classification<br>PDP registration number, if already registered<br>Official address and contact numbers</td>
+    <td>Full name as per identification<br>NRIC / passport number<br>Business email and phone<br>Date of appointment<br>Letter of appointment (upload)</td>
+  </tr>
+</table></div>
+
+<h2>Letter of appointment</h2>
+<p>Print on your company letterhead, complete, and have it signed before you begin registration.</p>
+<div class="plain letter" style="background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent)">
+<p><strong>APPOINTMENT OF DATA PROTECTION OFFICER</strong></p>
+<p>To: <span class="f" style="min-width:280px">&nbsp;</span></p>
+<p>Date: <span class="f" style="min-width:200px">&nbsp;</span></p>
+<p>We refer to the Personal Data Protection Act 2010 (Act 709) as amended by the Personal Data Protection (Amendment) Act 2024.</p>
+<p>We, <strong><span class="f" style="min-width:300px">&nbsp;</span></strong> (Company Registration No. <span class="f" style="min-width:180px">&nbsp;</span>), hereby appoint <strong><span class="f" style="min-width:260px">&nbsp;</span></strong> as our Data Protection Officer with effect from <span class="f" style="min-width:160px">&nbsp;</span>.</p>
+<p>The Data Protection Officer shall be accountable to the organisation for compliance with the Act, and shall in particular:</p>
+<ol>
+  <li>Advise and monitor our compliance with the Act and any applicable guidelines issued by the Commissioner;</li>
+  <li>Act as the point of contact between the organisation and the Commissioner on matters relating to personal data protection;</li>
+  <li>Maintain records of processing activities, the retention schedule and the data breach register;</li>
+  <li>Receive and coordinate responses to data subject requests under the Act;</li>
+  <li>Lead the response to any personal data breach, including the assessment of harm and any notification required;</li>
+  <li>Promote awareness of data protection within the organisation, including staff training.</li>
+</ol>
+<p>The Data Protection Officer shall report directly to <span class="f" style="min-width:240px">&nbsp;</span> and shall be provided with the resources and access necessary to perform this role, including a dedicated business email address.</p>
+<p>Designated DPO contact: <span class="f" style="min-width:230px">&nbsp;</span> · <span class="f" style="min-width:230px">&nbsp;</span></p>
+<p>Signed for and on behalf of the Company:</p>
+<div class="sign" style="margin-top:16px">
+  <div><div class="line"></div><div class="lbl">Name, designation and signature</div></div>
+  <div><div class="line"></div><div class="lbl">Company stamp</div></div>
+</div>
+<p style="margin-top:18px">Acknowledged and accepted:</p>
+<div class="sign" style="margin-top:16px">
+  <div><div class="line"></div><div class="lbl">Data Protection Officer — signature and date</div></div>
+  <div><div class="line"></div><div class="lbl">NRIC / Passport No.</div></div>
+</div>
+</div>
+
+<p class="disclaimer" style="font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:24px">
+  <strong>Prepared by Duta Integra Solutions. Not legal advice.</strong> We are not a law firm and do not provide legal advice, legal representation or legal opinions. This document is a practical compliance document, not a legal opinion on your position, and it does not create any professional relationship. We do not warrant that the Personal Data Protection Commissioner, any regulator, a court, or any client or counterparty will accept it as achieving compliance — that also depends on how your organisation implements and follows it. Where your circumstances require a legal opinion, instruct a qualified Malaysian lawyer; we will tell you when we believe that is necessary.
+</p>
+
+<div class="plain" style="margin-top:16px">
+  <p style="margin-bottom:0;font-size:.86rem">
+    <strong>Prepared by</strong> Duta Integra Solutions &nbsp;·&nbsp;
+    <strong>Registration completed</strong> (date and SPDP reference): <span class="f">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+  </p>
+</div>
+
+  </div>
+  <div class="foot">
+    <span>Duta Integra Solutions · F2-22-15, Tamarind Suites, Tamarind Square, Persiaran Multimedia, Cyber 11, 63000 Cyberjaya, Selangor</span>
+    <span>support@dutaintegra.my · +60 11-5403 4051</span>
+  </div>
+</div>
+</body>
+</html>

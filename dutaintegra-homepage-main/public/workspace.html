@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#071525">
+  <title>Workspace — Duta Integra</title><meta name="description" content="Private Duta Integra client and delivery workspace.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/workspace.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <header class="topbar"><a class="brand" href="/">Duta Integra <span>WORKSPACE</span></a><nav><a href="/client-portal">Client portal info</a><a href="/">Website</a></nav></header>
+  <main id="main" class="shell">
+    <section class="welcome"><div><p class="eyebrow">PROPOSAL & CLIENT MANAGEMENT</p><h1>Good work, clearly managed.</h1><p class="muted">One workspace for leads, proposals and delivery. Access is restricted to provisioned team members and clients.</p></div><div id="identity" class="identity" aria-live="polite">Checking secure access…</div></section>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section id="loading" class="panel loading">Loading your workspace…</section>
+    <section id="access-error" class="panel error-panel" hidden><h2>Workspace access unavailable</h2><p id="access-message">Your account could not be verified.</p><p>Ask your Duta Integra administrator to confirm your invitation and workspace access policy. No client records are shown until access is verified.</p><a class="button secondary" href="/client-portal">Return to client portal information</a></section>
+    <div id="workspace" hidden>
+      <section class="metrics" aria-label="Workspace summary">
+        <article class="metric"><span>Leads</span><strong id="metric-leads">0</strong><small>Tracked enquiries</small></article>
+        <article class="metric"><span>Open proposals</span><strong id="metric-proposals">0</strong><small>Draft or sent</small></article>
+        <article class="metric"><span>Active projects</span><strong id="metric-projects">0</strong><small>Planned, active or blocked</small></article>
+      </section>
+      <section id="staff-tools" class="panel" hidden>
+        <div class="section-heading"><div><p class="eyebrow">INTERNAL TEAM</p><h2>Record a new lead</h2></div><p class="muted">Only create records for enquiries you are authorised to handle.</p></div>
+        <form id="lead-form" class="form-grid">
+          <label>Company name<input name="company" maxlength="180" required autocomplete="organization"></label>
+          <label>Contact name<input name="contactName" maxlength="120" required autocomplete="name"></label>
+          <label>Work email<input name="email" type="email" maxlength="254" required autocomplete="email"></label>
+          <label>Service interest<select name="serviceInterest"><option>Digital assessment</option><option>Website & lead generation</option><option>AI & workflow automation</option><option>Managed IT & security</option><option>PDPA readiness</option><option>DutaSuite / project operations</option></select></label>
+          <label class="wide">Notes<textarea name="notes" maxlength="3000" rows="2" placeholder="Discovery context, agreed follow-up, or relevant constraints"></textarea></label>
+          <div class="wide actions"><button class="button primary" type="submit">Save lead</button></div>
+        </form>
+        <div class="section-heading subheading"><div><p class="eyebrow">COMMERCIAL</p><h2>Draft a proposal</h2></div><p class="muted">MYR amount is an internal quote. Confirm scope and fees before sending.</p></div>
+        <form id="proposal-form" class="form-grid">
+          <label>Proposal title<input name="title" maxlength="180" required placeholder="e.g. SME Digital Improvement Sprint"></label>
+          <label>Amount (RM)<input name="amount" type="number" min="0" max="100000000" step="0.01" required placeholder="2500.00"></label>
+          <label>Lead ID (optional)<input name="leadId" maxlength="100" placeholder="Paste an existing lead ID"></label>
+          <label>Organisation ID (optional)<input name="organizationId" maxlength="100" placeholder="Required for client visibility"></label>
+          <label>Valid until<input name="validUntil" type="date"></label>
+          <label class="wide">Summary and deliverables<textarea name="summary" maxlength="5000" rows="3" required placeholder="Scope, deliverables, assumptions, exclusions and success measures"></textarea></label>
+          <div class="wide actions"><label class="inline-check"><input type="checkbox" name="sendNow"> Mark as sent after creating</label><button class="button primary" type="submit">Create proposal</button></div>
+        </form>
+        <div class="section-heading subheading"><div><p class="eyebrow">DELIVERY</p><h2>Create a project</h2></div><p class="muted">Use an existing organisation ID from the provisioned client records.</p></div>
+        <form id="project-form" class="form-grid">
+          <label>Organisation ID<input name="organizationId" maxlength="100" required placeholder="e.g. org_example"></label>
+          <label>Project name<input name="name" maxlength="180" required placeholder="e.g. Digital improvement sprint"></label>
+          <label>Related proposal ID (optional)<input name="proposalId" maxlength="100" placeholder="e.g. prop_…"></label>
+          <label>Target date<input name="targetDate" type="date"></label>
+          <label class="wide">Next action<textarea name="nextAction" maxlength="1000" rows="2" placeholder="Owner, next step, or client dependency"></textarea></label>
+          <div class="wide actions"><button class="button primary" type="submit">Create project</button></div>
+        </form>
+      </section>
+      <section class="data-grid">
+        <article class="panel"><div class="section-heading"><div><p class="eyebrow">PIPELINE</p><h2>Leads</h2></div><span class="count" id="lead-count">0</span></div><div id="leads-list" class="records"></div></article>
+        <article class="panel"><div class="section-heading"><div><p class="eyebrow">COMMERCIAL</p><h2>Proposals</h2></div><span class="count" id="proposal-count">0</span></div><div id="proposals-list" class="records"></div></article>
+        <article class="panel full"><div class="section-heading"><div><p class="eyebrow">DELIVERY</p><h2>Projects & next actions</h2></div><span class="count" id="project-count">0</span></div><div id="projects-list" class="records project-records"></div></article>
+      </section>
+      <p class="footnote">Workspace data is private and must only be accessed for authorised business purposes. Changes are recorded in an audit log. Do not upload passwords, payment-card details or unnecessary sensitive personal data.</p>
+    </div>
+  </main>
+  <script src="/workspace.js" defer></script>
+</body>
+</html>

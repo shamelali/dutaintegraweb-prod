@@ -1,0 +1,56 @@
+.DS_Store
+Thumbs.db
+*.bak-*
+*.bak
+node_modules/
+.wrangler/
+wrangler.jsonc
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Environment files and local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*service-account*.json
+
+# Local runtime data
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# Tooling artifacts
+__pycache__/
+*.py[cod]
+# (no trailing slash: tools/node_modules is a symlink to deps/node_modules,
+# and trailing-slash patterns do not match symlinks)
+tools/node_modules
+tools/deps/node_modules/
+
+# Local machine junk / OS artifacts
+.pki/
+.sudo_as_admin_successful
+
+# Local agent tooling and provider configs (never commit)
+.opencode/
+nvidia-nim.jsonc
+
+# Internal uploads (company documents, PII) — not website assets, never commit
+uploads/
+
+# Local working drafts — never commit to main
+duta-connect-madethis/
+duta-connect-ship/
+
+# Third-party reference material kept beside the repo, not part of the site.
+# A copy of this MIT-licensed agent collection used to sit inside this
+# directory; it carries its own .env files and pinned deps, and has no place
+# in the website repo. Ignored so a fresh clone cannot accidentally commit it.
+/500-AI-Agents-Projects/

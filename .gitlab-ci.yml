@@ -97,10 +97,9 @@ secret-scan:
     - node scripts/scan-secrets.mjs --history --verify
 
 # Guards the failure this repo has already hit twice: a bundle committed into the
-# deploy trees that no longer matches web-new/ source. Checks BOTH trees, because
-# Vercel serves Web/ and Cloudflare Pages serves public/, and a half-synced pair
-# ships the old app to one of them. Porcelain rather than `git diff` so a newly
-# emitted hashed bundle counts as drift too.
+# deploy trees that no longer matches web-new/ source. Vercel serves Web/, so the
+# drift check confirms Web/ matches a fresh build of web-new/. Porcelain rather
+# than `git diff` so a newly emitted hashed bundle counts as drift too.
 artifact-drift:
   stage: build
   timeout: 20m
@@ -108,26 +107,26 @@ artifact-drift:
   script:
     - npm run build:web
     - |
-      if [ -n "$(git status --porcelain -- Web/ public/)" ]; then
-        echo "Web/ or public/ is out of date with web-new/ source."
+      if [ -n "$(git status --porcelain -- Web/)" ]; then
+        echo "Web/ is out of date with web-new/ source."
         echo "Run 'npm run build:web' and commit the result."
-        git status --porcelain -- Web/ public/
+        git status --porcelain -- Web/
         exit 1
       fi
-      echo "Both deploy trees match a fresh build of web-new/."
+      echo "Web/ matches a fresh build of web-new/."
   artifacts:
-    name: "pages-public"
+    name: "vercel-web"
     paths:
-      - public/
+      - Web/
     expire_in: 1 week
 
-# Uploads exactly the public/ tree the drift job just rebuilt and verified, so the
+# Uploads exactly the Web/ tree the drift job just rebuilt and verified, so the
 # bytes that got shipped are the bytes that got checked.
 #
-# Runs on every green main. Set CLOUDFLARE_API_TOKEN (and CLOUDFLARE_ACCOUNT_ID) as
-# masked, protected CI/CD variables; with no token the job is not added to the
-# pipeline at all, which is why the rule omits rather than fails.
-deploy-pages:
+# Runs on every green main. Set VERCEL_TOKEN as a masked, protected CI/CD variable;
+# with no token the job is not added to the pipeline at all, which is why the rule
+# omits rather than fails. A failed deploy now fails the pipeline on purpose.
+deploy-vercel:
   stage: deploy
   timeout: 15m
   needs:
@@ -135,30 +134,23 @@ deploy-pages:
       artifacts: true
   rules:
     # Auto-deploy on main: a green pipeline means the site is live, with no human
-    # click in between. The job is still gated on the Cloudflare token, because
-    # without it the deploy cannot run at all — so the rule omits the job instead
-    # of failing every pipeline. A failed deploy now fails the pipeline on purpose;
-    # the old `when: manual` + allow_failure pairing made a broken deploy invisible.
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CLOUDFLARE_API_TOKEN
+    # click in between. The job is gated on the Vercel token, because without it
+    # the deploy cannot run at all — so the rule omits the job instead of failing
+    # every pipeline.
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $VERCEL_TOKEN
       when: on_success
   environment:
     name: production
     url: https://dutaintegra.my
   script:
-    - npm install -g wrangler
-    # --commit-hash is why this runs from CI at all: an upload without it records the
-    # deploying shell's CF_PAGES_COMMIT_SHA as the Pages "Source", which is provenance
-    # about the machine, not about the commit. Here it is the pipeline's own SHA.
-    #
-    # --branch main is load-bearing. CI checks out a detached HEAD, so wrangler cannot
-    # infer the branch from git and falls back to "head" — which Cloudflare treats as a
-    # preview, not production. Without it the upload lands on
-    # head.dutaintegra.pages.dev and the custom domain keeps serving the previous
-    # bundle, so a "successful" deploy ships nothing.
-    - wrangler pages deploy public --project-name=dutaintegra --branch main --commit-hash "$CI_COMMIT_SHA" --commit-message "GitLab CI pipeline $CI_PIPELINE_ID"
+    - npm install -g vercel@latest
+    # `vercel --prod` deploys to the project linked in .vercel/project.json
+    # (dutaintegraweb-prod). VERCEL_TOKEN authenticates; without it the command
+    # fails and the pipeline goes red on purpose.
+    - vercel --prod --token "$VERCEL_TOKEN"
 
 # Closes the gap between "the deploy job returned 0" and "the site changed". Runs
-# only after a real deploy on main, using the same public/ artifact the deploy
+# only after a real deploy on main, using the same Web/ artifact the deploy
 # uploaded, and fails if the custom domain never starts serving this bundle.
 verify-deploy:
   stage: verify-deploy
@@ -166,9 +158,9 @@ verify-deploy:
   needs:
     - job: artifact-drift
       artifacts: true
-    - job: deploy-pages
+    - job: deploy-vercel
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CLOUDFLARE_API_TOKEN
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $VERCEL_TOKEN
       when: on_success
   script:
     - node scripts/verify-deploy.mjs

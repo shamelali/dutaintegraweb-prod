@@ -1,0 +1,205 @@
+# =============================================================================
+# nginx config — dutaintegra.my
+# =============================================================================
+# For a VPS / self-hosted deployment (your repo describes a dependency-free
+# Node HTTP server serving Web/ and implementing POST /api/send-email, so this
+# is likely your actual setup rather than Netlify).
+#
+# If you ARE on Netlify / Cloudflare Pages, ignore this and use ../_headers
+# and ../_redirects instead.
+#
+# Test before reloading:
+#   sudo nginx -t && sudo systemctl reload nginx
+# =============================================================================
+
+# ---- Rate limiting -------------------------------------------------------
+# Two zones, on purpose. Your Node server already rate limits 5/min per IP;
+# these add a layer at the edge so a flood never reaches Node at all.
+#
+#   enquiry    POST /api/send-email — the lead form. Keep this one tight.
+#   analytics  POST /api/analytics  — only receives traffic once analytics.js
+#              is switched to transport:'endpoint'. One pageview emits around
+#              a dozen events, so analytics MUST NOT share zone=enquiry:
+#              tracking would spend the quota the enquiry needs and the lead
+#              form would return 429 (it falls back to WhatsApp, but your
+#              funnel records a failed submission).
+limit_req_zone $binary_remote_addr zone=enquiry:10m   rate=10r/m;
+limit_req_zone $binary_remote_addr zone=analytics:10m rate=60r/m;
+
+# ---- HTTP -> HTTPS --------------------------------------------------------
+server {
+    listen 80;
+    listen [::]:80;
+    server_name dutaintegra.my www.dutaintegra.my;
+
+    # Let's Encrypt renewal must remain reachable over plain HTTP.
+    location /.well-known/acme-challenge/ { root /var/www/certbot; }
+    location / { return 301 https://dutaintegra.my$request_uri; }
+}
+
+# ---- www -> apex -----------------------------------------------------------
+# Pick ONE canonical host and redirect the other, otherwise you split your own
+# SEO across two hostnames. This config makes the apex canonical, matching the
+# canonical tags and the sitemap.
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name www.dutaintegra.my;
+
+    ssl_certificate     /etc/letsencrypt/live/dutaintegra.my/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/dutaintegra.my/privkey.pem;
+
+    return 301 https://dutaintegra.my$request_uri;
+}
+
+# ---- Main site (apex canonical) -------------------------------------------
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name dutaintegra.my;
+
+    ssl_certificate     /etc/letsencrypt/live/dutaintegra.my/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/dutaintegra.my/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_session_cache   shared:SSL:10m;
+    ssl_session_timeout 1d;
+
+    root  /var/www/dutaintegra;
+    index index.html;
+
+    charset utf-8;
+    client_max_body_size 2m;   # enquiry form posts are tiny; keeps abuse cheap
+
+    # ---- Security headers -------------------------------------------------
+    # IMPORTANT nginx quirk: add_header in a nested location REPLACES the
+    # parent's add_header list rather than merging it. That's why the headers
+    # are repeated in the /assets/ and /api/ blocks below. If you add a new
+    # location, copy the full set into it or the security headers silently
+    # disappear for that path.
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+    add_header X-Frame-Options           "SAMEORIGIN" always;
+    add_header X-Content-Type-Options    "nosniff" always;
+    add_header Referrer-Policy           "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy        "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
+    # 'unsafe-inline' is needed for the inline <script> blocks in the homepage,
+    # privacy notice and scorecard. Move them to external files to remove it.
+    add_header Content-Security-Policy   "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; form-action 'self' https://wa.me; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" always;
+
+    # ---- Compression ------------------------------------------------------
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_comp_level 6;
+    gzip_types text/plain text/css text/xml application/json application/javascript
+               application/xml+rss image/svg+xml application/manifest+json;
+
+    # ---- Clean URLs for the new static pages ------------------------------
+    # These MUST resolve to files, not to the SPA, or you get the empty pages
+    # back. Using `try_files` with the explicit filename is enough because an
+    # exact-match location wins over the / location below.
+    location = /privacy        { try_files /privacy.html =404; }
+    location = /privacy/       { try_files /privacy.html =404; }
+    location = /audit-scorecard  { try_files /audit-scorecard.html =404; }
+    location = /audit-scorecard/ { try_files /audit-scorecard.html =404; }
+    location = /scorecard      { try_files /audit-scorecard.html =404; }
+    location = /audit          { try_files /audit-scorecard.html =404; }
+
+    # Short links for outreach / WhatsApp messages
+    location = /wa {
+        return 302 "https://wa.me/601154034051?text=Hi%20Duta%20Integra!%20I%27d%20like%20a%20free%20IT%20audit.";
+    }
+
+    # Footer links that currently lead to empty pages
+    location = /stats    { return 301 /services; }
+    location = /insights { return 301 /services; }
+
+    # ---- Enquiry API ------------------------------------------------------
+    location /api/ {
+        limit_req zone=enquiry burst=5 nodelay;
+        limit_req_status 429;
+
+        proxy_pass         http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header   Host              $host;
+        proxy_set_header   X-Real-IP         $remote_addr;
+        proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+        proxy_read_timeout 15s;
+        proxy_connect_timeout 5s;
+
+        # Re-declared because of the add_header inheritance quirk.
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy        "strict-origin-when-cross-origin" always;
+        add_header Cache-Control          "no-store" always;
+        add_header X-Robots-Tag           "noindex" always;
+
+        # IMPORTANT: your Node server validates the Origin header against
+        # ALLOWED_ORIGINS. Make sure BOTH https://dutaintegra.my and
+        # https://www.dutaintegra.my are on that list, or every submission
+        # returns 403 and the lead is lost.
+    }
+
+    # ---- Analytics API ----------------------------------------------------
+    # Reached only once analytics.js is switched from transport:'noop' to
+    # 'endpoint'. An exact-match location outranks the /api/ prefix above, so
+    # it lands here and draws from the analytics zone, never from enquiry.
+    # Requires a POST /api/analytics route on the Node server — without it
+    # every event 404s and analytics.js discards it silently.
+    location = /api/analytics {
+        # burst=30 nodelay: one pageview can emit ~12 events in a second or
+        # two (scroll depth x4, landed_with_source, calc_engage, calc_handoff,
+        # each WhatsApp click). Without the burst, a normal visit throttles
+        # itself and the tail events are lost.
+        limit_req zone=analytics burst=30 nodelay;
+        limit_req_status 429;
+
+        proxy_pass         http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header   Host              $host;
+        proxy_set_header   X-Real-IP         $remote_addr;
+        proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+        proxy_read_timeout 15s;
+        proxy_connect_timeout 5s;
+
+        # Re-declared because of the add_header inheritance quirk (see above).
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy        "strict-origin-when-cross-origin" always;
+        add_header Cache-Control          "no-store" always;
+        add_header X-Robots-Tag           "noindex" always;
+    }
+
+    # ---- Static caching ---------------------------------------------------
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable" always;
+        # Re-declared (see note above)
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+        access_log off;
+    }
+
+    location = /og-image-v2.jpg {
+        expires 7d;
+        add_header Cache-Control "public, max-age=604800, must-revalidate" always;
+    }
+
+    location = /sitemap.xml { add_header Content-Type "application/xml"; }
+    location = /robots.txt  { access_log off; }
+
+    # ---- SPA fallback -----------------------------------------------------
+    # Only reached when nothing above matched. The bare five PHP-exploit
+    # probes that hit every server are answered with 444 (close connection).
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    location ~* \.(php|asp|aspx|jsp|cgi)$ { return 444; }
+
+    # ---- Logging ----------------------------------------------------------
+    access_log /var/log/nginx/dutaintegra.access.log;
+    error_log  /var/log/nginx/dutaintegra.error.log warn;
+}

@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDPA Starter Pack — Duta Integra Solutions</title>
+<meta name="description" content="A fixed-price PDPA compliance pack for Malaysian SMEs: bilingual privacy notice, consent capture, retention schedule, breach response plan and DPO appointment. Delivered in two weeks.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<!--
+  ===========================================================================
+  PDPA STARTER PACK — CLIENT-FACING OFFER SHEET
+  ===========================================================================
+  This is the document you send a prospect. Print to PDF from the browser
+  (Ctrl/Cmd+P) — pagination is set so it comes out as clean A4 pages.
+
+  Voice rule for this document: no fear-selling. The legal facts are stated
+  plainly and the reader is trusted to draw the conclusion. Malaysian SME
+  owners are sold to constantly; a calm, specific document stands out.
+
+  BEFORE SENDING: replace {{...}} tokens in the footer block with your details,
+  and confirm every price matches what you actually want to charge.
+  ===========================================================================
+-->
+<style>
+:root{
+  --ink:#0a2540; --body:#2a3a52; --muted:#5a677d; --line:#dbe3ec; --panel:#f7f9fc;
+  --accent:#0b7ea0; --accent-dark:#075e79; --accent-soft:#eef7fa;
+  --amber:#b45309; --amber-soft:#fffbeb;
+  --font-sans:'Inter',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-head:'Space Grotesk','Inter',ui-sans-serif,system-ui,-apple-system,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#eef2f7;color:var(--body);font-family:var(--font-sans);
+  font-size:14.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-head);color:var(--ink);line-height:1.2;letter-spacing:-.02em;margin:0;font-weight:600}
+p{margin:0 0 11px}
+a{color:var(--accent)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:6px}
+.ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.sheet{background:#fff;width:min(880px,100%);margin:0 auto 20px;box-shadow:0 4px 24px rgba(10,37,64,.09);overflow:hidden}
+.pad{padding:32px 44px}
+@media (max-width:640px){.pad{padding:22px 20px}}
+
+/* ---------- cover band ---------- */
+.band{background:linear-gradient(135deg,#062b3a,#0a2540 52%,#08182c);color:#fff;padding:34px 44px 30px;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;background:radial-gradient(62% 92% at 14% 0%,rgba(0,212,255,.22),transparent 62%)}
+.band > *{position:relative;z-index:1}
+@media (max-width:640px){.band{padding:24px 20px}}
+.brandrow{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.brandmark{width:31px;height:31px;border-radius:10px;background:linear-gradient(135deg,#00d4ff,#00b7d7);display:grid;place-items:center;color:#032430;flex:0 0 auto}
+.brandmark .ico{width:18px;height:18px;stroke-width:2.4}
+.brandname{font-family:var(--font-head);font-weight:700;font-size:1.06rem;letter-spacing:-.02em;color:#fff}
+.band .kicker{font-family:var(--font-head);font-size:.68rem;font-weight:700;letter-spacing:.19em;text-transform:uppercase;color:#00d4ff;margin-bottom:10px}
+.band h1{color:#fff;font-size:clamp(1.55rem,3.8vw,2.15rem);margin-bottom:10px;letter-spacing:-.03em}
+.band .lede{color:#b9cfe0;font-size:.97rem;max-width:62ch;margin:0}
+.band .lede b{color:#fff;font-weight:600}
+
+/* ---------- headings ---------- */
+h2{font-size:1.14rem;margin:26px 0 10px;padding-bottom:7px;border-bottom:2px solid var(--line)}
+h2:first-of-type{margin-top:4px}
+h3{font-size:.98rem;margin:18px 0 7px}
+
+/* ---------- fact strip ---------- */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin:18px 0 6px}
+.facts div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.facts .k{font-family:var(--font-head);font-size:.63rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.facts .v{font-family:var(--font-head);font-size:1.22rem;font-weight:700;color:var(--ink);line-height:1.15}
+.facts .v small{display:block;font-size:.72rem;font-weight:500;color:var(--muted);margin-top:2px;letter-spacing:0}
+
+/* ---------- callout ---------- */
+.note{background:var(--amber-soft);border:1px solid #fde68a;border-left:3px solid #d97706;border-radius:9px;padding:14px 17px;margin:16px 0}
+.note p:last-child{margin-bottom:0}
+.note strong{color:#7c4a03}
+.plain{background:var(--accent-soft);border:1px solid #cfe7f0;border-left:3px solid var(--accent);border-radius:9px;padding:14px 17px;margin:16px 0}
+.plain p:last-child{margin-bottom:0}
+
+/* ---------- tiers ---------- */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px}
+@media (max-width:760px){.tiers{grid-template-columns:1fr}}
+.tier{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;position:relative;background:#fff}
+.tier.best{border:2px solid var(--accent);box-shadow:0 14px 34px -20px rgba(11,126,160,.5)}
+.tier .tag{position:absolute;top:-11px;left:20px;background:var(--accent);color:#fff;font-family:var(--font-head);
+  font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 11px;border-radius:99px}
+.tier h3{font-size:1.04rem;margin:0 0 4px}
+.tier .who{font-size:.79rem;color:var(--muted);margin-bottom:14px;min-height:34px}
+.tier .price{font-family:var(--font-head);font-size:1.85rem;font-weight:700;color:var(--ink);line-height:1;letter-spacing:-.03em}
+.tier .price small{font-family:var(--font-sans);font-size:.78rem;font-weight:500;color:var(--muted);letter-spacing:0}
+.tier ul{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.tier li{display:flex;gap:9px;font-size:.845rem;color:var(--body);margin:0;line-height:1.45}
+.tier li .ico{width:15px;height:15px;color:var(--accent);flex:0 0 15px;margin-top:4px}
+.tier li.off{color:#9aa6b6}
+.tier li.off .ico{color:#c3ccd7}
+
+/* ---------- deliverables table ---------- */
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.86rem}
+th,td{text-align:left;padding:9px 12px;border:1px solid var(--line);vertical-align:top}
+th{background:var(--panel);font-family:var(--font-head);font-size:.78rem;font-weight:600;color:var(--ink)}
+td:first-child{font-weight:600;color:var(--ink);width:31%}
+
+/* ---------- timeline ---------- */
+.tl{display:grid;gap:10px;margin:14px 0}
+.tl .row{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:start;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.tl .row:last-child{border-bottom:0;padding-bottom:0}
+.tl .when{font-family:var(--font-head);font-size:.76rem;font-weight:700;color:var(--accent);letter-spacing:.02em}
+.tl .what{font-size:.86rem}
+.tl .what b{display:block;color:var(--ink);font-weight:600;font-size:.89rem}
+
+/* ---------- faq ---------- */
+.faq{border-top:1px solid var(--line)}
+.faq dt{font-family:var(--font-head);font-weight:600;color:var(--ink);font-size:.9rem;padding-top:13px}
+.faq dd{margin:5px 0 0;padding-bottom:13px;border-bottom:1px solid var(--line);font-size:.865rem}
+.faq dd:last-child{border-bottom:0}
+
+/* ---------- cta ---------- */
+.cta{background:linear-gradient(135deg,#062b3a,#0a2540);color:#fff;border-radius:12px;padding:24px 26px;margin-top:22px}
+.cta h3{color:#fff;font-size:1.12rem;margin-bottom:7px}
+.cta p{color:#b9cfe0;margin-bottom:12px;font-size:.9rem}
+.cta .contacts{font-family:var(--font-head);font-weight:600;color:#fff;font-size:.95rem;line-height:1.7}
+.cta .contacts span{color:#00d4ff}
+
+.fineprint{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;font-size:.72rem;color:var(--muted);line-height:1.6}
+.foot{background:var(--ink);color:#93a9bd;padding:16px 44px;font-size:.76rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:640px){.foot{padding:14px 20px}}
+
+.printbtn{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--accent);color:#fff;border:0;border-radius:11px;
+  padding:13px 20px;font:inherit;font-family:var(--font-head);font-weight:600;cursor:pointer;box-shadow:0 10px 26px -10px rgba(11,126,160,.8)}
+.printbtn:hover{background:var(--accent-dark)}
+.langset{position:fixed;left:20px;bottom:20px;z-index:50;display:flex;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 4px 18px rgba(10,37,64,.12)}
+.langset button{border:0;background:#fff;color:var(--muted);padding:10px 13px;font:inherit;font-family:var(--font-head);font-size:.78rem;font-weight:700;cursor:pointer}
+.langset button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.langset button:focus-visible,.printbtn:focus-visible{outline:3px solid #ffcf5a;outline-offset:2px}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:10mm}
+@media print{
+  html{font-size:12px}        /* ~9pt printed body — the sweet spot that lands this on 3 pages */
+  body{background:#fff}
+  .sheet{width:auto;margin:0;box-shadow:none;padding:0}
+  .pad{padding:0}
+  .band{padding:22px 0 20px}
+  .foot{padding:12px 0;background:none;color:var(--muted);border-top:1px solid var(--line)}
+  .band,.cta,.tier.best,.facts div,.note,.plain,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* Repeat the table header if the table crosses a page boundary, so the
+     reader always knows which column is which. */
+  thead{display:table-header-group}
+  tfoot{display:table-footer-group}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  h2{margin:16px 0 7px;padding-bottom:5px}
+  h3{margin:12px 0 5px}
+  table{margin:10px 0}
+  th,td{padding:6px 9px}
+  /* CRITICAL: the screen breakpoint below is 760px, but an A4 sheet with
+     12mm margins is only ~703px wide. Without this rule, print silently
+     inherits the MOBILE single-column layout, which stacks the three tiers
+     930px tall and splits them across a page break — unusable for comparison. */
+  .tiers{grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 6px}
+  .tier{padding:15px}
+  .faq dt{padding-top:7px;font-size:.88rem}
+  .faq dd{padding-bottom:7px;margin-top:4px;font-size:.85rem}
+  .tl .row{padding-bottom:7px}
+  .tl{gap:6px;margin:9px 0}
+  .cta{padding:16px 18px;margin-top:14px}
+  .fineprint{margin-top:14px;padding-top:10px}
+  h2,h3{break-after:avoid;page-break-after:avoid}
+  .pagebreak{break-before:page;page-break-before:always}
+  .tiers,.tier,.facts div,.note,.plain,.tl .row,.cta,table tr{break-inside:avoid;page-break-inside:avoid}
+  .noprint{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="langset noprint" role="group" aria-label="Language / Bahasa">
+  <button type="button" id="btnEn" aria-pressed="false">EN</button>
+  <button type="button" id="btnBm" aria-pressed="true">BM</button>
+</div>
+<button class="printbtn noprint" id="printBtn">Print / Save as PDF</button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13l1-8z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5.2 5.2L20 6.8"/></symbol></svg>
+
+<div class="sheet">
+
+  <!-- ================= COVER ================= -->
+  <div class="band">
+    <div class="brandrow">
+      <span class="brandmark"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+      <span class="brandname">Duta Integra Solutions</span>
+    </div>
+    <p class="kicker">PDPA Starter Pack</p>
+    <h1>Get your business compliant — in two weeks, for a fixed price.</h1>
+    <p class="lede">Malaysia's data protection rules changed. Since <b>1 June 2025</b> the amended PDPA has required breach notification, a Data Protection Officer for qualifying organisations, and data portability. Most SMEs haven't caught up — not because they don't care, but because nobody explained what was actually required of them.</p>
+    <p class="lede" style="margin-top:10px">This pack gives you the documents, the process and the paperwork. We write them, you approve them, you're done.</p>
+  </div>
+
+  <div class="pad">
+
+    <!-- ================= WHAT CHANGED ================= -->
+    <h2>What actually changed — and whether it applies to you</h2>
+    <p>Set out plainly, with no exaggeration. If any of these sound like your business, the pack is for you.</p>
+
+    <div class="facts">
+      <div><div class="k">Breach notification</div><div class="v">72 hours<small>To notify the Commissioner, once you're aware of a breach</small></div></div>
+      <div><div class="k">Then notify individuals</div><div class="v">7 days<small>After notifying the Commissioner, if harm is likely</small></div></div>
+      <div><div class="k">Privacy notice</div><div class="v">2 languages<small>Bahasa Malaysia <em>and</em> English — section 7(3)</small></div></div>
+      <div><div class="k">DPO thresholds</div><div class="v">20,000<small>Data subjects, or 10,000 with sensitive data</small></div></div>
+    </div>
+
+    <div class="note">
+      <p><strong>The honest version.</strong> Most SMEs under 20,000 customers will not be required to appoint a DPO, and may never suffer a reportable breach. So why do anything?</p>
+      <p style="margin-bottom:0">Because three things are true whether or not a regulator ever knocks. Larger clients and tenders now ask for a compliance position before they'll sign. You cannot respond to a breach in 72 hours if you've never written down who decides what. And the notice on your website is the difference between collecting consent properly and collecting data you can't lawfully use. None of that requires a fine to matter.</p>
+    </div>
+
+    <!-- ================= WHAT YOU GET ================= -->
+    <h2>What you receive</h2>
+    <table>
+      <thead>
+        <tr><th>Deliverable</th><th>What it is</th></tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td>Privacy notice<br><span style="font-weight:400;color:var(--muted)">BM + English</span></td>
+        <td>A written notice covering all eight disclosure items section 7 requires, published in <strong>both Bahasa Malaysia and English</strong> as the Act demands. Written in your voice, for your actual data — not a template you found online.</td>
+      </tr>
+      <tr>
+        <td>Consent capture</td>
+        <td>Exact wording for your website forms, WhatsApp enquiries and paper forms, plus the record-keeping so you can <em>prove</em> consent was given. Consent you can't evidence is consent you can't rely on.</td>
+      </tr>
+      <tr>
+        <td>Data inventory<br><span style="font-weight:400;color:var(--muted)">and retention schedule</span></td>
+        <td>What personal data you hold, where it lives, who can see it, and how long you keep it before it's destroyed. This is the document that makes everything else possible — and the first thing a serious client asks for.</td>
+      </tr>
+      <tr>
+        <td>Breach response plan</td>
+        <td>A one-page runbook: who decides, who calls whom, and what happens in the first hour, the first 24, and the 72. With the actual notification steps and a breach register.</td>
+      </tr>
+      <tr>
+        <td>Data subject rights procedure</td>
+        <td>How you handle an access, correction or portability request — including the <strong>21-day</strong> response deadline — so the first one doesn't catch you out.</td>
+      </tr>
+      <tr>
+        <td>DPO appointment pack<br><span style="font-weight:400;color:var(--muted)">if the thresholds apply</span></td>
+        <td>Appointment letter, role description and the registration steps for <code>daftar.pdp.gov.my</code>, which must be completed within <strong>21 days</strong> of appointing.</td>
+      </tr>
+      <tr>
+        <td>Staff one-pager</td>
+        <td>Plain-language guidance for your team. Most breaches are human, and training is one of the cheapest controls you can put in place.</td>
+      </tr>
+      </tbody>
+    </table>
+
+  </div><!-- /pad -->
+
+  <!-- ================= PACKAGES ================= -->
+  <div class="pad">
+    <h2>Packages</h2>
+    <p>All three are fixed-price. All three include the privacy notice, consent capture and the staff one-pager — the difference is how far into the operational side you want to go.</p>
+
+    <div class="tiers">
+      <div class="tier">
+        <h3>Essential</h3>
+        <p class="who">Core privacy documents tailored to your business.</p>
+        <div class="price">RM 599<small> fixed</small></div>
+        <ul>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Privacy notice, BM + English</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Consent wording for your forms</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Staff one-pager</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Retention schedule</li>
+          <li class="off"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Breach response plan</li>
+          <li class="off"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>DPO appointment pack</li>
+        </ul>
+      </div>
+
+      <div class="tier best">
+        <span class="tag">Recommended</span>
+        <h3>Complete</h3>
+        <p class="who">Documentation plus practical procedures for your team.</p>
+        <div class="price">RM 1,999<small> fixed</small></div>
+        <ul>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Everything in Essential</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Data inventory — what you hold and where</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Breach response plan + breach register</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Data subject rights procedure</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>DPO appointment pack, if thresholds apply</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>60-minute walkthrough with your team</li>
+        </ul>
+      </div>
+
+      <div class="tier">
+        <h3>Sustained</h3>
+        <p class="who">For businesses with sensitive data, or clients who audit you.</p>
+        <div class="price">RM 3,999<small> fixed</small></div>
+        <ul>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Everything in Complete</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Cross-border transfer assessment</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Vendor and processor contract review</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Staff training session, up to 20 people</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>12-month review and update</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Named contact for client compliance questions</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="font-size:.82rem;color:#44536b;margin-top:4px">Prices in MYR, excluding SST where applicable. No retainer, no lock-in, no annual renewal fee — the documents are yours to keep and reuse.</p>
+
+    <!-- ================= TIMELINE ================= -->
+    <h2>Two weeks, and we do the work</h2>
+    <div class="tl">
+      <div class="row"><div class="when">Day 1</div><div class="what"><b>Kickoff call — 45 minutes</b>We ask what data you hold, which systems hold it, and who touches it. You don't need to prepare anything or fill in a questionnaire beforehand.</div></div>
+      <div class="row"><div class="when">Days 2–7</div><div class="what"><b>We draft everything</b>Notice, consent wording, inventory, retention schedule and the breach plan — written for your business, not pasted from a template.</div></div>
+      <div class="row"><div class="when">Day 8</div><div class="what"><b>You review, we revise</b>One consolidated round of changes. We'd rather you read it properly than nod it through.</div></div>
+      <div class="row"><div class="when">Days 9–14</div><div class="what"><b>Publish and hand over</b>Notice live on your site, consent wording in your forms, DPO registered if required. Then a walkthrough so your team knows what to do if something goes wrong.</div></div>
+    </div>
+
+    <div class="plain">
+      <p style="margin-bottom:0"><strong>What we need from you:</strong> an hour on day one, and someone who can approve the final documents. That's genuinely it. We're set up to work around businesses that don't have a spare person for compliance projects.</p>
+    </div>
+  </div><!-- /pad -->
+
+  <!-- ================= FAQ + CTA ================= -->
+  <div class="pad">
+    <h2>Questions we get asked</h2>
+    <dl class="faq">
+      <dt>Are we actually breaking the law right now?</dt>
+      <dd>Probably not, and we won't tell you that you are just to make a sale. What's usually true is that you have gaps — most commonly a privacy notice that only exists in English, or no way to evidence consent. Those are fixable, and fixing them is what this pack does.</dd>
+
+      <dt>We're a small business. Doesn't this only apply to big companies?</dt>
+      <dd>The PDPA applies to any business processing personal data in a commercial transaction, with no size floor. The parts that are threshold-based — the Data Protection Officer, for instance — genuinely don't apply to most SMEs, and we'll tell you if you're below them rather than selling you something you don't need.</dd>
+
+      <dt>Isn't this just a template you'll fill in?</dt>
+      <dd>No, and that's deliberate. The notice has to describe the data <em>you</em> actually hold, for <em>your</em> purposes. A downloaded template that names the wrong categories is worse than none — it documents a claim you can't stand behind.</dd>
+
+      <dt>Do we need a lawyer to review this?</dt>
+      <dd>These are operational documents, not legal advice, and we'll say so in writing. For most SMEs they're exactly the right level. If your business handles sensitive data at scale, or a client contract demands a formal legal opinion, we'll tell you that you need a lawyer as well — and we'd rather say it up front than have you find out later.</dd>
+
+      <dt>What if we already have a privacy policy on our website?</dt>
+      <dd>Then we'll start by reviewing it, and it may only need updating rather than replacing. Send it to us with the kickoff and we'll tell you plainly which it is. Roughly half the policies we see are English-only, which is the most common single gap.</dd>
+
+      <dt>Will this turn into a long contract?</dt>
+      <dd>No. It's a fixed price for a fixed set of documents. There's no retainer attached and nothing auto-renews. If you want ongoing IT or automation support afterwards we'd be glad to talk about it, but that's a separate conversation and you're not obliged to have it.</dd>
+    </dl>
+
+    <div class="cta">
+      <h3>Start with the free gap check</h3>
+      <p>Before you commit to anything, let us spend 30 minutes looking at what you currently have. You'll get a short written summary of where the gaps are — and if you're already in good shape, we'll say so and you'll have lost nothing but half an hour.</p>
+      <p class="contacts">
+        WhatsApp &nbsp;<span>+60 11-5403 4051</span><br>
+        Email &nbsp;<span>support@dutaintegra.my</span>
+      </p>
+    </div>
+
+    <p class="fineprint">
+      <strong>About this document.</strong> Prices shown are for the standard scope described above and are valid for 30 days from the date of issue; complex businesses may need a tailored quote, which we'll agree with you in writing before starting. Duta Integra Solutions provides compliance documentation and IT services. We are not a law firm and this document, and the deliverables described in it, do not constitute legal advice or a legal opinion. Where a matter requires legal advice, we will tell you so and recommend you consult a qualified lawyer. Nothing here guarantees any particular regulatory outcome.
+    </p>
+  </div><!-- /pad -->
+
+  <div class="foot">
+    <span>Duta Integra Solutions · F2-22-15, Tamarind Suites, Tamarind Square, Persiaran Multimedia, Cyber 11, 63000 Cyberjaya, Selangor</span>
+    <span>support@dutaintegra.my · +60 11-5403 4051 · dutaintegra.my</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var maps = [
+    ['.band .kicker', ['Pakej Permulaan PDPA']],
+    ['.band h1', ['Jadikan perniagaan anda patuh — dalam dua minggu, pada harga tetap.']],
+    ['.band .lede', [
+      'Peraturan perlindungan data Malaysia telah berubah. Sejak <b>1 Jun 2025</b>, pindaan PDPA mewajibkan pemberitahuan pelanggaran, Pegawai Perlindungan Data untuk organisasi yang memenuhi ambang, dan kebolehalihan data. Kebanyakan PKS masih belum mengejar perubahan ini — bukan kerana mereka tidak peduli, tetapi kerana tiada siapa menerangkan perkara yang sebenarnya diperlukan.',
+      'Pakej ini menyediakan dokumen, proses dan kertas kerja yang anda perlukan. Kami menyediakannya, anda meluluskannya, selesai.'
+    ]],
+    ['.sheet > .pad > h2', [
+      'Apa yang sebenarnya berubah — dan sama ada ia terpakai kepada anda',
+      'Apa yang anda terima',
+      'Pakej',
+      'Dua minggu, kami uruskan kerja',
+      'Soalan yang sering ditanya'
+    ]],
+    ['.sheet > .pad > p', [
+      'Diterangkan dengan jelas, tanpa keterlaluan. Jika mana-mana perkara ini kedengaran seperti keadaan perniagaan anda, pakej ini sesuai untuk anda.',
+      'Ketiga-tiganya berharga tetap. Ketiga-tiganya merangkumi notis privasi, pengumpulan keizinan dan panduan ringkas kakitangan — perbezaannya ialah sejauh mana anda mahu kami membantu dari sudut operasi.',
+      'Harga dalam MYR, tidak termasuk SST jika berkenaan. Tiada retainer, tiada ikatan kontrak, tiada yuran pembaharuan tahunan — dokumen ini menjadi milik anda untuk disimpan dan digunakan semula.'
+    ]],
+    ['.facts .k', ['Pemberitahuan pelanggaran', 'Kemudian maklumkan individu', 'Notis privasi', 'Ambang DPO']],
+    ['.facts .v small', ['Kepada Pesuruhjaya selepas menyedari pelanggaran', 'Selepas memaklumkan Pesuruhjaya jika kemudaratan mungkin berlaku', '2 bahasa: Bahasa Malaysia dan Inggeris — seksyen 7(3)', '20,000 subjek data, atau 10,000 dengan data sensitif']],
+    ['.note p', [
+      '<strong>Versi yang jujur.</strong> Kebanyakan PKS dengan kurang daripada 20,000 pelanggan tidak diwajibkan melantik DPO, dan mungkin tidak pernah mengalami pelanggaran yang perlu dilaporkan. Jadi mengapa perlu berbuat apa-apa?',
+      'Kerana tiga perkara ini benar walaupun pengawal selia tidak pernah datang. Klien besar dan tender kini meminta kedudukan pematuhan sebelum menandatangani. Anda tidak boleh bertindak balas dalam 72 jam jika belum pernah menetapkan siapa yang membuat keputusan. Dan notis di laman web anda menentukan sama ada anda mengumpul keizinan dengan betul atau mengumpul data yang tidak boleh digunakan secara sah. Semua ini penting walaupun tiada denda dikenakan.'
+    ]],
+    ['table thead th', ['Deliverable', 'Perkara yang disediakan']],
+    ['table tbody td:first-child', [
+      'Notis privasi<br><span style="font-weight:400;color:var(--muted)">BM + Inggeris</span>',
+      'Pengumpulan keizinan',
+      'Inventori data<br><span style="font-weight:400;color:var(--muted)">dan jadual penyimpanan</span>',
+      'Pelan tindak balas pelanggaran',
+      'Prosedur hak subjek data',
+      'Pakej pelantikan DPO<br><span style="font-weight:400;color:var(--muted)">jika ambang terpakai</span>',
+      'Panduan ringkas kakitangan'
+    ]],
+    ['table tbody td:nth-child(2)', [
+      'Notis bertulis yang merangkumi kesemua lapan perkara pendedahan yang dikehendaki seksyen 7, diterbitkan dalam <strong>Bahasa Malaysia dan Inggeris</strong> seperti yang ditetapkan oleh Akta. Ditulis mengikut suara dan data sebenar perniagaan anda — bukan templat yang ditemui di internet.',
+      'Wording tepat untuk borang laman web, pertanyaan WhatsApp dan borang kertas anda, serta kaedah penyimpanan rekod supaya anda boleh <em>membuktikan</em> keizinan telah diberikan. Keizinan yang tidak boleh dibuktikan tidak boleh diharapkan.',
+      'Data peribadi yang anda pegang, lokasinya, siapa yang boleh melihatnya, dan tempoh penyimpanannya sebelum dimusnahkan. Dokumen ini menjadi asas kepada segala-galanya dan perkara pertama yang diminta oleh klien yang serius.',
+      'Runbook satu halaman: siapa membuat keputusan, siapa menghubungi siapa, dan perkara yang berlaku pada jam pertama, 24 jam pertama dan 72 jam pertama. Termasuk langkah pemberitahuan sebenar dan daftar pelanggaran.',
+      'Cara mengendalikan permintaan akses, pembetulan atau kebolehalihan — termasuk tempoh tindak balas <strong>21 hari</strong> — supaya permintaan pertama tidak mengejutkan anda.',
+      'Surat pelantikan, huraian peranan dan langkah pendaftaran di <code>daftar.pdp.gov.my</code>, yang mesti diselesaikan dalam tempoh <strong>21 hari</strong> selepas pelantikan.',
+      'Panduan dalam bahasa mudah untuk pasukan anda. Kebanyakan pelanggaran berpunca daripada manusia, dan latihan ialah salah satu kawalan paling murah yang boleh dilaksanakan.'
+    ]],
+    ['.tier h3', ['Essential', 'Complete', 'Sustained']],
+    ['.tier .who', [
+      'Dokumen privasi teras yang disesuaikan dengan perniagaan anda.',
+      'Dokumentasi serta prosedur praktikal untuk pasukan anda.',
+      'Untuk perniagaan yang mengendalikan data sensitif atau diaudit oleh klien.'
+    ]],
+    ['.tier li', [
+      'Notis privasi, BM + Inggeris', 'Wording keizinan untuk borang anda', 'Panduan ringkas kakitangan', 'Jadual penyimpanan', 'Pelan tindak balas pelanggaran', 'Pakej pelantikan DPO',
+      'Semua dalam Essential', 'Inventori data — data yang dipegang dan lokasinya', 'Pelan tindak balas + daftar pelanggaran', 'Prosedur hak subjek data', 'Pakej pelantikan DPO jika ambang terpakai', 'Sesi panduan 60 minit bersama pasukan anda',
+      'Semua dalam Complete', 'Penilaian pemindahan rentas sempadan', 'Semakan kontrak vendor dan pemproses', 'Sesi latihan kakitangan sehingga 20 orang', 'Semakan dan kemas kini 12 bulan', 'Pegawai hubungan untuk soalan pematuhan klien'
+    ]],
+    ['.tl .when', ['Hari 1', 'Hari 2–7', 'Hari 8', 'Hari 9–14']],
+    ['.tl .what', [
+      '<b>Panggilan permulaan — 45 minit</b>Kami bertanya data yang anda pegang, sistem yang menyimpannya dan siapa yang menggunakannya. Anda tidak perlu membuat persediaan atau mengisi soal selidik terlebih dahulu.',
+      '<b>Kami menyediakan semua draf</b>Notis, wording keizinan, inventori, jadual penyimpanan dan pelan pelanggaran — ditulis untuk perniagaan anda, bukan disalin daripada templat.',
+      '<b>Anda semak, kami ubah</b>Satu pusingan perubahan yang disatukan. Kami lebih rela anda membaca dokumen dengan teliti daripada meluluskannya tanpa memahami kandungan.',
+      '<b>Terbitkan dan serahkan</b>Notis diterbitkan di laman web, wording keizinan dimasukkan dalam borang, DPO didaftarkan jika perlu. Kemudian kami memberi panduan supaya pasukan anda tahu perkara yang perlu dilakukan apabila berlaku masalah.'
+    ]],
+    ['.plain p', ['<strong>Perkara yang kami perlukan daripada anda:</strong> satu jam pada hari pertama dan seseorang yang boleh meluluskan dokumen akhir. Itu sahaja. Kami direka untuk bekerja bersama perniagaan yang tiada kakitangan khusus untuk projek pematuhan.']],
+    ['.faq dt', [
+      'Adakah kami sebenarnya melanggar undang-undang sekarang?',
+      'Kami perniagaan kecil. Bukankah ini hanya terpakai kepada syarikat besar?',
+      'Bukankah ini hanya templat yang akan diisi?',
+      'Perlukah peguam menyemak dokumen ini?',
+      'Bagaimana jika kami sudah mempunyai polisi privasi di laman web?',
+      'Adakah ini akan menjadi kontrak yang panjang?'
+    ]],
+    ['.faq dd', [
+      'Mungkin tidak, dan kami tidak akan memberitahu anda begitu semata-mata untuk membuat jualan. Yang biasanya benar ialah terdapat beberapa jurang — paling kerap notis privasi hanya dalam bahasa Inggeris atau tiada cara membuktikan keizinan. Perkara ini boleh diperbaiki, dan itulah tujuan pakej ini.',
+      'PDPA terpakai kepada mana-mana perniagaan yang memproses data peribadi dalam transaksi komersial, tanpa had saiz. Perkara berasaskan ambang — contohnya DPO — memang tidak terpakai kepada kebanyakan PKS, dan kami akan memberitahu jika anda berada di bawah ambang itu.',
+      'Tidak, dan itu memang disengajakan. Notis mesti menerangkan data yang <em>anda</em> pegang dan tujuan <em>anda</em>. Templat yang dimuat turun tetapi menyenaraikan kategori yang salah lebih buruk daripada tiada notis — ia merekodkan dakwaan yang tidak boleh anda pertahankan.',
+      'Ini dokumen operasi, bukan nasihat undang-undang, dan kami akan menyatakannya secara bertulis. Untuk kebanyakan PKS, tahap ini sesuai. Jika anda mengendalikan data sensitif pada skala besar atau kontrak klien memerlukan pendapat undang-undang rasmi, kami akan memberitahu bahawa anda juga memerlukan peguam.',
+      'Kami akan mulakan dengan menyemaknya, dan mungkin hanya perlu mengemas kini, bukan menggantikannya. Hantarkan bersama maklumat permulaan dan kami akan beritahu dengan jelas. Kira-kira separuh polisi yang kami lihat hanya dalam bahasa Inggeris — jurang tunggal yang paling biasa.',
+      'Tidak. Ini harga tetap untuk set dokumen tetap. Tiada retainer dan tiada pembaharuan automatik. Jika anda mahu sokongan IT atau automasi berterusan selepas itu, ia perbualan yang berasingan dan tidak wajib.'
+    ]],
+    ['.cta h3', ['Mulakan dengan semakan jurang percuma']],
+    ['.cta > p:not(.contacts)', ['Sebelum anda membuat sebarang komitmen, biar kami luangkan 30 minit melihat perkara yang anda ada sekarang. Anda akan menerima ringkasan bertulis tentang jurang yang wujud — dan jika keadaan anda sudah baik, kami akan berkata demikian. Anda hanya kehilangan setengah jam.']],
+    ['.fineprint', ['<strong>Mengenai dokumen ini.</strong> Harga yang dipaparkan adalah untuk skop standard di atas dan sah selama 30 hari dari tarikh dikeluarkan; perniagaan yang kompleks mungkin memerlukan sebut harga tersuai yang akan dipersetujui secara bertulis sebelum kerja bermula. Duta Integra Solutions menyediakan dokumentasi pematuhan dan perkhidmatan IT. Kami bukan firma guaman dan dokumen ini, serta hasil kerja yang diterangkan, bukan nasihat atau pendapat undang-undang. Jika sesuatu perkara memerlukan nasihat undang-undang, kami akan memberitahu anda dan mengesyorkan peguam bertauliah. Tiada apa-apa di sini menjamin keputusan kawal selia tertentu.']],
+    ['.foot span', ['Duta Integra Solutions · F2-22-15, Tamarind Suites, Tamarind Square, Persiaran Multimedia, Cyber 11, 63000 Cyberjaya, Selangor', 'support@dutaintegra.my · +60 11-5403 4051 · dutaintegra.my']]
+  ];
+
+  function applyLanguage(isBm){
+    maps.forEach(function(pair){
+      var nodes = document.querySelectorAll(pair[0]);
+      Array.prototype.forEach.call(nodes, function(node, index){
+        if (node.dataset.en === undefined) node.dataset.en = node.innerHTML;
+        if (isBm && pair[1][index] !== undefined) node.innerHTML = pair[1][index];
+        else if (!isBm) node.innerHTML = node.dataset.en;
+      });
+    });
+    document.documentElement.lang = isBm ? 'ms' : 'en';
+    document.getElementById('btnEn').setAttribute('aria-pressed', String(!isBm));
+    document.getElementById('btnBm').setAttribute('aria-pressed', String(isBm));
+    document.getElementById('printBtn').textContent = isBm ? 'Cetak / Simpan sebagai PDF' : 'Print / Save as PDF';
+    var url = new URL(location.href);
+    // BM is the site default (no param); an EN choice is recorded as ?lang=en.
+    if (!isBm) url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
+    try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch (error) {}
+  }
+
+  document.getElementById('btnEn').addEventListener('click', function(){ applyLanguage(false); });
+  document.getElementById('btnBm').addEventListener('click', function(){ applyLanguage(true); });
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+  applyLanguage(new URLSearchParams(location.search).get('lang') !== 'en');
+})();
+</script>
+</body>
+</html>

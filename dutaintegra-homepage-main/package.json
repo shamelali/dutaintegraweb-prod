@@ -1,0 +1,14 @@
+{
+  "name": "dutaintegra-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dependency-free static site checks for Duta Integra",
+  "scripts": {
+    "test": "node tools/i18n-test.js && node tools/analytics-test.js && node tools/send-email-test.js && node tools/terms-check.js && node tools/scorecard-test.js && node tools/operations-demo-test.js && node tools/ask-ai-test.js && node tools/business-health-check-test.js && node tools/digital-assessment-test.js && node tools/client-portal-test.js && node tools/workspace-test.js && node tools/services-test.js && node tools/connect-rateshop-test.js && python3 tools/fill.py --check && node tools/deploy-test.js && node tools/price-test.js",
+    "deploy:check": "node tools/smoke-check.js",
+    "test:motion": "node tools/motion-test.js",
+    "preview": "wrangler pages dev public --port 8788 --ip 127.0.0.1",
+    "test:leads": "node tools/lead-flow-test.js",
+    "test:responsive": "node tools/responsive-test.js"
+  }
+}

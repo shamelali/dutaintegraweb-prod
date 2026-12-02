@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OG image source — 1200x630</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<!--
+  ============================================================================
+  OG / SOCIAL SHARE IMAGE — source template, 1200x630
+  ============================================================================
+  Rendered to og-image.jpg by screenshotting this page at exactly 1200x630.
+
+  Why HTML instead of generating a flat image: the text is crisp at any size,
+  the brand colours are exact, and you can regenerate a variant for any page by
+  editing the four [VARY] slots below and re-running the render.
+
+  Render command (Playwright):
+    page.setViewportSize({width:1200,height:630})
+    page.screenshot({path:'og-image.png', clip:{x:0,y:0,width:1200,height:630}})
+    # then convert: 401 KB PNG -> 81 KB JPEG q92, visually identical.
+    # Meta/Facebook and LinkedIn both accept JPEG for og:image and mobile
+    # share previews fetch it far faster at 81 KB.
+
+  Reading size test: WhatsApp shows this at roughly 300px wide. Squint at the
+  preview and check the headline is still legible — that is the only test
+  that matters.
+  ============================================================================
+-->
+<style>
+  :root{
+    --ink:#050a14; --panel:#0f172a; --accent:#00d4ff; --accent-ink:#032430;
+    --font-sans:'Inter',ui-sans-serif,system-ui,-apple-system,Arial,sans-serif;
+    --font-head:'Space Grotesk','Inter',ui-sans-serif,system-ui,-apple-system,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1200px;height:630px;overflow:hidden}
+  body{
+    font-family:var(--font-sans);
+    background:
+      radial-gradient(58% 70% at 12% 8%, rgba(0,212,255,.20), transparent 62%),
+      radial-gradient(46% 58% at 92% 96%, rgba(0,140,255,.17), transparent 64%),
+      linear-gradient(150deg,#071626 0%,#0a2540 46%,#050a14 100%);
+    color:#e8ebf0;
+    position:relative;
+  }
+  /* faint grid, matching the site */
+  .grid{
+    position:absolute;inset:0;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:68px 68px;
+    -webkit-mask-image:radial-gradient(72% 66% at 42% 34%, #000, transparent 78%);
+  }
+  .frame{position:relative;height:100%;padding:56px 68px 46px;display:flex;flex-direction:column}
+
+  /* ---- brand row ---- */
+  .brandrow{display:flex;align-items:center;gap:13px}
+  .mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#00d4ff,#00b7d7);
+        display:grid;place-items:center;color:#032430;flex:0 0 auto;
+        box-shadow:0 10px 28px -10px rgba(0,212,255,.75)}
+  .mark svg{width:26px;height:26px}
+  .brandname{font-family:var(--font-head);font-weight:700;font-size:28px;letter-spacing:-.025em;color:#fff}
+  .brandsub{font-size:13.5px;color:#8fa8bd;letter-spacing:.05em;margin-top:1px}
+
+  /* ---- headline ---- */
+  .mid{margin-top:auto;margin-bottom:auto;padding-top:6px}
+  h1{font-family:var(--font-head);font-weight:700;letter-spacing:-.035em;line-height:1.06;font-size:66px;color:#fff}
+  h1 em{font-style:normal;color:#00d4ff}
+  .sub{margin-top:22px;font-size:23px;line-height:1.45;color:#c2d2e0;max-width:900px}
+  .sub b{color:#fff;font-weight:600}
+
+  /* ---- footer bar ---- */
+  .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+        border-top:1px solid rgba(255,255,255,.16);padding-top:22px}
+  .facts{display:flex;gap:34px;flex-wrap:wrap}
+  .fact .k{font-family:var(--font-head);font-size:11px;font-weight:700;letter-spacing:.15em;
+           text-transform:uppercase;color:#7fa3bb}
+  .fact .v{font-family:var(--font-head);font-size:21px;font-weight:600;color:#fff;margin-top:3px}
+  .fact .v span{color:#00d4ff}
+  .url{font-family:var(--font-head);font-size:23px;font-weight:600;color:#00d4ff;white-space:nowrap}
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+
+  <div class="frame">
+    <div class="brandrow">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13l1-8z"/>
+        </svg>
+      </span>
+      <div>
+        <div class="brandname">Duta Integra</div>
+        <div class="brandsub">AI-FIRST IT PARTNER · CYBERJAYA, MALAYSIA</div>
+      </div>
+    </div>
+
+    <div class="mid">
+      <h1>Your IT, fully managed.<br><em>Your busywork, automated.</em></h1>
+      <p class="sub">Managed IT, security and automation for Malaysian SMEs — under one accountable roof.
+        <b>Month-to-month. No lock-in.</b></p>
+    </div>
+
+    <div class="foot">
+      <div class="facts">
+        <div class="fact"><div class="k">Managed IT from</div><div class="v">RM 799<span>/month</span></div></div>
+        <div class="fact"><div class="k">Proposal in</div><div class="v">3 <span>working days</span></div></div>
+        <div class="fact"><div class="k">Free</div><div class="v">IT audit</div></div>
+      </div>
+      <div class="url">dutaintegra.my</div>
+    </div>
+  </div>
+</body>
+</html>

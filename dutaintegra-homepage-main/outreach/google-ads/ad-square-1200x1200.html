@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Google Ads square — 1200x1200</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#050a14; --accent:#00d4ff;
+    --font-sans:'Inter',ui-sans-serif,system-ui,Arial,sans-serif;
+    --font-head:'Space Grotesk','Inter',ui-sans-serif,system-ui,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1200px;height:1200px;overflow:hidden}
+  body{
+    font-family:var(--font-sans);
+    background:
+      radial-gradient(60% 45% at 12% 8%, rgba(0,212,255,.20), transparent 62%),
+      radial-gradient(50% 40% at 92% 96%, rgba(0,140,255,.16), transparent 64%),
+      linear-gradient(160deg,#071626 0%,#0a2540 46%,#050a14 100%);
+    color:#e8ebf0; position:relative;
+  }
+  .grid{position:absolute;inset:0;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:80px 80px;
+    -webkit-mask-image:radial-gradient(70% 55% at 45% 30%, #000, transparent 80%);}
+  .frame{position:relative;height:100%;padding:64px 96px 56px;display:flex;flex-direction:column}
+  .brandrow{display:flex;align-items:center;gap:16px}
+  .mark{width:64px;height:64px;border-radius:19px;background:linear-gradient(135deg,#00d4ff,#00b7d7);
+    display:grid;place-items:center;color:#032430;flex:0 0 auto;
+    box-shadow:0 12px 32px -10px rgba(0,212,255,.75)}
+  .mark svg{width:36px;height:36px}
+  .brandname{font-family:var(--font-head);font-weight:700;font-size:40px;letter-spacing:-.025em;color:#fff}
+  .brandsub{font-size:18px;color:#8fa8bd;letter-spacing:.06em;margin-top:2px}
+  .mid{margin-top:auto;margin-bottom:auto}
+  .eyebrow{font-family:var(--font-head);font-size:20px;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:#00d4ff}
+  h1{font-family:var(--font-head);font-weight:700;letter-spacing:-.03em;line-height:1.08;
+     font-size:92px;color:#fff;margin-top:22px}
+  h1 em{font-style:normal;color:#00d4ff}
+  .sub{margin-top:24px;font-size:30px;line-height:1.45;color:#c2d2e0}
+  .sub b{color:#fff}
+  .card{margin-top:36px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+    border-radius:26px;padding:34px 44px}
+  .row{display:flex;align-items:baseline;gap:18px}
+  .k{font-family:var(--font-head);font-size:19px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:#7fa3bb}
+  .v{font-family:var(--font-head);font-size:52px;font-weight:700;color:#fff}
+  .v span{color:#00d4ff;font-size:32px;font-weight:600}
+  .ticks{margin-top:22px;display:grid;gap:14px}
+  .tick{display:flex;gap:14px;align-items:center;font-size:27px;color:#dbe6f0}
+  .tick i{width:36px;height:36px;border-radius:50%;background:rgba(0,212,255,.18);color:#00d4ff;
+    display:grid;place-items:center;font-style:normal;font-weight:700;font-size:22px;flex:0 0 auto}
+  .cta{margin-top:28px;background:linear-gradient(135deg,#00d4ff,#00b7d7);color:#032430;
+    font-family:var(--font-head);font-weight:700;font-size:34px;text-align:center;
+    border-radius:18px;padding:24px 10px}
+  .url{margin-top:16px;text-align:center;font-family:var(--font-head);font-size:28px;font-weight:600;color:#00d4ff}
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="frame">
+    <div class="brandrow">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13l1-8z"/>
+        </svg>
+      </span>
+      <div>
+        <div class="brandname">Duta Integra</div>
+        <div class="brandsub">MANAGED IT &amp; AI AUTOMATION · MALAYSIA</div>
+      </div>
+    </div>
+    <div class="mid">
+      <div class="eyebrow">For Malaysian SMEs</div>
+      <h1>Your IT, fully managed.<br><em>Your busywork, automated.</em></h1>
+      <p class="sub">One team for infrastructure, security &amp; automation. <b>Month-to-month. No lock-in.</b></p>
+      <div class="card">
+        <div class="k">Managed IT from</div>
+        <div class="v">RM 799<span>/month</span></div>
+        <div class="ticks">
+          <div class="tick"><i>✓</i>Free IT audit</div>
+          <div class="tick"><i>✓</i>Fixed-price proposal in 3 working days</div>
+        </div>
+        <div class="cta">Book my free IT audit</div>
+        <div class="url">dutaintegra.my</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

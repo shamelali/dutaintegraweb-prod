@@ -1,0 +1,147 @@
+name: Live site smoke check
+
+# Every other test in this repository reads files out of public/. That is the
+# right default — fast, offline, no install — but it can only ever answer
+# "is the repository correct?", never "is the site correct?". Those come
+# apart, and they came apart here twice:
+#
+#   1. Every unknown URL returned HTTP 200 with a full copy of the homepage,
+#      because there was no 404.html for Cloudflare Pages to serve. The
+#      repository was correct the whole time; no test that only reads it
+#      could have caught this.
+#   2. Commits touching only tools/ create a Pages deployment record that is
+#      never built — they sit at queued/idle indefinitely. Harmless, but it
+#      means latest_deployment routinely points at something that was never
+#      served, so the API cannot tell you what is actually live.
+#
+# This workflow is the half that looks at the real site, after the deploy
+# has gone out. It needs no secrets to do that.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never cancel an in-flight check: two overlapping runs would race the same
+# deployment, and the later one may test the site mid-swap.
+concurrency:
+  group: live-smoke-check
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Verify dutaintegra.my
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CF_ACCOUNT_ID: 26565f2b5af4f08b4a28122e9484c9e4
+      CF_PROJECT: dutaintegra
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Depth 0 so the "did this push change anything published?" diff
+          # below can resolve its base commit.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Wait for the deploy, then verify the live site
+        run: |
+          # Pages builds after this workflow starts, so the first attempt
+          # usually runs against the previous deployment. Retry on a backoff
+          # instead of sleeping a fixed guess, which is either too short or
+          # wasteful.
+          #
+          # Retrying cannot mask a broken deploy: if the new deployment is
+          # live and bad, every attempt sees it and all eight fail. What it
+          # cannot detect is a deployment that never goes live at all — the
+          # next step covers that case.
+          for attempt in 1 2 3 4 5 6 7 8; do
+            echo "::group::smoke check, attempt $attempt of 8"
+            if node tools/smoke-check.js; then
+              echo "::endgroup::"
+              echo "Live site verified on attempt $attempt."
+              exit 0
+            fi
+            echo "::endgroup::"
+            if [ "$attempt" = 8 ]; then
+              echo "::error::dutaintegra.my failed the smoke check on 8 consecutive attempts. Run 'npm run deploy:check' locally to reproduce."
+              exit 1
+            fi
+            echo "Not ready yet (or failing). Retrying in 45s."
+            sleep 45
+          done
+
+      - name: Confirm what is live is what was pushed
+        env:
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          # The smoke check proves the site is healthy, but health alone
+          # would go green against the previous deployment if this push
+          # never went out — exactly the failure mode the queued/idle
+          # deployments produce. This closes it.
+          #
+          # It needs a Cloudflare token, which is optional here on purpose:
+          # the site check above must keep working with no secrets configured.
+          if [ -z "$CF_API_TOKEN" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN is not set. The live site was verified, but this run cannot confirm the live deployment is actually this commit. Add a Cloudflare API token with Pages read access as a repository secret to close that gap."
+            exit 0
+          fi
+
+          BASE="${{ github.event.before }}"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            BASE="HEAD~1"
+          fi
+
+          CHANGED=$(git diff --name-only "$BASE" "$GITHUB_SHA" 2>/dev/null || echo "unknown")
+          echo "Files changed by this push:"
+          echo "$CHANGED" | sed 's/^/  /'
+
+          # Only public/ and functions/ are in the Pages path filter, so a
+          # commit touching anything else correctly does not redeploy. Failing
+          # those runs would cry wolf and get this workflow switched off.
+          if [ "$CHANGED" != "unknown" ] && ! echo "$CHANGED" | grep -qE '^(public|functions)/'; then
+            echo "Nothing published changed, so Pages is not expected to redeploy. Skipping the deployment-identity check."
+            exit 0
+          fi
+
+          RESP=$(curl -sf -H "Authorization: Bearer $CF_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/pages/projects/$CF_PROJECT") || {
+            echo "::error::could not read the Pages project. Check the token's permissions."; exit 1; }
+
+          echo "$RESP" | jq -e '.success == true' >/dev/null || {
+            echo "::error::Cloudflare API reported failure: $(echo "$RESP" | jq -c '.errors')"; exit 1; }
+
+          CANONICAL=$(echo "$RESP" | jq -r '.result.canonical_deployment.id // empty')
+          CANON_SHA=$(echo "$RESP" | jq -r '.result.canonical_deployment.deployment_trigger.metadata.commit_hash // empty')
+          STAGE=$(echo "$RESP" | jq -r '.result.canonical_deployment.latest_stage.status // "unknown"')
+
+          echo "canonical deployment : ${CANONICAL:-none}"
+          echo "canonical commit     : ${CANON_SHA:0:7} ${CANON_SHA}"
+          echo "this push            : ${GITHUB_SHA:0:7}"
+          echo "build stage status   : $STAGE"
+
+          if [ -z "$CANONICAL" ]; then
+            echo "::error::the project has no canonical deployment, so nothing is being served."
+            exit 1
+          fi
+
+          if [ "$STAGE" != "success" ]; then
+            echo "::error::the canonical deployment never finished building (status: $STAGE)."
+            exit 1
+          fi
+
+          # Pages records the commit with or without a refs/ prefix.
+          CANON_SHORT="${CANON_SHA##*/}"
+          if [ "${CANON_SHORT:0:7}" != "${GITHUB_SHA:0:7}" ]; then
+            echo "::error::dutaintegra.my is still serving commit ${CANON_SHORT:0:7}, but this push was ${GITHUB_SHA:0:7}. The deployment was created but never promoted, so this commit is not live even though the site looks healthy."
+            exit 1
+          fi
+
+          echo "Confirmed: the live deployment is this commit."

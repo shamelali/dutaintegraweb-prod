@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* BM is the site default; ?lang=en opts back to English. Set early so
+     isBM()-dependent rendering (rates engine) agrees before first paint. */
+try{if(new URLSearchParams(location.search).get('lang')!=='en')document.documentElement.lang='ms'}catch(e){}</script>
+  <meta name="theme-color" content="#050a14">
+  <title>Duta Connect — Multi-Carrier Shipping for MY Sellers</title>
+  <meta name="description" content="Multi-carrier shipping software for Malaysian sellers: Shopee, Lazada and TikTok Shop in one inbox, live rate shopping, batch AWBs. Join the pilot.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dutaintegra.my/connect">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Duta Integra">
+  <meta property="og:locale" content="ms_MY">
+  <meta property="og:title" content="Duta Connect — Perisian Penghantaran Pelbagai Kurier untuk Penjual Malaysia">
+  <meta property="og:description" content="Setiap pesanan pada satu skrin. Bandingkan kadar J&T, Ninja Van, Pos Laju dan DHL sebelum anda cetak. Dalam pembangunan — sertai pilot.">
+  <meta property="og:url" content="https://dutaintegra.my/connect">
+  <meta property="og:image" content="https://dutaintegra.my/og-image-v2.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/services.css">
+  <link rel="stylesheet" href="/connect.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="shSkip">Skip to content</a>
+
+<!-- ===== inline icon sprite ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13l1-8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5.2 5.2L20 6.8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.5 7.4L3.5 20.5l1.6-4.4A8.4 8.4 0 1 1 20.5 11.6Z"/><path d="M9 8.6c.3-.6.6-.6.9-.6h.6c.2 0 .5 0 .7.6l.8 1.8c.1.3 0 .3-.1.6l-.5.7c-.2.2-.2.4 0 .7.4.7 1.1 1.4 1.9 1.8.3.1.5.1.7 0l.7-.7c.2-.2.4-.2.6-.1l1.7.8c.6.3.6.6.6.9 0 .2-.1 1.4-1.4 1.6-1.4.2-3.1-.7-4.6-2.2-1.5-1.5-2.4-3.2-2.2-4.6.1-.6.3-1 .5-1.3Z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M20.5 7.7v8.6a1.8 1.8 0 0 1-.9 1.6l-6.7 3.8a1.8 1.8 0 0 1-1.8 0l-6.7-3.8a1.8 1.8 0 0 1-.9-1.6V7.7a1.8 1.8 0 0 1 .9-1.6L11 2.3a1.8 1.8 0 0 1 1.8 0l6.7 3.8a1.8 1.8 0 0 1 .9 1.6Z"/><path d="m3.7 7 8.3 4.8L20.3 7M12 21V11.8"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3.4v17.2M7 20.6h10M4.6 7.4h14.8M4.6 7.4 2 14.2h5.2L4.6 7.4ZM19.4 7.4l-2.6 6.8H22l-2.6-6.8ZM6.2 7.4 12 5.6l5.8 1.8"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.6 7.5l2 1.2M17.4 15.3l2 1.2M4.6 16.5l2-1.2M17.4 8.7l2-1.2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.9 12 21.5 12 21.5Z"/><circle cx="12" cy="10.8" r="2.4"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.8 6.4h10.4v10.2H2.8zM13.2 9.6h3.6l3.4 3.4v3.6h-7"/><circle cx="6.6" cy="18" r="1.9"/><circle cx="16.6" cy="18" r="1.9"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16.5v-4M12.5 16.5v-8M17 16.5v-5.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.5 7.4L3.5 20.5l1.6-4.4A8.4 8.4 0 1 1 20.5 11.6Z"/><path d="M8.6 11.8h.01M12 11.8h.01M15.4 11.8h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.8" y="10.4" width="14.4" height="9.8" rx="2.2"/><path d="M8.4 10.4V7.8a3.6 3.6 0 0 1 7.2 0v2.6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 5 5.6v5.3c0 4.4 3 8.3 7 10.3 4-2 7-5.9 7-10.3V5.6l-7-2.8Z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
+  <symbol id="i-burger" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5 3.5 10.2l6.6 2.7 2.7 6.6 7.7-16Z"/><path d="m10.1 12.9 4.3-4.3"/></symbol>
+</svg>
+
+<!-- ===== header ===== -->
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+      Duta Integra
+    </a>
+    <nav class="nav" aria-label="Main" data-i18n="shMainNavAria" data-i18n-attr="aria-label">
+      <div class="nav-group">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" data-i18n="shNavServices">Services</button>
+        <div class="nav-panel">
+          <a href="/ai-operations">AI Operations<span class="np-d" data-i18n="navAiOpsD">Agents that remove manual work</span></a>
+          <a href="/managed-it">Managed IT &amp; Cloud<span class="np-d" data-i18n="navMitD">The reliable base underneath</span></a>
+          <a href="/security-pdpa">Security &amp; PDPA<span class="np-d" data-i18n="navSecD">Risk, downtime and data</span></a>
+          <a href="/websites">Websites &amp; Tools<span class="np-d" data-i18n="navWebD">Start small, then grow</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" data-i18n="shNavProducts">Products</button>
+        <div class="nav-panel">
+          <span class="np-t" data-i18n="navBuiltByUs">Built by us</span>
+          <a href="https://agmx.vercel.app" target="_blank" rel="noopener noreferrer">AGMX<span class="np-d" data-i18n="navAgmxD">AGM governance with AI agents</span></a>
+          <a href="/connect" aria-current="page">Duta Connect<span class="np-d" data-i18n="navDcD">In development — shipping software</span></a>
+        </div>
+      </div>
+      <a href="/pricing" data-i18n="shNavPricing">Pricing</a>
+      <a href="/#why" data-i18n="shNavWhy">Why us</a>
+      <a href="/#faq" data-i18n="shNavFaq">FAQ</a>
+      <div class="nav-group">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" data-i18n="shNavRes">Free</button>
+        <div class="nav-panel">
+          <a href="/pdpa-checklist" data-i18n="shChecklist">PDPA checklist</a>
+          <a href="/#health-check" data-i18n="shHealth">AI health check</a>
+          <a href="/operations-demo" data-i18n="shOpsDemo">Operations demo</a>
+          <a href="/client-portal" data-i18n="shPortal">Client portal</a>
+        </div>
+      </div>
+    </nav>
+    <div class="hdr-cta">
+      <div class="lang" role="group" aria-label="Language" data-i18n="shLangAria" data-i18n-attr="aria-label">
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="bm" aria-pressed="true">BM</button>
+      </div>
+      <a class="btn btn-primary btn-sm" href="#pilot" data-i18n="shCta">Free audit</a>
+    </div>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu" data-i18n="shBurgerAria" data-i18n-attr="aria-label">
+      <svg class="ico" aria-hidden="true"><use href="#i-burger"/></svg>
+    </button>
+  </div>
+  <div class="mnav" id="mnav">
+    <div class="wrap">
+      <ul>
+        <li class="mgroup" data-i18n="shNavServices">Services</li>
+        <li><a href="/ai-operations">AI Operations</a></li>
+        <li><a href="/managed-it">Managed IT &amp; Cloud</a></li>
+        <li><a href="/security-pdpa">Security &amp; PDPA</a></li>
+        <li><a href="/websites">Websites &amp; Tools</a></li>
+        <li class="mgroup" data-i18n="shNavProducts">Products</li>
+        <li><a href="https://agmx.vercel.app" target="_blank" rel="noopener noreferrer">AGMX</a></li>
+        <li><a href="/connect" aria-current="page">Duta Connect</a></li>
+          <li><a href="/connect/rate-calculator">Courier rate calculator</a></li>
+        <li class="mgroup" data-i18n="shNavRes">Free</li>
+        <li><a href="/pdpa-checklist" data-i18n="shChecklist">PDPA checklist</a></li>
+        <li><a href="/#health-check" data-i18n="shHealth">AI health check</a></li>
+        <li><a href="/operations-demo" data-i18n="shOpsDemo">Operations demo</a></li>
+        <li><a href="/client-portal" data-i18n="shPortal">Client portal</a></li>
+        <li><a href="/pricing" data-i18n="shNavPricing">Pricing</a></li>
+        <li><a href="/#faq" data-i18n="shNavFaq">FAQ</a></li>
+        <li><a href="#pilot" data-i18n="shCta">Free audit</a></li>
+      </ul>
+      <div class="lang mobile-lang" role="group" aria-label="Language" data-i18n="shLangAria" data-i18n-attr="aria-label">
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="bm" aria-pressed="true">BM</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><span class="dot"></span><span data-i18n="dcPill">In development · pilot opening for Malaysian sellers</span></span>
+      <h1><span data-i18n="dcH1a">Every order from every channel,</span><br><span class="hl" data-i18n="dcH1b">one screen before you print.</span></h1>
+      <p class="hero-sub" data-i18n="dcSub">Duta Connect is shipping software built for how Malaysia actually sells. It pulls your Shopee, Lazada, TikTok Shop and webstore orders into one inbox, compares J&amp;T, Ninja Van, Pos Laju and DHL before you commit to a courier, prints airway bills in one batch, and keeps buyers updated in Bahasa Malaysia or English.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#pilot"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="dcCta1">Join the pilot on WhatsApp</span></a>
+        <a class="btn btn-ghost" href="#loop"><span data-i18n="dcCta2">See what it does</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="hero-note" data-i18n="dcNote">No trial to sign up for and no price to pay, because it is not finished. Pilot sellers get early access and a direct line to the people building it.</p>
+    </div>
+
+    <div class="hero-panel">
+      <h2 data-i18n="dcPanelT">Where this is right now</h2>
+      <div class="price-line">
+        <span class="amt" data-i18n="dcPanelStatus">In development</span>
+        <span class="per" data-i18n="dcPanelStatusD">Not yet available to buy</span>
+      </div>
+      <ul class="tick">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcP1">Core shipping loop built and running on our own reference system</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcP2">Courier rate engine working across four Malaysian carriers</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcP3">Marketplace and courier API partnerships still being filed</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcP4">No customer orders run through it yet</span></li>
+      </ul>
+      <p class="note" style="margin-top:16px" data-i18n="dcPanelNote">We would rather show you a half-built product and say so than take your money for something we cannot ship. Read what exists, tell us where it breaks, and we will build the rest with you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THE LOOP ===== -->
+<section class="sec" id="loop">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow" data-i18n="dcLoopEyebrow">The shipping loop</p>
+      <h2 class="h2" data-i18n="dcLoopH2">Five things that should not each need their own browser tab</h2>
+      <p class="lede" data-i18n="dcLoopLede">Right now a Malaysian seller switches between a marketplace seller hub, a courier portal, a spreadsheet and a WhatsApp thread. Duta Connect collapses that into one pass: orders in, courier decided, labels printed, buyers told.</p>
+    </div>
+
+    <div class="grid g-2 rv" style="margin-top:40px">
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg></div>
+        <h3 data-i18n="dcL1T">1. One order inbox</h3>
+        <p class="d" data-i18n="dcL1D">Orders from Shopee, Lazada, TikTok Shop and your own webstore land in one queue instead of four. Nothing gets retyped, so nothing gets mistyped.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg></div>
+        <h3 data-i18n="dcL2T">2. Rate shopping before you commit</h3>
+        <p class="d" data-i18n="dcL2D">Compare live courier quotes side by side for the actual weight and zone, so you see which courier is genuinely cheaper for this order rather than for an average one.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg></div>
+        <h3 data-i18n="dcL3T">3. Rules that pick the courier</h3>
+        <p class="d" data-i18n="dcL3D">Set the routing once — by weight, zone, channel or margin — and let the rules decide. You can review and override anything before it ships.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg></div>
+        <h3 data-i18n="dcL4T">4. Batch airway bills</h3>
+        <p class="d" data-i18n="dcL4D">Print the day's labels and pick lists in a single run instead of one window per order. Courier accounts you negotiated yourself can be used too.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></div>
+        <h3 data-i18n="dcL5T">5. Tracking back, in BM or English</h3>
+        <p class="d" data-i18n="dcL5D">Status is written back to each marketplace and pushed to your buyer by WhatsApp or SMS, in the language they asked for.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></div>
+        <h3 data-i18n="dcL6T">6. The cost report that proves it</h3>
+        <p class="d" data-i18n="dcL6D">Per-order shipping cost against revenue, monthly. This is the sheet you take to your owner to justify the whole thing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RATE SHOP (interactive, no-JS safe) ===== -->
+<section class="sec" id="rateshop">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow" data-i18n="dcRsEyebrow">Try the rate logic</p>
+      <h2 class="h2" data-i18n="dcRsH2">See what your shipping actually costs</h2>
+      <p class="lede" data-i18n="dcRsLede">This is the rate-shopping engine from our shipping platform, running on our own sample data. Change the parcel weight and destination zone to see which courier comes out cheapest for your kind of order.</p>
+    </div>
+
+    <div class="rs rv" style="margin-top:34px">
+      <div class="rs-controls">
+        <div class="f">
+          <label for="rsWeight"><span data-i18n="rsLblWeight">Parcel weight</span></label>
+          <input id="rsWeight" type="number" inputmode="decimal" min="0.1" max="30" step="0.1" value="1">
+          <span class="hint" data-i18n="rsHintWeight">kilograms</span>
+        </div>
+        <div class="f">
+          <label for="rsZone"><span data-i18n="rsLblZone">Destination</span></label>
+          <select id="rsZone">
+            <option value="A" data-i18n="rsZoneA">Klang Valley and main cities</option>
+            <option value="B" selected data-i18n="rsZoneB">Other Peninsular Malaysia</option>
+            <option value="C" data-i18n="rsZoneC">Sabah and Sarawak</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="rsOrders"><span data-i18n="rsLblOrders">Orders per month</span></label>
+          <input id="rsOrders" type="number" inputmode="numeric" min="0" max="200000" step="50" value="300">
+          <span class="hint" data-i18n="rsHintOrders">used for the monthly estimate only</span>
+        </div>
+      </div>
+
+      <div class="rs-output">
+        <div class="rs-table" id="rsTable">
+          <!-- No-JS fallback: the engine's own figures for a 1kg Peninsular parcel. -->
+          <div class="rs-row rs-head" aria-hidden="true">
+            <span data-i18n="rsColCourier">Courier</span>
+            <span data-i18n="rsColCost">Cost</span>
+            <span data-i18n="rsColEta">Days</span>
+          </div>
+          <div class="rs-row"><b>Ninja Van</b><span>RM 5.85</span><span>2</span></div>
+          <div class="rs-row"><b>J&amp;T Express</b><span>RM 6.05</span><span>3</span></div>
+          <div class="rs-row"><b>Pos Laju</b><span>RM 6.30</span><span>3</span></div>
+          <div class="rs-row"><b>DHL eCommerce</b><span>RM 9.30</span><span>2</span></div>
+        </div>
+
+        <p class="rs-outcome" id="rsOutcome" aria-live="polite">
+          <span data-i18n="rsFallbackOut">Cheapest here is Ninja Van at RM 5.85, against RM 9.30 for the dearest courier — a spread of RM 3.45 on every single parcel.</span>
+        </p>
+      </div>
+    </div>
+
+    <p class="note rv" style="margin-top:20px" data-i18n="rsDisclaimer">These are illustrative reference rates from our own sample dataset, not live quotes from the couriers. They show how the comparison works so you can judge whether the tool is worth building. Real rates will come from live courier APIs once the pilot opens.</p>
+
+    <p class="note rv" style="margin-top:12px"><a class="link-accent" href="/connect/rate-calculator" data-i18n="rsLinkCalc">Open the full calculator →</a> <span data-i18n="rsLinkCalcNote">— works out monthly totals and how the answer changes by destination zone.</span></p>
+  </div>
+</section>
+
+<!-- ===== WHO IT IS FOR / HONEST LIMITS ===== -->
+<section class="sec" id="fit">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow" data-i18n="dcWhoEyebrow">Who this is for</p>
+        <h2 class="h2" data-i18n="dcWhoH2">Sellers where shipping is manual work, not a solved problem</h2>
+        <p class="lede" data-i18n="dcWhoLede">The target is a multi-channel seller shipping enough orders that copy-pasting between portals is eating real hours — clinics restocking, F&amp;B brands, marketplace-first sellers, and small operations teams already juggling accounts.</p>
+        <ul class="tick" style="margin-top:26px">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcW1">Two or more sales channels in use</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcW2">A weekly or daily shipping routine</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcW3">Someone on the team retyping order details</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcW4">An accountant who asks what shipping actually costs per order</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow" data-i18n="dcNotEyebrow">Where we would tell you not to bother</p>
+        <h2 class="h2" data-i18n="dcNotH2">The honest limits</h2>
+        <p class="lede" data-i18n="dcNotLede">A tool that only pays off at volume is a bad recommendation for someone shipping five parcels a week. If your marketplace hub is genuinely enough for now, we will say so rather than sell you a subscription to fix a problem you do not have.</p>
+        <ul class="tick" style="margin-top:26px">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg><span data-i18n="dcN1">Under roughly 50 orders a month, your marketplace hub is probably fine</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg><span data-i18n="dcN2">Warehousing and pick-pack optimisation are not in scope for v1</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg><span data-i18n="dcN3">Freight, haulage and pallet shipping are not covered</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg><span data-i18n="dcN4">It will not cut your shipping spend to zero — it stops you overpaying by guesswork</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRIVACY / PDPA ===== -->
+<section class="sec" id="privacy">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow" data-i18n="dcPdeEyebrow">Buyer data</p>
+        <h2 class="h2" data-i18n="dcPdeH2">Shipping data is personal data</h2>
+        <p class="lede" data-i18n="dcPdeLede">A shipping tool holds recipient names, phone numbers and addresses. Under Malaysia's PDPA that is personal data with real obligations, so we treat it as a design constraint rather than a compliance page at the end.</p>
+        <ul class="tick" style="margin-top:26px">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcPD1">Retained only as long as the shipment needs it</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcPD2">Connected per channel, revocable, and visible in the audit log</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcPD3">Buyer notifications carry clear consent wording before they send</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcPD4">No model training on your customer data without written permission</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 data-i18n="dcPdeCardT">How that reads in practice</h3>
+        <p class="d" data-i18n="dcPdeCardD">If you run Duta Connect, you are handling recipient data whether or not you think of it that way. We would rather tell you now, at the start, than treat it as something to fix later.</p>
+        <p class="note" style="margin-top:18px" data-i18n="dcPdeCardNote">The detailed obligations — processing register, retention schedule, data-subject request process and breach notification — are covered on our <a class="link-accent" href="/security-pdpa">Security &amp; PDPA</a> page, and our <a class="link-accent" href="/pdpa-checklist">free PDPA checklist</a> covers where your current notice and consent capture already fall short.</p>
+        <a class="btn btn-ghost" href="/security-pdpa" style="margin-top:20px"><span data-i18n="dcPdeCta">Read Security &amp; PDPA</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BUILD PROGRESS (public, honest) ===== -->
+<section class="sec" id="progress">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow" data-i18n="dcProgEyebrow">Build progress</p>
+      <h2 class="h2" data-i18n="dcProgH2">Exactly where this stands</h2>
+      <p class="lede" data-i18n="dcProgLede">Most software pages would rather you did not see this. We would rather you saw it before you gave us your time, because the fastest way to lose your trust is to let you find out later.</p>
+    </div>
+
+    <div class="prog rv" style="margin-top:36px">
+      <div class="prog-col">
+        <div class="prog-head done"><span class="prog-dot" aria-hidden="true"></span><span data-i18n="dcProgShipped">Shipped and working</span></div>
+        <ul class="tick">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcProgD1">The rate-shopping engine, across four Malaysian couriers with zone-aware pricing</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcProgD2">Routing rules that pick a courier by weight, zone and channel</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcProgD3">Batch label generation and a cost-against-revenue report</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcProgD4">Order inbox, tracking sync and customer notifications — on reference data</span></li>
+        </ul>
+        <p class="note" style="margin-top:14px" data-i18n="dcProgDNote">You can try the rate engine right now, further up this page. Everything else runs on our own sample data.</p>
+      </div>
+
+      <div class="prog-col">
+        <div class="prog-head wip"><span class="prog-dot" aria-hidden="true"></span><span data-i18n="dcProgWip">In progress</span></div>
+        <ul class="tick">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg><span data-i18n="dcProgW1">Live courier rate feeds to replace the seeded table above</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg><span data-i18n="dcProgW2">Real order ingestion from Shopee, Lazada and TikTok Shop</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg><span data-i18n="dcProgW3">Account handling, login and per-seller workspaces</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg><span data-i18n="dcProgW4">A published price, once the pilot has produced real numbers</span></li>
+        </ul>
+      </div>
+
+      <div class="prog-col">
+        <div class="prog-head todo"><span class="prog-dot" aria-hidden="true"></span><span data-i18n="dcProgTodo">Not started</span></div>
+        <ul class="tick">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg><span data-i18n="dcProgT1">Courier partner agreements with J&amp;T, Ninja Van and Pos Laju</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg><span data-i18n="dcProgT2">Self-serve signup and a 14-day trial</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg><span data-i18n="dcProgT3">Warehouse, pick-and-pack and freight — deliberately out of scope for now</span></li>
+        </ul>
+        <p class="note" style="margin-top:14px" data-i18n="dcProgTNote">The courier agreements are the part we cannot speed up. Applying early helps, because they run an integration review.</p>
+      </div>
+    </div>
+
+    <p class="note rv" style="margin-top:22px;max-width:62ch" data-i18n="dcProgFoot">This page is updated as the work moves. If you told us earlier that something here is wrong or out of date, you were right and we would like to hear about it.</p>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="center rv" style="margin-bottom:34px">
+      <p class="eyebrow" data-i18n="dcFaqEyebrow">Straight questions</p>
+      <h2 class="h2" data-i18n="dcFaqH2">What sellers ask first</h2>
+    </div>
+    <div class="faq rv">
+      <details>
+        <summary><span data-i18n="dcQ1">Can I use Duta Connect today?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body"><p data-i18n="dcA1">No. There is no signup and nothing to pay. The shipping loop is built and running on our own reference system, but it has not carried a customer's real orders yet, and the marketplace and courier API partnerships are still being filed. We are running a small pilot with sellers, and you can ask to be part of it.</p></div>
+      </details>
+      <details>
+        <summary><span data-i18n="dcQ2">What will it cost?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body"><p data-i18n="dcA2">We have not set a price, and we would rather not publish one for something that does not exist yet. The intended shape is a monthly subscription with published tiers and no lock-in, on the same terms as our other work. Once the pilot has produced real numbers, the price gets published on our <a class="link-accent" href="/pricing">pricing page</a> — not invented in advance and then defended.</p></div>
+      </details>
+      <details>
+        <summary><span data-i18n="dcQ3">Why would I use this instead of my marketplace seller hub?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body"><p data-i18n="dcA3">If you sell on one marketplace and ship lightly, the hub is genuinely enough. Duta Connect is for people whose orders come from several places at once, who want to compare carriers rather than accept the default, and who need the shipping cost per order to be a number their accountant can check. If that is not you, we will tell you.</p></div>
+      </details>
+      <details>
+        <summary><span data-i18n="dcQ4">Can I use my own negotiated courier accounts?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body"><p data-i18n="dcA4">Yes — using your own negotiated rates rather than ours is the point for larger shippers, and rate shopping should show your real contracted price where you have one. The carriers in scope for the first version are J&amp;T Express, Ninja Van, Pos Laju and DHL eCommerce.</p></div>
+      </details>
+      <details>
+        <summary><span data-i18n="dcQ5">Is this the same team that does my managed IT?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body"><p data-i18n="dcA5">Yes. Duta Connect is built by the same team behind our <a class="link-accent" href="/managed-it">Managed IT &amp; Cloud</a> and <a class="link-accent" href="/ai-operations">AI Operations</a> work, on the same operational platform we already use to monitor client systems. That is also why we are wary of shipping half of it.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PILOT SIGNUP ===== -->
+<section class="sec" id="pilot">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow" data-i18n="dcPilotEyebrow">Join the pilot</p>
+        <h2 class="h2" data-i18n="dcPilotH2">Tell us how you ship today</h2>
+        <p class="lede" data-i18n="dcPilotLede">The form asks three things we need before we can be useful: roughly how many orders a month, which channels you sell on, and what part of shipping is slowest. In return you get early access, and a direct line to the people building it.</p>
+        <ul class="tick" style="margin-top:26px">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcPilotB1">No card, no commitment, no charge at any point</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcPilotB2">We will tell you honestly whether Duta Connect helps you</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcPilotB3">If we are not the right fit, we will say so and point you elsewhere</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dcPilotB4">We reply within one business day</span></li>
+        </ul>
+        <p class="note" style="margin-top:24px" data-i18n="dcPilotAlt">Prefer to talk it through? <a class="link-accent" href="https://wa.me/601154034051?text=Hi%20Duta%20Integra!%20I%27m%20a%20seller%20and%20I%27d%20like%20to%20know%20more%20about%20Duta%20Connect." target="_blank" rel="noopener" data-i18n="dcPilotAltLink">Message us on WhatsApp</a> — it is the fastest way to reach us.</p>
+      </div>
+
+      <div class="panel">
+        <form id="pilotForm" novalidate aria-describedby="pilotMsg">
+          <div class="frow two">
+            <div class="f">
+              <label for="pName"><span data-i18n="pLblName">Your name</span> <span class="req">*</span></label>
+              <input id="pName" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="f">
+              <label for="pCompany" data-i18n="pLblCompany">Company</label>
+              <input id="pCompany" name="company" type="text" autocomplete="organization">
+            </div>
+          </div>
+
+          <div class="frow two">
+            <div class="f">
+              <label for="pEmail"><span data-i18n="pLblEmail">Email</span> <span class="req">*</span></label>
+              <input id="pEmail" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="f">
+              <label for="pPhone" data-i18n="pLblPhone">WhatsApp number</label>
+              <input id="pPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+60 12-345 6789">
+            </div>
+          </div>
+
+          <div class="frow two">
+            <div class="f">
+              <label for="pVolume"><span data-i18n="pLblVolume">Orders per month</span> <span class="req">*</span></label>
+              <select id="pVolume" name="volume" required>
+                <option value="" data-i18n="pOptChoose">Roughly…</option>
+                <option value="Under 50" data-i18n="pVol1">Under 50</option>
+                <option value="50-200" data-i18n="pVol2">50–200</option>
+                <option value="200-1000" data-i18n="pVol3">200–1,000</option>
+                <option value="1000+" data-i18n="pVol4">1,000+</option>
+              </select>
+            </div>
+            <div class="f">
+              <label for="pChannels"><span data-i18n="pLblChannels">Selling on</span> <span class="req">*</span></label>
+              <select id="pChannels" name="channels" required>
+                <option value="" data-i18n="pOptChoose">Roughly…</option>
+                <option value="Shopee" data-i18n="pCh1">Shopee</option>
+                <option value="Lazada" data-i18n="pCh2">Lazada</option>
+                <option value="TikTok Shop" data-i18n="pCh3">TikTok Shop</option>
+                <option value="Own webstore" data-i18n="pCh4">Own webstore</option>
+                <option value="Several of these" data-i18n="pCh5">Several of these</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="f">
+            <label for="pMsg"><span data-i18n="pLblMsg">What part of shipping is slowest?</span> <span class="req">*</span></label>
+            <textarea id="pMsg" name="message" required data-i18n="pPhMsg" data-i18n-attr="placeholder" placeholder="e.g. We copy every order from Shopee into a spreadsheet, then check Ninja Van rates one parcel at a time."></textarea>
+          </div>
+
+          <!-- honeypot: bots fill this, humans never see it -->
+          <div class="hp" aria-hidden="true">
+            <label for="pWebsite">Website</label>
+            <input id="pWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label class="consent">
+            <input id="pConsent" name="consent" type="checkbox" required>
+            <span data-i18n="pConsent">I agree to Duta Integra contacting me about the Duta Connect pilot. I've read the
+              <a href="/privacy" target="_blank" rel="noopener">privacy notice</a> and understand my details
+              are used only to respond to this request, in line with Malaysia's PDPA. <span class="req">*</span></span>
+          </label>
+
+          <button class="btn btn-primary btn-block" type="submit" id="pilotBtn">
+            <span data-i18n="pSubmit">Send my details</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>
+          </button>
+
+          <div class="form-msg" id="pilotMsg" role="status" aria-live="polite" tabindex="-1"></div>
+        </form>
+
+        <div class="pilot-done" id="pilotDone">
+          <h3 data-i18n="pDoneH3">Got it — thank you</h3>
+          <p class="d" style="margin-top:10px" data-i18n="pDoneP">Your details reached us. You will hear back within one business day, and if Duta Connect is a poor fit for how you ship we will tell you that instead of selling you a subscription.</p>
+          <ul class="tick" style="margin-top:20px">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pDoneB1">If you would rather talk now, WhatsApp is the fastest way to reach a person</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pDoneB2">In the meantime, our managed IT and AI work is live and can start now</span></li>
+          </ul>
+          <a class="btn btn-ghost" href="/pricing" style="margin-top:20px"><span data-i18n="pDoneCta">See current pricing</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="/">
+          <span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+          Duta Integra
+        </a>
+        <p class="note" style="margin-top:14px;max-width:34ch" data-i18n="shFootNote">Duta Integra Solutions is a business registered in Malaysia under the Business Registration Act 1956.</p>
+        <p class="note" style="margin-top:10px" data-i18n="shHours">Mon–Fri, 9am–6pm MYT</p>
+        <p class="note" data-i18n="shLocation">Cyberjaya, Malaysia</p>
+      </div>
+      <div>
+        <h4 data-i18n="shFootServices">Services</h4>
+        <ul>
+          <li><a href="/ai-operations">AI Operations</a></li>
+          <li><a href="/managed-it">Managed IT &amp; Cloud</a></li>
+          <li><a href="/security-pdpa">Security &amp; PDPA</a></li>
+          <li><a href="/websites">Websites &amp; Tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="shFootProducts">Products</h4>
+        <ul>
+          <li><a href="https://agmx.vercel.app" target="_blank" rel="noopener noreferrer">AGMX</a></li>
+          <li><a href="/connect" aria-current="page">Duta Connect</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="shFootFree">Free</h4>
+        <ul>
+          <li><a href="/pdpa-checklist" data-i18n="shChecklist">PDPA checklist</a></li>
+          <li><a href="/#health-check" data-i18n="shHealth">AI health check</a></li>
+          <li><a href="/operations-demo" data-i18n="shOpsDemo">Operations demo</a></li>
+          <li><a href="/#audit" data-i18n="shCta">Free audit</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="yr">2026</span> <span data-i18n="shRights">Duta Integra Solutions. All rights reserved.</span></span>
+      <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/bm/chrome.js"></script>
+<script src="/bm/connect.js"></script>
+<script src="/services-i18n.js"></script>
+<script src="/connect-pilot.js"></script>
+<script src="/rates-engine.js"></script>
+<script src="/connect-rateshop.js"></script>
+</body>
+</html>

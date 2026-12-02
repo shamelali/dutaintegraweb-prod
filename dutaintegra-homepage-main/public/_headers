@@ -1,0 +1,77 @@
+# ============================================================================
+# _headers — Netlify / Cloudflare Pages format
+# ============================================================================
+# Place this file in your publish directory root. If you self-host on nginx
+# or the Node server mentioned in your repo, use deploy/nginx.conf.example instead.
+#
+# Your site currently sends none of these. For a company selling IT security,
+# missing security headers on your own domain is a question a prospect can
+# legitimately ask — and the answer should be "we already do that".
+# ============================================================================
+
+/*
+  # --- Security headers ---
+  # Stops the page being framed (clickjacking) and stops MIME sniffing.
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  # Don't leak the full URL to third parties. strict-origin-when-cross-origin is
+  # the modern default and safer than no-referrer for analytics.
+  Referrer-Policy: strict-origin-when-cross-origin
+  # Nothing here needs camera, mic, geolocation or payments.
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  # 2 years, with preload. Only add `includeSubDomains` if EVERY subdomain is HTTPS.
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+
+  # --- Content Security Policy ---
+  # NOTE: 'unsafe-inline' for script-src is required because the homepage,
+  # privacy notice and scorecard use inline <script> blocks. To tighten this,
+  # move those into external .js files and replace with a nonce or hash.
+  # Connect-src allows 'self' only — that is your /api/send-email endpoint.
+  # frame-ancestors is the modern replacement for X-Frame-Options.
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self'; form-action 'self' https://wa.me; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+
+# --- Long-lived caching for the generated social image ---
+# Short TTL: the social card is replaced whenever positioning or pricing
+# changes, and a 7-day cache meant link previews kept serving a withdrawn
+# price for a week after a deploy.
+/og-image-v2.jpg
+  Cache-Control: public, max-age=3600, must-revalidate
+
+# --- Self-hosted webfonts: immutable content-hashed-style long cache ---
+# Fonts are refreshed only by re-running tools/fonts-fetch.js, which also
+# updates this path if files are renamed. One-year immutable cache removes
+# repeat font downloads from return-visit page loads.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# --- Legal and utility pages: short cache so edits go live fast ---
+/privacy
+  Cache-Control: public, max-age=3600, must-revalidate
+/audit-scorecard
+  Cache-Control: public, max-age=3600, must-revalidate
+
+# --- Private client workspace ---
+/client-portal
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+
+# --- Never cache the API ---
+/api/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+
+# --- CORS for AGMX lead forward (agmx.dutaintegra.my -> this function) ---
+/api/send-email
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+  Access-Control-Allow-Origin: https://agmx.dutaintegra.my
+  Access-Control-Allow-Methods: POST, OPTIONS
+  Access-Control-Allow-Headers: Content-Type
+
+/workspace
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+
+/api/workspace/*
+  Cache-Control: no-store
+  X-Content-Type-Options: nosniff

@@ -1,11 +1,10 @@
 // Fails the pipeline when production is not serving the bundle this pipeline built.
 //
-// The deploy job reporting success is not proof the site changed: wrangler uploads
-// to a preview alias unless it is told `--branch main`, and a deploy that lands on a
-// preview leaves the custom domain on the previous bundle. That happened here and
-// was invisible — the job was green and the site was stale. This compares the asset
-// the artifact's index.html references with the asset production actually serves, so
-// the difference is a red pipeline instead of a silent no-op.
+// The deploy job reporting success is not proof the site changed: a deploy that
+// lands on a preview alias leaves the custom domain on the previous bundle. That
+# happened here and was invisible — the job was green and the site was stale. This
+// compares the asset the artifact's index.html references with the asset production
+// actually serves, so the difference is a red pipeline instead of a silent no-op.
 
 import { readFile } from "node:fs/promises";
 
@@ -27,9 +26,9 @@ async function fetchIndex(url) {
   return res.text();
 }
 
-const local = assetsIn(await readFile("public/index.html", "utf8"));
+const local = assetsIn(await readFile("Web/index.html", "utf8"));
 if (local.length === 0) {
-  console.error("[verify-deploy] public/index.html references no assets/index-* bundle");
+  console.error("[verify-deploy] Web/index.html references no assets/index-* bundle");
   process.exit(1);
 }
 console.log(`[verify-deploy] artifact expects: ${local.join(", ")}`);
@@ -58,7 +57,7 @@ console.error(
   `[verify-deploy] FAIL: ${SITE_URL} never served the built bundle.\n` +
     `  expected: ${local.join(", ")}\n` +
     `  served:   ${lastSeen.join(", ") || "(nothing)"}\n` +
-    `The deploy job succeeded but production did not change — check that wrangler ` +
-    `passed --branch main and did not upload to a preview alias.`,
+    `The deploy job succeeded but production did not change — check that vercel ` +
+    `--prod deployed to the linked project and the custom domain is active.`,
 );
 process.exit(1);

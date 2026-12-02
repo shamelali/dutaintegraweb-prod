@@ -1,0 +1,63 @@
+{
+  "_readme": [
+    "Fill in the values below, then run:  python3 tools/fill.py",
+    "Nothing is written until every REQUIRED value below has a real answer.",
+    "Check status at any time:            python3 /home/user/tools/fill.py --check",
+    "Undo:                                python3 /home/user/tools/fill.py --revert",
+    "Values in angle brackets like <THIS> are still unfilled. Delete the brackets when you put a real value in."
+  ],
+  "_SECTION_1_required": "Still blocking publication: effective date (EN/BM) and retention.confirmed. DONE: DPO/contact name (EN/BM), proprietor name, business registration number (renewed, valid until 15 July 2027).",
+  "effective_date": {
+    "_help": "The date this notice goes live. Shown in the header of both language versions.",
+    "en": "7 October 2026",
+    "bm": "7 Oktober 2026"
+  },
+  "business_reg_no": {
+    "_help": "From SSM Borang D, certificate dated 16 July 2025. Verified against the uploaded certificate.",
+    "value": "202503195000",
+    "old_format": "TR0325441-K",
+    "applied": true
+  },
+  "dpo_or_contact": {
+    "_help": "READ THE WARNING IN docs/FILL-IN.md BEFORE FILLING THIS. If you do not meet a DPO threshold you should call this a 'data protection contact' instead of a DPO — naming a DPO you are not required to have creates an obligation you then have to meet.",
+    "meets_dpo_threshold": false,
+    "en": "Shamel Ali, Founder and Developer",
+    "bm": "Shamel Ali, Pengasas dan Developer"
+  },
+  "dpo_email": {
+    "_help": "PUBLISHING RULE: never publish a mailbox that does not exist. support@ is live; dpo@ may not be. Default is support@ so the notice is accurate today. A dedicated privacy@ or datarequest@ is better practice once created — change 'address' here and re-run, everything follows.",
+    "address": "support@dutaintegra.my",
+    "mode": "existing",
+    "en_note": "monitored during business hours",
+    "bm_note": "dipantau pada waktu perniagaan"
+  },
+  "_SECTION_2_editorial": "These are judgement calls, not blank values. Write a sentence, or set the flag to remove the prompt.",
+  "retention": {
+    "_help": "The notice's retention table uses sensible defaults (7 years accounting, 24 months enquiries). If those match how you actually work, set confirmed=true and the prompt is removed. If not, edit the table in privacy.html first, then set true. CONFIRMED by the client on 4 October 2026: all four rows (24-month enquiries, 7-year engagement records, 12-month logs, consent records) match how Duta Integra keeps records.",
+    "confirmed": true
+  },
+  "cookies": {
+    "_help": "Verified against analytics.js, which is cookie-free by design — it stores nothing in the browser and identifies no one. If you ever add analytics, a banner or an ad pixel, update this the same week.",
+    "en": "We do not use tracking cookies, advertising pixels or third-party analytics. Our own lead-tracking script stores nothing in your browser and does not identify you.",
+    "bm": "Kami tidak menggunakan kuki penjejakan, piksel pengiklanan atau analitik pihak ketiga. Skrip penjejakan petunjuk kami sendiri tidak menyimpan apa-apa dalam pelayar anda dan tidak mengenal pasti anda."
+  },
+  "_SECTION_3_sow": "Pulled into the engagement letter (Document 08).",
+  "proprietor_name": {
+    "_help": "The individual registered as the proprietor. Appears in the SOW parties table — a sole proprietor contracts personally, not 'for and on behalf of' the business.",
+    "value": "Muhammad Shamel Bin Ali"
+  },
+  "registered_name": {
+    "_help": "The exact trading name on the certificate — 'DUTA INTEGRA SOLUTIONS'. Note it does NOT include 'Enterprise'. The entity TYPE is an enterprise (sole proprietorship under the Business Registration Act 1956), but the registered NAME is just the two words.",
+    "value": "Duta Integra Solutions"
+  },
+  "registered_address": {
+    "_help": "Verbatim from the certificate. The site footer previously read 'Level 22, Tamarind Suites, Persiaran Bestari' — a different street. Legal documents now use the certificate address.",
+    "value": "F2-22-15, Tamarind Suites, Tamarind Square, Persiaran Multimedia, Cyber 11, 63000 Cyberjaya, Selangor, Malaysia"
+  },
+  "registration_expiry": {
+    "_help": "Renewed. New certificate dated 15 July 2026, valid until 15 July 2027. Status: AKTIF. SOURCE NOTE: the renewal PDF is not in uploads/ yet — the only certificate there is the 2025 one, which expired 15 July 2026. Upload it when you have it so this value is document-backed, not just stated.",
+    "valid_until": "2027-07-15",
+    "status": "ACTIVE",
+    "renewed_on": "2026-07-15"
+  }
+}

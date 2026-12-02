@@ -1430,34 +1430,38 @@ describe("static responses carry a usable CSP", () => {
   });
 });
 
-// ── vercel.json header parity ────────────────────────────────────────────────
+// ── public/_headers validation ────────────────────────────────────────────────
 
-describe("vercel.json security headers", () => {
+describe("public/_headers security headers", () => {
   /**
-   * These headers are what production actually enforces, since Vercel serves
-   * Web/ directly and never runs this server. Parsed from the file rather than
-   * hardcoded so the test fails if someone edits the config.
+   * Cloudflare Pages reads public/_headers for security headers.
+   * These tests validate the headers that production actually enforces.
    */
   async function loadHeaders() {
-    const raw = await readFile(new URL("../vercel.json", import.meta.url), "utf8");
-    const config = JSON.parse(raw);
-    const map = new Map();
-    for (const entry of config.headers ?? []) {
-      for (const h of entry.headers ?? []) map.set(h.key.toLowerCase(), h.value);
+    const raw = await readFile(new URL("../public/_headers", import.meta.url), "utf8");
+    const lines = raw.split("\n");
+    const start = lines.findIndex((line) => line.trim() === "/*");
+    if (start < 0) return new Map();
+    const values = new Map();
+    for (const line of lines.slice(start + 1)) {
+      if (!line.startsWith("  ")) break;
+      const idx = line.indexOf(":");
+      if (idx > 0) {
+        values.set(line.slice(0, idx).trim().toLowerCase(), line.slice(idx + 1).trim());
+      }
     }
-    return map;
+    return values;
   }
 
   test("sends a CSP that permits the fonts and CDNs the pages use", async () => {
     const headers = await loadHeaders();
     const csp = headers.get("content-security-policy");
-    assert.ok(csp, "vercel.json should set a CSP");
+    assert.ok(csp, "public/_headers should set a CSP");
     for (const origin of [
       "https://fonts.googleapis.com",
       "https://fonts.gstatic.com",
       "https://cdn.tailwindcss.com",
       "https://cdn.jsdelivr.net",
-      "https://va.vercel-scripts.com",
       "https://www.googletagmanager.com",
     ]) {
       assert.ok(csp.includes(origin), `production CSP must allow ${origin}`);
@@ -1487,7 +1491,7 @@ describe("vercel.json security headers", () => {
   test("sends HSTS with preload", async () => {
     const headers = await loadHeaders();
     const hsts = headers.get("strict-transport-security");
-    assert.ok(hsts, "vercel.json should set HSTS");
+    assert.ok(hsts, "public/_headers should set HSTS");
     assert.match(hsts, /max-age=\d+/);
     assert.ok(hsts.includes("includeSubDomains"));
     assert.ok(hsts.includes("preload"));
@@ -1508,28 +1512,6 @@ describe("vercel.json security headers", () => {
     const sent = res.headers.get("x-permitted-cross-domain-policies");
     await res.text();
     assert.equal(sent, headers.get("x-permitted-cross-domain-policies"));
-  });
-
-  test("public/_headers agrees with vercel.json", async () => {
-    /**
-     * Cloudflare Pages reads public/_headers and Vercel reads vercel.json. The
-     * same site is served by both, so a header added to one and not the other
-     * means the policy depends on which platform answers the request.
-     */
-    const raw = await readFile(new URL("../public/_headers", import.meta.url), "utf8");
-    const lines = raw.split("\n");
-    const start = lines.findIndex((line) => line.trim() === "/*");
-    assert.ok(start >= 0, "public/_headers must have a global /* block");
-    const values = new Map();
-    for (const line of lines.slice(start + 1)) {
-      if (!line.startsWith("  ")) break;
-      const idx = line.indexOf(":");
-      values.set(line.slice(0, idx).trim().toLowerCase(), line.slice(idx + 1).trim());
-    }
-    const vercel = await loadHeaders();
-    for (const key of ["x-content-type-options", "x-frame-options", "x-permitted-cross-domain-policies", "content-security-policy"]) {
-      assert.equal(values.get(key), vercel.get(key), `${key} must match across both platforms`);
-    }
   });
 });
 

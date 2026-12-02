@@ -1,0 +1,105 @@
+# ============================================================================
+# _redirects — Netlify / Cloudflare Pages format
+# ============================================================================
+# Clean URL rewrites and redirects are explicit because this is a static site.
+# ============================================================================
+
+# Serve the static privacy notice at the clean URL that the footer links to.
+/privacy                /privacy               200
+/privacy/               /privacy               200
+
+# Terms of Service — footer links to /terms.
+/terms                  /terms                 200
+/terms/                 /terms                 200
+
+# Scorecard: friendly aliases, plus the clean URL used in the sitemap.
+/audit-scorecard        /audit-scorecard       200
+/audit-scorecard/       /audit-scorecard       200
+/scorecard              /audit-scorecard       200
+/audit                  /audit-scorecard       200
+/audit-guide            /audit-guide           200
+/audit-guide/           /audit-guide           200
+
+# SME digital assessment — client-facing readiness and action brief.
+/digital-assessment       /digital-assessment       200
+/digital-assessment/      /digital-assessment       200
+/assessment               /digital-assessment       301
+
+# Free PDPA checklist (public lead magnet — has its own SEO value)
+/pdpa-checklist         /lead-magnet/pdpa-checklist   200
+/pdpa-checklist/        /lead-magnet/pdpa-checklist   200
+/pdpa                   /lead-magnet/pdpa-checklist   200
+/compliance             /lead-magnet/pdpa-checklist   200
+/pdpa-starter-pack      /pdpa-starter-pack/offer-sheet  200
+
+# Operations walkthrough — deterministic, browser-only simulation.
+/operations-demo         /operations-demo              200
+/operations-demo/        /operations-demo              200
+
+# Invitation-only client workspace shell. Authentication is provisioned separately.
+/client-portal            /client-portal                 200
+/client-portal/           /client-portal                 200
+
+# Private proposal/client workspace. Protect /workspace* and /api/workspace* with Cloudflare Access.
+/workspace                 /workspace                     200
+/workspace/                /workspace                     200
+
+# Service pages — public and indexable. Extensionless 200 targets, per the Pages
+# rule above: each is a standalone .html file in public/ with a matching canonical
+# URL, and a 200 target must not end in .html.
+/ai-operations            /ai-operations                 200
+/ai-operations/           /ai-operations                 200
+/managed-it               /managed-it                    200
+/managed-it/              /managed-it                    200
+/security-pdpa            /security-pdpa                 200
+/security-pdpa/           /security-pdpa                 200
+/websites                 /websites                      200
+/websites/                /websites                      200
+
+# Duta Connect — shipping product. Public page, currently an honest
+# in-development notice with a pilot invite, not a trial signup.
+/connect                  /connect                       200
+/connect/                 /connect                       200
+
+# Public free tool — SEO landing page for courier rate queries.
+/connect/rate-calculator  /connect-rate-calculator      200
+/connect/rate-calculator/ /connect-rate-calculator      200
+/rate-calculator          /connect-rate-calculator      301
+
+# AGMX — cooperative AGM governance product (Vercel subdomain).
+/agmx   https://agmx.dutaintegra.my   302
+/agmx/* https://agmx.dutaintegra.my/:splat 302
+
+# Full pricing page. Replaces the old /pricing -> /#pricing 301, so the
+# legacy section route moves to an explicit anchor redirect below.
+/pricing                  /pricing                       200
+/pricing/                 /pricing                       200
+
+# Legacy route names now point to the corresponding section on the homepage.
+# Keeping these explicit prevents unknown URLs from looking like successful
+# homepage responses.
+/services                /#services                    301
+/pricing-anchor          /#pricing                     301
+/home-pricing            /#pricing                     301
+/contact                 /#audit                       301
+/quiz                    /#audit                       301
+/projects                /#projects                    301
+
+# Sensible short links for outreach and WhatsApp messages.
+/wa                     https://wa.me/601154034051?text=Hi%20Duta%20Integra!%20I%27d%20like%20a%20free%20IT%20audit.  302
+/book                   /#audit                     302
+/quote                  /#audit                     302
+
+# The old /stats and /insights pages are retained as useful section links until
+# dedicated pages exist.
+/stats                  /#services                   301
+/insights               /#services                   301
+
+# NOTE on hostnames: the apex (dutaintegra.my) is canonical. www -> apex is
+# NOT handled here — Pages _redirects cannot match hostnames. Do it with a
+# Cloudflare Bulk Redirect (www.dutaintegra.my/* -> dutaintegra.my/$1, 301).
+
+# NOTE: 200-targets must be extensionless. Targets ending in .html make Pages
+# emit a 308 to the stripped URL and loop. Extensionless targets resolve 200.
+# There is intentionally no SPA catch-all: this is a static site, so unknown
+# routes should return 404 instead of masquerading as the homepage.

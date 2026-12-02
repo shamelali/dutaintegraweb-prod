@@ -1,0 +1,22 @@
+# Cloudflare Pages local development variables.
+# Copy this file to .dev.vars and replace placeholders locally.
+# Never commit .dev.vars or real credentials.
+
+BREVO_API_KEY=replace-with-brevo-transactional-api-key
+EMAIL_TO=support@dutaintegra.my
+EMAIL_FROM=no-reply@dutaintegra.my
+ALLOWED_ORIGINS=http://localhost:8788,https://dutaintegra.my,https://www.dutaintegra.my
+
+# Optional business health-check provider. Without these, the endpoint returns
+# a rule-based public-evidence scan and does not call an AI provider.
+# AI_API_KEY=replace-with-provider-key
+# AI_BASE_URL=https://api.openai.com/v1
+# AI_MODEL=replace-with-model-name
+# AI_PROVIDER=openai
+# AI_ENABLE_WEB_SEARCH is optional and defaults to off. Set to true only
+# when the configured OpenAI model supports function-calling web search.
+# AI_ENABLE_WEB_SEARCH=false
+
+# Configure LEADS as a Cloudflare KV binding in Pages/Wrangler. It stores
+# accepted leads before mail delivery and backs the basic abuse limiter.
+# The binding name must be LEADS; it is not an environment variable.

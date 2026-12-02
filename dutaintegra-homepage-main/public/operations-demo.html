@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050a14">
+  <meta name="description" content="A deterministic, simulation-only Duta Integra operations walkthrough and proposal preview.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dutaintegra.my/operations-demo">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Duta Integra Solutions">
+  <meta property="og:title" content="Operations demo — Duta Integra">
+  <meta property="og:description" content="A deterministic, simulation-only Duta Integra operations walkthrough and proposal preview.">
+  <meta property="og:url" content="https://dutaintegra.my/operations-demo">
+  <meta property="og:image" content="https://dutaintegra.my/og-image-v2.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Operations demo — Duta Integra">
+  <meta name="twitter:description" content="A deterministic, simulation-only Duta Integra operations walkthrough and proposal preview.">
+  <meta name="twitter:image" content="https://dutaintegra.my/og-image-v2.jpg">
+  <title>Operations demo — Duta Integra</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/operations-demo.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Duta Integra home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5.5 12 3l7 2.5v6.3c0 4.2-2.8 7.3-7 9.2-4.2-1.9-7-5-7-9.2V5.5Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>
+        <span>Duta Integra</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/#audit">Audit</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+      <a class="header-link" href="/#audit">Talk to an operator <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Operations studio / local walkthrough</p>
+          <h1 id="page-title">See the handoff<br><span>before it happens.</span></h1>
+          <p class="hero-lede">A calm, deterministic preview of how a human-led operations team can surface a signal, review a recommendation, and recover a service.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" id="start-button" type="button"><span class="play-icon" aria-hidden="true">▶</span> Run simulation</button>
+            <a class="button button-secondary" href="#proposal">Draft a proposal</a>
+          </div>
+          <p class="hero-footnote"><span class="pulse-dot" aria-hidden="true"></span> Takes place entirely in this browser · no network calls</p>
+        </div>
+        <aside class="hero-note" aria-label="Simulation notice">
+          <div class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3.2v.1"/></svg></div>
+          <div>
+            <p class="note-label">Always simulation only</p>
+            <p>This page uses no real models, infrastructure, credentials, monitoring, or automated action. Human control is demonstrative only.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="operations-section" aria-labelledby="operations-title">
+      <div class="shell">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow">01 / Operations loop</p>
+            <h2 id="operations-title">Observe, decide, recover.</h2>
+          </div>
+          <p class="section-intro">A scripted scenario makes the boundaries visible. Every signal is illustrative, and every next step remains under a human’s control.</p>
+        </div>
+
+        <div class="operations-card">
+          <div class="operations-toolbar">
+            <div class="toolbar-context">
+              <span class="status-orb" id="status-orb" data-state="idle" aria-hidden="true"></span>
+              <div>
+                <p class="toolbar-kicker">Scenario / warehouse edge node</p>
+                <p class="toolbar-title" id="scenario-status">Ready to simulate</p>
+              </div>
+            </div>
+            <div class="toolbar-actions">
+              <button class="button button-compact button-secondary" id="reset-button" type="button">Reset</button>
+              <button class="button button-compact button-danger" id="cancel-button" type="button" disabled>Cancel run</button>
+            </div>
+          </div>
+
+          <div class="timeline-wrap" aria-label="Simulation stages">
+            <ol class="timeline" id="timeline">
+              <li class="timeline-step is-active" data-step="idle"><span class="step-marker">01</span><span><b>Idle</b><small>Ready</small></span></li>
+              <li class="timeline-step" data-step="monitoring"><span class="step-marker">02</span><span><b>Monitoring</b><small>Signal review</small></span></li>
+              <li class="timeline-step" data-step="awaiting-approval"><span class="step-marker">03</span><span><b>Approval</b><small>Human gate</small></span></li>
+              <li class="timeline-step" data-step="recovering"><span class="step-marker">04</span><span><b>Recovering</b><small>Guided action</small></span></li>
+              <li class="timeline-step" data-step="complete"><span class="step-marker">05</span><span><b>Complete</b><small>Review result</small></span></li>
+            </ol>
+          </div>
+
+          <div class="sim-grid">
+            <div class="telemetry-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-label">Illustrative telemetry</p>
+                  <h3>Signal desk</h3>
+                </div>
+                <span class="tag tag-warning" id="telemetry-tag">WAITING</span>
+              </div>
+              <div class="metrics-grid">
+                <article class="metric-card metric-warning">
+                  <div class="metric-top"><span>CPU load</span><span class="metric-symbol" aria-hidden="true">↗</span></div>
+                  <strong id="cpu-metric">—</strong>
+                  <small>warning threshold 80%</small>
+                </article>
+                <article class="metric-card metric-critical">
+                  <div class="metric-top"><span>Signal flag</span><span class="metric-symbol" aria-hidden="true">!</span></div>
+                  <strong id="availability-metric">—</strong>
+                  <small>simulated unavailable</small>
+                </article>
+                <article class="metric-card">
+                  <div class="metric-top"><span>Queue age</span><span class="metric-symbol" aria-hidden="true">◷</span></div>
+                  <strong id="queue-metric">—</strong>
+                  <small>illustrative minutes</small>
+                </article>
+                <article class="metric-card">
+                  <div class="metric-top"><span>Run ID</span><span class="metric-symbol" aria-hidden="true">#</span></div>
+                  <strong class="metric-code" id="run-metric">—</strong>
+                  <small>browser-only session</small>
+                </article>
+              </div>
+              <div class="metric-disclaimer"><span aria-hidden="true">ⓘ</span> Values are scripted examples; they do not describe a real host or service.</div>
+            </div>
+
+            <div class="director-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-label">Decision desk</p>
+                  <h3>Astra director</h3>
+                </div>
+                <span class="tag tag-neutral">DEMO</span>
+              </div>
+              <div class="proposal-box" id="proposal-box">
+                <div class="proposal-brand"><span class="mini-avatar" aria-hidden="true">A</span><span>Astra director</span><span class="proposal-time" id="proposal-time">Awaiting run</span></div>
+                <p id="director-message">Start the simulation to reveal the illustrative signal and the proposed next step.</p>
+                <div class="proposal-meta"><span>Model label</span><b>GPT-8.1 Sol · illustrative</b></div>
+              </div>
+              <div class="approval-actions" id="approval-actions" hidden>
+                <button class="button button-primary button-full" id="approve-button" type="button">Approve recovery</button>
+                <button class="button button-secondary button-full" id="reject-button" type="button">Reject proposal</button>
+                <p class="action-note">Approval only advances this local demo. No command is sent.</p>
+              </div>
+              <div class="director-foot"><span class="signal-line" aria-hidden="true"></span> GPT-Sol telemetry · illustrative label</div>
+            </div>
+          </div>
+
+          <div class="activity-panel" aria-labelledby="activity-title">
+            <div class="activity-heading"><h3 id="activity-title">Run activity</h3><span id="activity-count">0 events</span></div>
+            <ol class="activity-list" id="activity-list" aria-live="polite" aria-atomic="false">
+              <li class="empty-activity" id="empty-activity">No events yet. Run the scenario to populate the local activity log.</li>
+            </ol>
+          </div>
+          <p class="live-status" id="live-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proposal-section" id="proposal" aria-labelledby="proposal-title">
+      <div class="shell">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow">02 / Proposal preview</p>
+            <h2 id="proposal-title">Make the math inspectable.</h2>
+          </div>
+          <p class="section-intro">Enter simple planning inputs to create a draft. Values are validated as integer cents and stay on this page.</p>
+        </div>
+        <div class="proposal-layout">
+          <form class="draft-form" id="draft-form" novalidate>
+            <fieldset>
+              <legend>Hardware</legend>
+              <div class="field-grid">
+                <label class="field"><span>Quantity</span><input id="hardware-quantity" name="hardwareQuantity" type="number" inputmode="numeric" min="0" step="1" value="4" aria-describedby="hardware-quantity-help hardware-quantity-error"><small id="hardware-quantity-help">Whole units</small><em class="field-error" id="hardware-quantity-error"></em></label>
+                <label class="field"><span>Unit cost (RM)</span><input id="hardware-unit-cost" name="hardwareUnitCost" type="text" inputmode="decimal" value="1,250.00" aria-describedby="hardware-unit-cost-help hardware-unit-cost-error"><small id="hardware-unit-cost-help">Up to 2 decimal places</small><em class="field-error" id="hardware-unit-cost-error"></em></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Labor</legend>
+              <div class="field-grid">
+                <label class="field"><span>Hours</span><input id="labor-hours" name="laborHours" type="number" inputmode="numeric" min="0" step="1" value="12" aria-describedby="labor-hours-help labor-hours-error"><small id="labor-hours-help">Whole hours for this draft</small><em class="field-error" id="labor-hours-error"></em></label>
+                <label class="field"><span>Rate (RM / hour)</span><input id="labor-rate" name="laborRate" type="text" inputmode="decimal" value="180.00" aria-describedby="labor-rate-help labor-rate-error"><small id="labor-rate-help">Up to 2 decimal places</small><em class="field-error" id="labor-rate-error"></em></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Service level planning</legend>
+              <div class="field-grid">
+                <label class="field"><span>Monthly SLA (RM)</span><input id="sla-monthly" name="slaMonthly" type="text" inputmode="decimal" value="799.00" aria-describedby="sla-monthly-help sla-monthly-error"><small id="sla-monthly-help">Planning value only</small><em class="field-error" id="sla-monthly-error"></em></label>
+                <label class="field"><span>Term (months)</span><input id="sla-months" name="slaMonths" type="number" inputmode="numeric" min="0" step="1" value="12" aria-describedby="sla-months-help sla-months-error"><small id="sla-months-help">No commitment is created</small><em class="field-error" id="sla-months-error"></em></label>
+              </div>
+            </fieldset>
+            <div class="form-actions"><button class="button button-primary" type="submit">Build draft preview</button><button class="button button-secondary" id="clear-form" type="button">Clear</button></div>
+            <p class="form-note" id="form-note">Draft only. No order, quote, contract, reservation, or commitment is created.</p>
+          </form>
+          <section class="draft-output" aria-labelledby="draft-output-title">
+            <div class="output-header"><div><p class="panel-label">Local text output</p><h3 id="draft-output-title">Draft JSON / Markdown</h3></div><span class="tag tag-neutral" id="draft-state">EMPTY</span></div>
+            <pre id="draft-output" tabindex="0"><code>Build a preview to see validated planning math.</code></pre>
+            <p class="output-note"><span aria-hidden="true">⌁</span> Generated with integer-cent arithmetic. Text is illustrative and stays in this document.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p><strong>Duta Integra</strong> · Operations studio</p>
+      <div><a href="/">Homepage</a><a href="/#audit">Audit contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
+    </div>
+  </footer>
+  <script src="/operations-demo.js" defer></script>
+</body>
+</html>

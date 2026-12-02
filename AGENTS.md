@@ -8,6 +8,8 @@ Marketing site + lead-capture API for dutaintegra.my. Node >= 22, ES modules,
 | Path | What it is |
 |---|---|
 | `Web/` | Static HTML. `vercel.json` sets `outputDirectory: "Web"`, so this is what deploys. |
+| `public/` | Static assets served directly. `index.html`, `assets/`, `page-metadata/`, `favicon.svg`, `mark.png`, `og.png`, `apple-touch-icon.png`. Images under `public/images/` are served statically on both Vercel and Cloudflare Pages. |
+| `public/images/` | SVG placeholder images used by React pages: `dashboard-preview.svg`, `team.svg`, `logo-full.svg`, `pricing-plans.svg`, `contact-office.svg`, `services/*.svg`, `case-studies/*.svg`. Replace with real photos/illustrations before production cutover. |
 | `Web/assets/index-*.js` | The **built React bundle**, produced by `web-new/`. `Web/index.html` is a Vite build artifact, not hand-written. **Do not edit by hand — regenerate with `npm run build:web`.** |
 | `server/` | The Node server: `handler.mjs` (routing + most endpoints), `portal.mjs` (client auth), `enquiries.mjs` (storage), `stats.mjs`, `digest.mjs`, `autonomous-ops.mjs`, `payments.mjs` (DutaOS HitPay/Billplz checkout + webhooks). Every `*-cloudflare.mjs` is a **parallel fork** of its namesake for Cloudflare Pages — which is what production deploys (see "The thing that trips people up") |
 | `api/gateway.js` | Vercel serverless entrypoint. Just re-exports `handle` from `server/handler.mjs`. |
@@ -541,9 +543,9 @@ under the table):
 | `env-docs` | `node scripts/validate-env.mjs` - `.env.example` versus every `process.env.*` read in `server/` and `api/`. The cheap half of `npm run verify`. |
 | `frontend` / `frontend-tests` | `npm ci`, Vitest unit tests, `oxlint`, and `tsc -b && vite build` in `web-new/`; uploads `dist/`. |
 | `secret-scan` | `scripts/scan-secrets.mjs` over the working tree and the full git history. |
-| `artifact-drift` | Runs `npm run build:web`, then fails if a deploy tree no longer matches source. Checks **both** `Web/` and `public/` on either host, and publishes `public/` as the artifact the deploy job uploads. |
-| `deploy-pages` | Uploads that artifact to the `dutaintegra` Pages project. Auto-runs on a green default-branch pipeline in both files (`when: on_success` / a plain step), gated only on `CLOUDFLARE_API_TOKEN` being present — with no token the job is omitted, not failed. |
-| `verify-deploy` | Runs `scripts/verify-deploy.mjs` after `deploy-pages` on the default branch. Fails if the custom domain never serves the bundle the artifact built, so a deploy that silently lands on a preview alias goes red. |
+| `artifact-drift` | Runs `npm run build:web`, then fails if `Web/` no longer matches source. Publishes `Web/` as the artifact the Vercel deploy job uploads. |
+| `deploy-vercel` | Uploads the `Web/` artifact to the Vercel `dutaintegraweb-prod` project via `vercel --prod`. Auto-runs on a green default-branch pipeline, gated only on `VERCEL_TOKEN` being present — with no token the job is omitted, not failed. |
+| `verify-deploy` | Runs `scripts/verify-deploy.mjs` after `deploy-vercel` on the default branch. Fails if the custom domain never serves the bundle the artifact built, so a deploy that silently no-ops goes red. |
 
 Two GitHub-only defects fixed alongside the mirror. Its `artifact-drift` had only
 ever looked at `Web/`, so a `public/` — the tree production actually serves — could
@@ -930,6 +932,53 @@ in code.
 check worth repeating after adding one: extract `process.env.*` references from
 `server/` and `api/`, and diff against the names in `.env.example`. They should
 match exactly — no undocumented variables, no phantom ones.
+
+## MCP (Model Context Protocol)
+
+The workspace is configured with remote MCP servers in
+`/home/shamelali/.config/opencode/opencode.json`. Relevant servers:
+
+| Server | URL | Notes |
+|---|---|---|
+| `supabase` | `https://mcp.supabase.com/mcp?project_ref=wnehfuhpaptrxxnlzmck&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching%2Cfeedback%2Cnotebooks` | Primary Supabase MCP for the `dutaintegra` project (`wnehfuhpaptrxxnlzmck`). Authenticates via `Authorization: Bearer {env:SUPABASE_ACCESS_TOKEN}` header set in `opencode.json`. Set `SUPABASE_ACCESS_TOKEN` in your shell before using. |
+| `supabase-dutaintegra` | `https://mcp.supabase.com/mcp?project_ref=wnehfuhpaptrxxnlzmck&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching` | Older duplicate of `supabase`; tool namespace no longer available — do not use. |
+| `supabase-agmx` | `https://mcp.supabase.com/mcp?project_ref=lcrfsqocqavczgnzpadq&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching` | Separate `AGMX` project. |
+| `supabase-leish` | `https://mcp.supabase.com/mcp?project_ref=rnlgwckkpjvtmtsowkrj&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching` | Ref `rnlgwckkpjvtmtsowkrj` no longer exists (`Resource has been removed`) — do not use. |
+
+**Auth:** set `SUPABASE_ACCESS_TOKEN` in your shell (e.g. `export SUPABASE_ACCESS_TOKEN=sbp_...`). The MCP server sends it as a Bearer header on each request — no browser OAuth flow needed. Get a token from Supabase dashboard → Account Settings → Access Tokens.
+
+**Agent skills:** `supabase` and `supabase-postgres-best-practices` are installed
+in `./.agents/skills/` via `npx skills add supabase/agent-skills`.
+
+**Local Supabase CLI:** `supabase/` is initialized (`project_id = "dutaintegraweb-main"`).
+Linked to remote project `wnehfuhpaptrxxnlzmck` (`dutaintegraweb-main`, org `ykslfewyhtsptqfbqcmb`).
+(`supabase status` reports `linked_project` set accordingly.)
+
+## Vercel projects (production target)
+
+Vercel CLI v65.7.0 is installed at ~/.local/share/pnpm/bin/vercel. Projects are under the shamel-projects team:
+
+| Project | Production URL | Node |
+|---|---|---|
+| dutaintegra | https://dutaintegra-khaki.vercel.app | 26.x |
+| dutaintegweb | https://dutaintegweb.vercel.app | 26.x |
+
+`vercel.json` is at the repo root. Key config:
+- `outputDirectory: "Web"` — built React bundle deploys here
+- `buildCommand: "npm run build:web"` — builds web-new/ on every deploy
+- Serves `Web/` directly; only `/api/*` and `/admin/*` reach `api/gateway.js` → `server/handler.mjs`
+- Security headers (CSP, HSTS, etc.) are set in `vercel.json`
+- SPA fallback rewrite: `/((?!api/|admin/|assets/|.*\\.).*)` → `/index.html`
+- API entrypoint: `api/gateway.js` re-exports `handle` from `server/handler.mjs` (Node.js runtime)
+
+**Production target: Vercel.** Cloudflare Pages (`dutaintegra.my`) is the current live production until the DNS cutover. To complete the migration:
+
+1. Add `dutaintegra.my` and `www.dutaintegra.my` as custom domains in the Vercel `dutaintegra` project.
+2. Point DNS at Vercel (change nameservers or A/CNAME records at your registrar).
+3. Update `.gitlab-ci.yml` to deploy to Vercel (`vercel --prod`) instead of Cloudflare Pages (`wrangler pages deploy`).
+4. Retire the Cloudflare Pages project once DNS is cut over.
+
+**`handler.mjs` is the Vercel entrypoint.** It diverges from `handler-cloudflare.mjs` (the Cloudflare fork). Before the cutover, verify `handler.mjs` works on Vercel — it uses `node:fs` APIs in `serveStatic` which is only called for local dev; on Vercel, static files are served directly by Vercel, not through the handler.
 
 ## Unverified claims
 

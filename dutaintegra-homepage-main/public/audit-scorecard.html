@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free IT & Automation Audit — Scorecard | Duta Integra Solutions</title>
+<meta name="description" content="A 25-point IT, security, PDPA and automation audit scorecard for Malaysian SMEs. Score your business out of 100 and find out what to fix first.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dutaintegra.my/audit-scorecard">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free IT & Automation Audit — 25-Point Scorecard">
+<meta property="og:description" content="Score your IT, security, PDPA and automation readiness out of 100. Free tool for Malaysian SMEs.">
+<meta property="og:url" content="https://dutaintegra.my/audit-scorecard">
+<meta property="og:image" content="https://dutaintegra.my/og-image-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dutaintegra.my/og-image-v2.jpg">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<!--
+  ===========================================================================
+  FREE IT & AUTOMATION AUDIT — SCORECARD
+  ===========================================================================
+  This is the paper version of your free-audit offer. Two ways to use it:
+
+  1. LEAD MAGNET — anyone can complete the audit for free. The printable report
+     is unlocked after the visitor provides contact details and consent.
+  2. DELIVERABLE — fill it in during/after the audit and send the scored copy
+     as the report. It's what makes "free audit" a real thing rather than a
+     sales call with a nice name.
+
+  Print to PDF straight from the browser (Ctrl/Cmd+P). Page breaks are already
+  set — it comes out as 4 clean pages with no clipped rows.
+  ===========================================================================
+-->
+<style>
+:root{
+  --ink:#0a2540; --body:#2a3a52; --muted:#59667c; --line:#dbe3ec; --panel:#f7f9fc;
+  --accent:#0b7ea0; --accent-dark:#075e79; --good:#15803d; --warn:#c2410c; --bad:#b91c1c;
+  --font-sans:'Inter',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-head:'Space Grotesk','Inter',ui-sans-serif,system-ui,-apple-system,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#eef2f7;color:var(--body);font-family:var(--font-sans);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-head);color:var(--ink);line-height:1.2;letter-spacing:-.02em;margin:0;font-weight:600}
+p{margin:0 0 10px}
+a{color:var(--accent)}
+strong{color:var(--ink)}
+.ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* page = A4-ish sheet */
+.page{background:#fff;width:min(880px,100%);margin:0 auto 22px;box-shadow:0 4px 24px rgba(10,37,64,.09);position:relative;overflow:hidden}
+.pad{padding:34px 42px}
+@media (max-width:640px){.pad{padding:24px 20px}}
+
+/* ---- header band ---- */
+.band{background:linear-gradient(135deg,#062b3a,#0a2540 55%,#08182c);color:#fff;padding:30px 42px;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 15% 0%,rgba(0,212,255,.22),transparent 62%)}
+.band > *{position:relative;z-index:1}
+@media (max-width:640px){.band{padding:24px 20px}}
+.brandrow{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.brandmark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#00d4ff,#00b7d7);display:grid;place-items:center;color:#032430;flex:0 0 auto}
+.brandmark .ico{width:17px;height:17px;stroke-width:2.4}
+.brandname{font-family:var(--font-head);font-weight:700;font-size:1.05rem;letter-spacing:-.02em}
+.band h1{color:#fff;font-size:clamp(1.5rem,3.6vw,2.05rem);margin-bottom:9px}
+.band p{color:#b9cfe0;max-width:60ch;margin:0;font-size:.92rem}
+.kicker{font-family:var(--font-head);font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#00d4ff;margin-bottom:10px}
+
+/* ---- fields ---- */
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16)}
+.f label{display:block;font-size:.65rem;letter-spacing:.11em;text-transform:uppercase;color:#7fa3bb;font-family:var(--font-head);font-weight:700;margin-bottom:5px}
+.f .line{border-bottom:1px solid rgba(255,255,255,.35);height:19px}
+
+/* ---- how to score ---- */
+/* 5 scale levels — sized so all five sit on one row at print width rather
+   than orphaning "4 — Proven" on its own line. */
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:9px;margin:18px 0 4px}
+.howto div{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.howto .n{font-family:var(--font-head);font-weight:700;color:var(--accent);font-size:.95rem;margin-bottom:2px}
+.howto .t{font-size:.79rem;color:var(--muted);line-height:1.45}
+
+h2{font-size:1.16rem;margin:30px 0 6px;padding-bottom:8px;border-bottom:2px solid var(--line);display:flex;align-items:baseline;gap:10px}
+h2 .sn{font-size:.72rem;font-weight:700;letter-spacing:.1em;color:var(--accent);font-family:var(--font-head)}
+h2:first-of-type{margin-top:8px}
+h2 .pts{margin-left:auto;font-size:.72rem;font-weight:600;color:var(--muted);letter-spacing:.03em;text-transform:none}
+
+/* ---- score rows ---- */
+.rows{margin:8px 0 0}
+.row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .q{font-size:.88rem;color:var(--body)}
+.row .q b{color:var(--ink);font-weight:600;display:block;font-size:.9rem}
+.row .q span{color:var(--muted);font-size:.8rem;display:block;margin-top:2px}
+.scale{display:flex;gap:4px;flex:0 0 auto;padding-top:2px}
+.scale i{width:23px;height:23px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;
+  font-size:.7rem;font-style:normal;color:#9aa8b8;font-weight:600;background:#fff}
+@media print{.scale i{border-color:#b9c4d1}}
+@media print{
+  /* All type is rem-based, so scaling the root scales the document.
+     14px works out to ~10.5pt body — comfortable to read and to write on,
+     and it brings the four content blocks in line with A4 sheet height. */
+  html{font-size:14px}
+  body{background:#fff}
+  /* Let content flow continuously and fill each sheet, rather than forcing
+     one .page div per sheet. The blocks are 1200-1650px tall while an A4
+     sheet with 12mm margins holds only ~1030px, which pushed output to 8
+     pages. @page margins already supply the white space, so internal padding
+     is cut to reclaim room without shrinking any type. */
+  .page{width:auto;margin:0;box-shadow:none;overflow:visible;break-after:auto;page-break-after:auto;padding:0}
+  .pad{padding:0}
+  .band{padding:20px 0 18px}
+  .band h1{font-size:1.75rem}
+  h2{margin:15px 0 4px;padding-bottom:5px}
+  .row{padding:6.5px 0}
+  .howto{margin:9px 0 2px;gap:7px}
+  .howto div{padding:8px 10px}
+  .verdict{padding:16px;margin-top:14px}
+  .act > div{padding:12px}
+  .cta{padding:14px;margin-top:16px}
+  .sheet{margin-top:10px}
+  .sheet th,.sheet td{padding:6px 10px}
+  .writeline{height:26px}
+  .fields{margin-top:14px;padding-top:12px;gap:10px}
+  /* keep assessment rows whole; never orphan a heading from its rows */
+  .row,.sheet tr,.howto div,.act > div,.verdict,.cta{break-inside:avoid;page-break-inside:avoid}
+  /* Only keep a heading with what follows. Chaining break-after:avoid onto
+     .q and .footnote as well made whole sections unbreakable, which forced
+     a page break and left the bottom of page 1 empty. */
+  h2{break-after:avoid;page-break-after:avoid}
+  .band,.verdict,.sheet th,.sheet tr.total td,.howto div,.q b{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* No forced break before the notes block — it flows on from the score page
+     so no sheet is left half empty. */
+  .noprint{display:none!important}
+}
+.footnote{font-size:.76rem;color:var(--muted);margin-top:6px}
+
+/* ---- score sheet ---- */
+.sheet{width:100%;border-collapse:collapse;margin-top:14px;font-size:.88rem}
+.sheet th,.sheet td{border:1px solid var(--line);padding:9px 12px;text-align:left}
+.sheet th{background:var(--panel);font-family:var(--font-head);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.sheet td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sheet tr.total td{background:#eef7fa;font-family:var(--font-head);font-weight:700;color:var(--ink);font-size:1rem}
+.bands td .bd{font-family:var(--font-head);font-weight:700}
+.bands .b1{color:var(--good)} .bands .b2{color:#a16207} .bands .b3{color:var(--warn)} .bands .b4{color:var(--bad)}
+.bands tr.hit td{background:#eef7fa;outline:2px solid var(--accent);outline-offset:-2px}
+
+/* ---- verdict ---- */
+.verdict{background:linear-gradient(135deg,#062b3a,#0a2540);color:#fff;border-radius:12px;padding:24px;margin-top:20px}
+.verdict h3{color:#fff;font-size:1.1rem;margin-bottom:6px}
+.verdict p{color:#b9cfe0;margin:0;font-size:.89rem}
+.verdict .band{margin:14px 0 0;display:flex;gap:26px;flex-wrap:wrap}
+.verdict .band div{flex:1;min-width:130px}
+.verdict .band .k{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#7fa3bb;font-family:var(--font-head);font-weight:700}
+.verdict .band .v{font-family:var(--font-head);font-size:1.5rem;font-weight:700;color:#fff}
+.verdict .band .v small{font-size:.78rem;color:#9db8cc;font-weight:500}
+
+/* ---- actions ---- */
+.act{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media (max-width:640px){.act{grid-template-columns:1fr}}
+.act > div{border:1px solid var(--line);border-radius:10px;padding:16px}
+.act .h{font-family:var(--font-head);font-weight:600;color:var(--ink);margin-bottom:10px;font-size:.9rem;display:flex;gap:8px;align-items:center}
+.act .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.act .w1{background:var(--bad)} .act .w2{background:#d97706} .act .w3{background:var(--good)}
+.act ul{margin:0;padding-left:18px;font-size:.82rem;color:var(--muted)}
+.act li{margin-bottom:6px}
+.writeline{border-bottom:1px solid var(--line);height:24px}
+
+.cta{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:18px 20px}
+.cta h3{margin-bottom:6px;font-size:1rem}
+.cta p{font-size:.86rem;color:var(--muted);margin-bottom:8px}
+.cta .contacts{font-size:.86rem;color:var(--ink);font-weight:600}
+.fineprint{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted)}
+
+/* ---- print ---- */
+@page{size:A4;margin:12mm}
+
+.printbtn{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--accent);color:#fff;border:0;border-radius:11px;
+  padding:13px 20px;font:inherit;font-family:var(--font-head);font-weight:600;cursor:pointer;box-shadow:0 10px 26px -10px rgba(11,126,160,.8)}
+.printbtn:hover{background:var(--accent-dark)}
+.printbtn[hidden]{display:none}
+
+/* ---- report access gate ---- */
+.gate{width:min(880px,100%);margin:18px auto 22px;padding:0 20px}
+.gate-card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:20px 22px;box-shadow:0 4px 24px rgba(10,37,64,.08)}
+.gate-card h2{margin:0 0 5px;padding:0;border:0;font-size:1.18rem;display:block}
+.gate-card p{color:var(--muted);font-size:.88rem;margin-bottom:14px;max-width:72ch}
+.gate-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:end}
+.gate-form .field label{display:block;color:var(--ink);font-size:.72rem;font-family:var(--font-head);font-weight:600;margin-bottom:5px}
+.gate-form input{width:100%;border:1px solid #b9c7d6;border-radius:8px;background:#fff;color:var(--ink);padding:10px 11px;min-height:44px}
+.gate-form input:focus{outline:2px solid rgba(11,126,160,.35);outline-offset:1px;border-color:var(--accent)}
+.gate-form .consent{grid-column:1 / -1;display:flex;gap:9px;align-items:flex-start;color:var(--muted);font-size:.78rem;line-height:1.45}
+.gate-form .consent input{width:18px;min-height:18px;margin:2px 0 0;flex:0 0 auto}
+.gate-form .consent a{color:var(--accent-dark)}
+.gate-form button{min-height:44px;border:0;border-radius:8px;background:var(--accent);color:#fff;padding:10px 15px;font:inherit;font-family:var(--font-head);font-weight:600;cursor:pointer}
+.gate-form button:hover{background:var(--accent-dark)}
+.gate-form button:disabled{opacity:.65;cursor:wait}
+.gate-msg{margin:12px 0 0;font-size:.82rem;color:var(--muted)}
+.gate-msg[data-state="error"]{color:var(--bad)}
+.gate-msg[data-state="success"]{color:var(--good);font-weight:600}
+.gate-unlocked{background:#eef7fa;border-color:#94d5e2}
+.gate-unlocked h2{color:var(--good)}
+@media (max-width:720px){
+  .gate{padding:0 12px}
+  .gate-form{grid-template-columns:1fr 1fr}
+  .gate-form button{grid-column:1 / -1}
+}
+@media (max-width:480px){.gate-form{grid-template-columns:1fr}}
+@media print{.gate{display:none!important}}
+</style>
+</head>
+<body>
+
+<script src="/analytics.js" defer></script>
+<button class="printbtn noprint" id="printBtn" type="button" hidden>Print / Save as PDF</button>
+
+<section class="gate noprint" id="reportGate" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <h2 id="gateTitle">Complete the audit free. Unlock your report.</h2>
+    <p>Work through the scorecard at no cost. When you are ready to print or save the completed report, provide your name, company and email so we can record the request and follow up only about this audit.</p>
+    <form class="gate-form" id="reportGateForm" novalidate>
+      <div class="field">
+        <label for="gateName">Your name *</label>
+        <input id="gateName" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="gateCompany">Company *</label>
+        <input id="gateCompany" name="company" type="text" autocomplete="organization" required>
+      </div>
+      <div class="field">
+        <label for="gateEmail">Work email *</label>
+        <input id="gateEmail" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="gatePhone">WhatsApp number (optional)</label>
+        <input id="gatePhone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+      </div>
+      <label class="consent" for="gateConsent">
+        <input id="gateConsent" name="consent" type="checkbox" required>
+        <span>I agree to Duta Integra contacting me about this audit. I have read the <a href="/privacy" target="_blank" rel="noopener">privacy notice</a>. *</span>
+      </label>
+      <button type="submit" id="unlockBtn">Unlock my report</button>
+    </form>
+    <p class="gate-msg" id="gateMsg" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13l1-8z"/></symbol></svg>
+
+<!-- ============================= PAGE 1 ============================= -->
+<div class="page">
+  <div class="band">
+    <div class="brandrow">
+      <span class="brandmark"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+      <span class="brandname">Duta Integra Solutions</span>
+    </div>
+    <p class="kicker">Free IT &amp; Automation Audit</p>
+    <h1>The 25-Point Scorecard</h1>
+    <p>A practical check of your IT, security, data protection and manual work — scored out of 100. Fill in what you know, leave blank what you don't, and the blanks become the audit agenda. There are no wrong answers here, and nobody is marking you.</p>
+    <p class="noprint" style="margin-top:14px"><a href="/audit-guide.html" style="color:#9beeff">Read the step-by-step scorecard guide →</a></p>
+
+    <div class="fields">
+      <div class="f"><label>Company</label><div class="line"></div></div>
+      <div class="f"><label>Your name &amp; role</label><div class="line"></div></div>
+      <div class="f"><label>Date</label><div class="line"></div></div>
+      <div class="f"><label>Number of staff / devices</label><div class="line"></div></div>
+      <div class="f"><label>Industry</label><div class="line"></div></div>
+      <div class="f"><label>Audited by</label><div class="line"></div></div>
+    </div>
+  </div>
+
+  <div class="pad">
+    <h2 style="margin-top:6px">How to score each line</h2>
+    <div class="howto">
+      <div><div class="n">0 — No</div><div class="t">We don't do this at all, or we don't know whether we do.</div></div>
+      <div><div class="n">1 — Ad hoc</div><div class="t">It happens sometimes, usually when someone remembers.</div></div>
+      <div><div class="n">2 — Partly</div><div class="t">Mostly in place, but with real gaps or no documentation.</div></div>
+      <div><div class="n">3 — Yes</div><div class="t">Consistently done, owned by someone, and documented.</div></div>
+      <div><div class="n">4 — Proven</div><div class="t">Done, documented, and <strong>tested or verified</strong> in the last 12 months.</div></div>
+    </div>
+    <p class="footnote"><strong>Note the gap between 3 and 4.</strong> Almost every business we audit scores 2–3 on backups and then discovers, during a restore test, that the backup was never checked. Marking it 4 means someone has actually tried to recover from it.</p>
+
+    <h2><span class="sn">01</span> Backup &amp; Recovery <span class="pts">20 points</span></h2>
+    <div class="rows">
+      <div class="row">
+        <div class="q"><b>Critical data is backed up automatically</b><span>Files, databases, email, and anything the business stops without.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>A restore has actually been tested in the last 12 months</b><span>Not "the backup says success" — someone recovered real files.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>At least one copy is off-site or in the cloud</b><span>A fire, theft or ransomware hit at the office should not take every copy.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>You know how long a full recovery would take</b><span>Hours? Days? Who does it, and do they know they do it?</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>Someone is named as responsible for backups</b><span>Not "the IT guy" — a named person, and a backup for that person.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+    </div>
+
+    <h2><span class="sn">02</span> Security &amp; Access Control <span class="pts">20 points</span></h2>
+    <div class="rows">
+      <div class="row">
+        <div class="q"><b>Multi-factor authentication on email and admin accounts</b><span>The single highest-value control available to an SME. Email is where password resets land.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>Everyone has their own account — no shared logins</b><span>Shared accounts make it impossible to tell who did what.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>Leavers lose access the day they leave</b><span>Including email, shared drives, cloud apps, and any saved passwords.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>You would notice an intrusion while it was happening</b><span>Monitoring, alerts, or someone actually reviewing logs.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>Admin access is limited to those who need it</b><span>Not every staff account should be able to install software or change settings.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PAGE 2 ============================= -->
+<div class="page">
+  <div class="pad">
+    <h2><span class="sn">03</span> Devices, Patching &amp; Network <span class="pts">20 points</span></h2>
+    <div class="rows">
+      <div class="row">
+        <div class="q"><b>Operating systems and software are patched automatically</b><span>Unpatched software is the most common way in.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>Endpoints have up-to-date, centrally managed protection</b><span>Antivirus nobody updates is decoration.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>You can list every device on your network</b><span>Laptops, desktops, phones, printers, servers, and anything someone plugged in.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>Guest Wi-Fi is separated from business systems</b><span>Visitors and staff phones should not sit on the same network as your file server.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>Internet outages don't stop the business</b><span>Backup link, mobile tethering plan, or a documented fallback. Tested.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+    </div>
+
+    <h2><span class="sn">04</span> PDPA &amp; Data Protection <span class="pts">20 points</span></h2>
+    <p class="footnote">Since the 2024 amendments took full effect on 1 June 2025, breach notification, DPO appointment and data portability are live obligations — not future ones. This section scores where you actually stand.</p>
+    <div class="rows">
+      <div class="row">
+        <div class="q"><b>You know what personal data you hold and where it lives</b><span>Customer lists, HR files, CCTV footage, contractor records, WhatsApp threads.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>You have a current privacy notice, in BM and English</b><span>Section 7(3) of the PDPA requires both languages. Most SME sites have neither.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>You could notify a breach within 72 hours if it happened today</b><span>Who decides? Who notifies the Commissioner? Where is the record kept?</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>Access to personal data is limited and logged</b><span>Not everyone in the company needs the full customer database.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>A DPO is appointed, or you've documented why you don't need one</b><span>The threshold applies to more organisations than most assume — and the reasoning itself needs to be on file.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+    </div>
+
+    <h2><span class="sn">05</span> Automation &amp; Manual Work <span class="pts">20 points</span></h2>
+    <p class="footnote">This is the section that pays for itself. Score honestly — this is where the money is.</p>
+    <div class="rows">
+      <div class="row">
+        <div class="q"><b>You can name your most repetitive weekly task</b><span>If it took you more than five seconds to answer, that's the finding.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>Reports are generated, not assembled by hand</b><span>Someone copying numbers into a spreadsheet every month is a cost centre.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>Approvals and forms don't run on email chains</b><span>"Did you get my email?" is a process waiting to be replaced.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>Customer enquiries get a same-day reply</b><span>Automated acknowledgement counts. Silence does not.</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+      <div class="row">
+        <div class="q"><b>Your systems talk to each other</b><span>Or does someone re-type the same data into two or three places?</span></div>
+        <div class="scale"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PAGE 3 ============================= -->
+<div class="page">
+  <div class="pad">
+    <h2><span class="sn">✎</span> Your Score</h2>
+    <p class="footnote">Add each section's five answers. Maximum 20 per section, 100 overall.</p>
+
+    <table class="sheet">
+      <tr><th>Section</th><th style="width:130px;text-align:right">Your score</th><th style="width:90px;text-align:right">Out of</th></tr>
+      <tr><td>01 &nbsp;Backup &amp; Recovery</td><td class="num"></td><td class="num">20</td></tr>
+      <tr><td>02 &nbsp;Security &amp; Access Control</td><td class="num"></td><td class="num">20</td></tr>
+      <tr><td>03 &nbsp;Devices, Patching &amp; Network</td><td class="num"></td><td class="num">20</td></tr>
+      <tr><td>04 &nbsp;PDPA &amp; Data Protection</td><td class="num"></td><td class="num">20</td></tr>
+      <tr><td>05 &nbsp;Automation &amp; Manual Work</td><td class="num"></td><td class="num">20</td></tr>
+      <tr class="total"><td>TOTAL</td><td class="num"></td><td class="num">100</td></tr>
+    </table>
+
+    <table class="sheet bands" style="margin-top:22px">
+      <tr><th>Band</th><th style="width:110px">Score</th><th>What it usually means</th></tr>
+      <tr><td><span class="bd b1">Strong</span></td><td><strong>80–100</strong></td><td>You're in better shape than most SMEs we see. Worth a review of automation opportunities rather than a firefighting engagement.</td></tr>
+      <tr><td><span class="bd b2">Fair</span></td><td><strong>60–79</strong></td><td>Foundations exist but gaps are real. Usually two or three fixes away from genuinely stable — prioritise them and you're fine.</td></tr>
+      <tr><td><span class="bd b3">At risk</span></td><td><strong>40–59</strong></td><td>You are one incident away from a bad week. There is almost always a single highest-priority fix — start there, not with everything.</td></tr>
+      <tr><td><span class="bd b4">Critical</span></td><td><strong>0–39</strong></td><td>Get a second pair of eyes on your setup quickly. Most of what we find at this level is fixable in weeks, not months — but it does need doing.</td></tr>
+    </table>
+    <p class="footnote">Two honest cautions. First, a <strong>low score is not a sales pitch</strong> — plenty of healthy businesses score 45 because they've never had a reason to document anything. Second, a high score doesn't mean nothing needs doing; it means the work is growth, not repair. We'll tell you which, either way.</p>
+
+    <div class="verdict">
+      <h3>What we'd do with this</h3>
+      <p>On the free audit call we go through your answers, look at the systems behind the low scores, and give you a written view: the three things worth fixing now, what they'd cost, and what we'd deliberately leave alone.</p>
+      <div class="band">
+        <div><div class="k">Your score</div><div class="v">___ <small>/ 100</small></div></div>
+        <div><div class="k">Weakest section</div><div class="v" style="font-size:1.05rem">_______________</div></div>
+        <div><div class="k">Proposal within</div><div class="v">3 <small>working days</small></div></div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:28px"><span class="sn">→</span> Priority Actions</h2>
+    <p class="footnote">Not everything on the list deserves your money this quarter. Sort your findings into three columns.</p>
+    <div class="act">
+      <div>
+        <div class="h"><span class="dot w1"></span>Fix now</div>
+        <ul><li class="writeline"></li><li class="writeline"></li><li class="writeline"></li></ul>
+      </div>
+      <div>
+        <div class="h"><span class="dot w2"></span>Fix this quarter</div>
+        <ul><li class="writeline"></li><li class="writeline"></li><li class="writeline"></li></ul>
+      </div>
+      <div>
+        <div class="h"><span class="dot w3"></span>Leave alone</div>
+        <ul><li class="writeline"></li><li class="writeline"></li><li class="writeline"></li></ul>
+      </div>
+    </div>
+    <p class="footnote" style="margin-top:14px">The third column matters as much as the first. A vendor who tells you what <em>not</em> to buy is one you can keep trusting with the things you should.</p>
+  </div>
+</div>
+
+<!-- ============================= PAGE 4 ============================= -->
+<div class="page pagebreak">
+  <div class="pad">
+    <h2 style="margin-top:6px"><span class="sn">✎</span> Notes</h2>
+    <p class="footnote">Anything that didn't fit a checkbox — the incident last year, the system nobody wants to touch, the process everyone complains about.</p>
+    <div style="margin-top:14px">
+      <div class="writeline" style="height:34px"></div>
+      <div class="writeline" style="height:34px"></div>
+      <div class="writeline" style="height:34px"></div>
+      <div class="writeline" style="height:34px"></div>
+      <div class="writeline" style="height:34px"></div>
+      <div class="writeline" style="height:34px"></div>
+      <div class="writeline" style="height:34px"></div>
+      <div class="writeline" style="height:34px"></div>
+      <div class="writeline" style="height:34px"></div>
+      <div class="writeline" style="height:34px"></div>
+      <div class="writeline" style="height:34px"></div>
+      <div class="writeline" style="height:34px"></div>
+    </div>
+
+    <h2 style="margin-top:34px"><span class="sn">✎</span> The Two Questions We Always Ask</h2>
+    <div class="act" style="grid-template-columns:1fr 1fr">
+      <div>
+        <div class="h">If your systems went down for a full day tomorrow, what breaks first?</div>
+        <div class="writeline" style="height:30px"></div>
+        <div class="writeline" style="height:30px"></div>
+        <div class="writeline" style="height:30px"></div>
+      </div>
+      <div>
+        <div class="h">What does your team do every week that software should be doing?</div>
+        <div class="writeline" style="height:30px"></div>
+        <div class="writeline" style="height:30px"></div>
+        <div class="writeline" style="height:30px"></div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h3>Send us the scored page — we'll take it from there</h3>
+      <p>You don't need to finish everything. Send whatever you've filled in, and we'll come back with an honest read on what to fix first, what it would cost, and what to leave alone. No proposal unless you ask for one.</p>
+      <p class="contacts">
+        WhatsApp +60 11-5403 4051 &nbsp;·&nbsp; support@dutaintegra.my<br>
+        Duta Integra Solutions · F2-22-15, Tamarind Suites, Tamarind Square, Persiaran Multimedia, Cyber 11, 63000 Cyberjaya, Selangor
+      </p>
+    </div>
+
+    <p class="fineprint">
+      <strong>About this scorecard.</strong> It's a self-assessment tool, not a compliance certification or a legal opinion. A high score does not guarantee you won't experience an incident, and a low score does not mean you are breaching the PDPA — the Act's requirements depend on what personal data you actually process and why. Where our free audit includes a PDPA element, we'll tell you plainly whether you need a full compliance review or just a few specific fixes.
+      <br><br>
+      Prepared by Duta Integra Solutions · F2-22-15, Tamarind Suites, Tamarind Square, Persiaran Multimedia, Cyber 11, 63000 Cyberjaya, Selangor · support@dutaintegra.my · +60 11-5403 4051
+    </p>
+  </div>
+</div>
+
+<script>
+/* The audit is free; contact details are required only to obtain the report. */
+(function () {
+  var form = document.getElementById('reportGateForm');
+  var gate = document.getElementById('reportGate');
+  var msg = document.getElementById('gateMsg');
+  var unlockBtn = document.getElementById('unlockBtn');
+  var printBtn = document.getElementById('printBtn');
+  var unlocked = false;
+
+  function setMessage(text, state) {
+    msg.textContent = text;
+    msg.dataset.state = state || '';
+  }
+
+  function validEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+  }
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (unlocked) return;
+
+    var data = new FormData(form);
+    var name = String(data.get('name') || '').trim();
+    var company = String(data.get('company') || '').trim();
+    var email = String(data.get('email') || '').trim();
+    var phone = String(data.get('phone') || '').trim();
+    var consent = document.getElementById('gateConsent').checked;
+
+    if (!name || !company || !email || !validEmail(email) || !consent) {
+      setMessage('Please provide your name, company, valid work email and consent to unlock the report.', 'error');
+      return;
+    }
+
+    unlockBtn.disabled = true;
+    setMessage('Unlocking your report…', '');
+
+    try {
+      var response = await fetch('/api/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name,
+          company: company,
+          email: email,
+          phone: phone,
+          service: 'Free IT audit scorecard',
+          message: 'I completed the free IT audit scorecard and would like to obtain the report.',
+          consent: true,
+          source: 'scorecard',
+          page: location.href
+        })
+      });
+
+      if (!response.ok) throw new Error('unlock_failed');
+
+      unlocked = true;
+      printBtn.hidden = false;
+      form.hidden = true;
+      gate.querySelector('.gate-card').classList.add('gate-unlocked');
+      setMessage('Report unlocked. You can now print or save it as a PDF.', 'success');
+      if (window.__di_trackForm) window.__di_trackForm('success', { source: 'scorecard' });
+    } catch (error) {
+      unlockBtn.disabled = false;
+      setMessage('We could not unlock the report right now. Please try again or contact us on WhatsApp at +60 11-5403 4051.', 'error');
+      if (window.__di_trackForm) window.__di_trackForm('fallback', { source: 'scorecard', reason: 'api_unreachable_or_rejected' });
+    }
+  });
+
+  printBtn.addEventListener('click', function () {
+    if (!unlocked) return;
+    if (window.__di_events) window.__di_events.push({ event: 'scorecard_print', page: location.pathname, ts: new Date().toISOString() });
+    window.print();
+  });
+})();
+</script>
+</body>
+</html>

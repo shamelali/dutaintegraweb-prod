@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Use the Free IT Audit Scorecard | Duta Integra Solutions</title>
+  <meta name="description" content="How to use the Duta Integra 25-point IT, security, PDPA and automation scorecard: scoring, evidence, report access and limitations.">
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="canonical" href="https://dutaintegra.my/audit-guide">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Duta Integra Solutions">
+  <meta property="og:title" content="How to Use the Free IT Audit Scorecard | Duta Integra Solutions">
+  <meta property="og:description" content="A practical guide to the real Duta Integra 25-point IT, security, PDPA and automation self-assessment scorecard.">
+  <meta property="og:url" content="https://dutaintegra.my/audit-guide">
+  <meta property="og:image" content="https://dutaintegra.my/og-image-v2.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Use the Free IT Audit Scorecard | Duta Integra Solutions">
+  <meta name="twitter:description" content="A practical guide to the real Duta Integra 25-point IT, security, PDPA and automation self-assessment scorecard.">
+  <meta name="twitter:image" content="https://dutaintegra.my/og-image-v2.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ink: #0a2540;
+      --body: #2a3a52;
+      --muted: #59667c;
+      --line: #dbe3ec;
+      --panel: #f7f9fc;
+      --accent: #0b7ea0;
+      --accent-dark: #075e79;
+      --cyan: #00d4ff;
+      --good: #15803d;
+      --warn: #c2410c;
+      --bad: #b91c1c;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-head: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: #eef2f7;
+      color: var(--body);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-dark); text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #ffcf5a; outline-offset: 3px; border-radius: 4px; }
+    h1, h2, h3 { color: var(--ink); font-family: var(--font-head); line-height: 1.2; letter-spacing: -.025em; }
+    h1 { max-width: 18ch; margin: 0 0 16px; font-size: clamp(2.15rem, 5vw, 4rem); }
+    h2 { margin: 0 0 12px; font-size: clamp(1.55rem, 3vw, 2.15rem); }
+    h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    p { margin: 0 0 14px; }
+    ul, ol { margin: 0 0 16px; padding-left: 1.3rem; }
+    li + li { margin-top: 7px; }
+    strong { color: var(--ink); }
+    .skip-link { position: absolute; left: 12px; top: -60px; z-index: 5; padding: 9px 13px; background: #fff; border-radius: 6px; }
+    .skip-link:focus { top: 12px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .site-header { background: #062b3a; color: #fff; border-bottom: 1px solid rgba(255,255,255,.14); }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { color: #fff; text-decoration: none; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+    .brand-mark { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 8px; border-radius: 8px; background: linear-gradient(135deg, var(--cyan), #00b7d7); color: #032430; vertical-align: -8px; font-weight: 900; }
+    .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 18px; font-size: .88rem; }
+    .nav-links a { color: #d9eff8; }
+    .hero { padding: 70px 0 48px; background: linear-gradient(135deg, #062b3a, #0a2540 57%, #08182c); color: #d9edf7; }
+    .hero .eyebrow, .eyebrow { margin-bottom: 10px; color: var(--cyan); font-size: .73rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .hero h1 { color: #fff; }
+    .hero .lede { max-width: 70ch; color: #c0d6e3; font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .button { display: inline-block; padding: 11px 16px; border: 1px solid var(--cyan); border-radius: 8px; background: var(--cyan); color: #032430; font-weight: 800; text-decoration: none; }
+    .button:hover { background: #8ceeff; color: #032430; }
+    .button.secondary { border-color: #80bfd0; background: transparent; color: #e1f7fc; }
+    .button.secondary:hover { background: rgba(255,255,255,.1); color: #fff; }
+    main { padding-bottom: 60px; }
+    .section { padding: 52px 0 0; }
+    .section-intro { max-width: 74ch; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card, .callout, .table-wrap { background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 20px rgba(10,37,64,.06); }
+    .card { padding: 22px; }
+    .card h3 { display: flex; align-items: baseline; gap: 8px; }
+    .card .tag { color: var(--accent); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+    .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+    .callout { padding: 20px 22px; border-left: 4px solid var(--accent); }
+    .callout.safe { background: #eef8fb; border-color: #54b8cd; }
+    .callout.warning { background: #fff8ed; border-color: #d97706; }
+    .steps { display: grid; gap: 13px; counter-reset: guide-step; }
+    .step { display: grid; grid-template-columns: 42px 1fr; gap: 15px; align-items: start; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 11px; }
+    .step::before { counter-increment: guide-step; content: counter(guide-step); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; }
+    .step p:last-child, .step ul:last-child { margin-bottom: 0; }
+    .scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin-top: 18px; }
+    .scale-item { min-height: 118px; padding: 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
+    .scale-item .number { color: var(--accent); font-size: 1.1rem; font-weight: 800; }
+    .scale-item h3 { margin: 2px 0 5px; font-size: .94rem; }
+    .scale-item p { color: var(--muted); font-size: .88rem; line-height: 1.45; }
+    .assessment-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+    .assessment { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .assessment h3 { margin-bottom: 3px; }
+    .assessment .points { color: var(--accent); font-size: .77rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .assessment p { margin: 8px 0 0; color: var(--muted); font-size: .93rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th, td { padding: 13px 15px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--panel); color: var(--muted); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    .band-strong { color: var(--good); font-weight: 800; }
+    .band-fair { color: #a16207; font-weight: 800; }
+    .band-risk { color: var(--warn); font-weight: 800; }
+    .band-critical { color: var(--bad); font-weight: 800; }
+    .evidence-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; padding: 0; list-style: none; }
+    .evidence-list li { margin: 0; padding: 16px 18px 16px 43px; position: relative; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .evidence-list li::before { content: "✓"; position: absolute; left: 17px; top: 15px; color: var(--accent); font-weight: 900; }
+    .evidence-list strong { display: block; margin-bottom: 3px; }
+    .evidence-list span { color: var(--muted); font-size: .91rem; }
+    .gate-list { display: grid; gap: 8px; margin-bottom: 0; }
+    .gate-list li::marker { color: var(--accent); font-weight: 800; }
+    .footer { padding: 30px 0 44px; color: #d1e3ed; background: #062b3a; }
+    .footer a { color: #b9f3ff; }
+    .footer p { margin-bottom: 7px; }
+    .small { color: var(--muted); font-size: .9rem; }
+    @media (max-width: 800px) {
+      .nav { align-items: flex-start; padding: 16px 0; flex-direction: column; }
+      .nav-links { justify-content: flex-start; }
+      .hero { padding-top: 52px; }
+      .grid, .assessment-grid, .evidence-list { grid-template-columns: 1fr; }
+      .scale { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      body { font-size: 15px; }
+      h1 { font-size: 2.25rem; }
+      .scale { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 34px 1fr; gap: 11px; padding: 16px; }
+      .step::before { width: 30px; height: 30px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .site-header { background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); }
+      .brand, .nav-links a { color: var(--ink); }
+      .hero { padding: 28px 0; background: #fff; color: var(--body); border-bottom: 2px solid var(--ink); }
+      .hero h1 { color: var(--ink); }
+      .hero .lede { color: var(--body); }
+      .hero-actions, .footer { display: none; }
+      .card, .callout, .step, .assessment, .evidence-list li { box-shadow: none; break-inside: avoid; }
+      .section { padding-top: 25px; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to guide</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">↯</span>Duta Integra Solutions</a>
+      <nav class="nav-links" aria-label="Guide links">
+        <a href="/audit-scorecard">Scorecard</a>
+        <a href="/#audit">Free IT audit</a>
+        <a href="/#pdpa">PDPA gap check</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <p class="eyebrow">Free IT &amp; Automation Audit</p>
+        <h1 id="page-title">How to use the 25-point scorecard</h1>
+        <p class="lede">This is the practical guide for the actual Duta Integra scorecard. It covers IT, security, backups, PDPA and manual work. You mark each line yourself, total the sections, and use the result to decide what deserves attention first.</p>
+        <div class="hero-actions">
+          <a class="button" href="/audit-scorecard">Open the scorecard</a>
+          <a class="button secondary" href="/#audit">Request the free IT audit</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="start-heading">
+      <div class="wrap">
+        <h2 id="start-heading">Choose the free starting point that fits</h2>
+        <p class="section-intro">The site has three different free paths. They overlap in subject matter, but they are not the same assessment.</p>
+        <div class="grid">
+          <article class="card">
+            <h3><span class="tag">PDPA</span> Free PDPA gap check</h3>
+            <p>A focused check of where your <strong>privacy notice and consent capture</strong> fall short. The site describes it as a 30-minute, no-charge review with a written summary; if you are already in good shape, Duta Integra says it will tell you.</p>
+            <p><a href="/#pdpa">Open the compliance section</a></p>
+          </article>
+          <article class="card">
+            <h3><span class="tag">Broad review</span> Free IT audit</h3>
+            <p>An initial, indicative review of your wider setup: infrastructure, security, backups, workflows and automation opportunities. It is free and non-committal, and the homepage says a person replies within one business day.</p>
+            <p><a href="/#audit">Open the audit form</a></p>
+          </article>
+          <article class="card">
+            <h3><span class="tag">Self-assessment</span> 25-point scorecard</h3>
+            <p>A paper-style self-assessment that you can complete on your own. It has 25 lines across five sections, with five manual score marks per line. It does not calculate, save or submit answers by itself.</p>
+            <p><a href="/audit-scorecard">Open the scorecard</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="safe-heading">
+      <div class="wrap">
+        <div class="callout safe">
+          <h2 id="safe-heading">Prepare safely</h2>
+          <p>Use business-level observations and existing records. <strong>Do not put passwords, API keys, recovery codes, customer records, identity documents or other customer data into the scorecard or this guide.</strong> The scorecard has no file-upload field and does not ask for system access.</p>
+          <p class="small">For an item you cannot verify, write a short note such as “owner unknown” or “restore test not recorded” rather than copying sensitive content.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="steps-heading">
+      <div class="wrap">
+        <h2 id="steps-heading">Five steps for the actual scorecard</h2>
+        <div class="steps">
+          <article class="step">
+            <div>
+              <h3>Set the context</h3>
+              <p>At the top of the scorecard, fill the paper fields for company, your name and role, date, number of staff/devices, industry and who audited it. These are context fields, not system credentials.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div>
+              <h3>Use the five-level scale consistently</h3>
+              <p>Choose one level for each line based on what is true and supportable today. The difference between <strong>3 — Yes</strong> and <strong>4 — Proven</strong> matters: level 4 requires testing or verification in the last 12 months.</p>
+              <div class="scale" aria-label="Scorecard scale">
+                <div class="scale-item"><div class="number">0</div><h3>No</h3><p>Not done, or you do not know whether it is done.</p></div>
+                <div class="scale-item"><div class="number">1</div><h3>Ad hoc</h3><p>It happens sometimes, usually when someone remembers.</p></div>
+                <div class="scale-item"><div class="number">2</div><h3>Partly</h3><p>Mostly in place, but with real gaps or no documentation.</p></div>
+                <div class="scale-item"><div class="number">3</div><h3>Yes</h3><p>Consistent, owned by someone and documented.</p></div>
+                <div class="scale-item"><div class="number">4</div><h3>Proven</h3><p>Done, documented, and tested or verified within 12 months.</p></div>
+              </div>
+            </div>
+          </article>
+          <article class="step">
+            <div>
+              <h3>Answer all 25 lines, without guessing</h3>
+              <p>There are five lines in each section. If you do not know an answer, the printed instructions permit leaving it blank so it becomes an audit agenda; the scale also defines 0 as “we do not know whether we do.” Whichever you use, label unresolved lines clearly. A blank is not a pass.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div>
+              <h3>Total by section, then overall</h3>
+              <p>Add the five answers in each section for a maximum of 20. Add the five section totals for a maximum of 100. If responses are unfinished, treat the result as an incomplete working view and identify the missing lines instead of presenting it as a complete score.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div>
+              <h3>Read the band and write priorities</h3>
+              <p>Use the band table below, name the weakest section, and put findings into the scorecard’s three columns: <strong>Fix now</strong>, <strong>Fix this quarter</strong> and <strong>Leave alone</strong>. Use the Notes page for incidents, systems nobody wants to touch, and the two questions printed at the end.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sections-heading">
+      <div class="wrap">
+        <h2 id="sections-heading">What the 25 lines cover</h2>
+        <div class="assessment-grid">
+          <article class="assessment"><div class="points">20 points</div><h3>01 · Backup &amp; Recovery</h3><p>Automatic critical-data backups, a tested restore in the last 12 months, an off-site/cloud copy, known recovery time, and a named backup owner.</p></article>
+          <article class="assessment"><div class="points">20 points</div><h3>02 · Security &amp; Access Control</h3><p>MFA for email/admin accounts, unique accounts, same-day leaver access removal, intrusion awareness, and limited admin rights.</p></article>
+          <article class="assessment"><div class="points">20 points</div><h3>03 · Devices, Patching &amp; Network</h3><p>Automatic patching, centrally managed endpoint protection, a device inventory, separated guest Wi-Fi, and a tested fallback for internet outages.</p></article>
+          <article class="assessment"><div class="points">20 points</div><h3>04 · PDPA &amp; Data Protection</h3><p>Knowing what personal data you hold and where, a current BM and English privacy notice, 72-hour breach readiness, limited/logged access, and a DPO decision on file.</p></article>
+          <article class="assessment"><div class="points">20 points</div><h3>05 · Automation &amp; Manual Work</h3><p>Your most repetitive task, generated rather than hand-built reports, approvals outside email chains, same-day enquiry replies, and systems that share data without re-keying.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="evidence-heading">
+      <div class="wrap">
+        <h2 id="evidence-heading">Evidence prompts</h2>
+        <p class="section-intro">The scorecard asks what is actually done, documented and verified. These are examples of safe evidence to check; they are prompts, not additional requirements or uploads.</p>
+        <ul class="evidence-list">
+          <li><strong>Backup &amp; recovery</strong><span>Backup job history, a dated restore-test note, off-site copy location, recovery-time estimate, and the named owner.</span></li>
+          <li><strong>Security &amp; access</strong><span>MFA/account settings, a user list, a leaver checklist or ticket, alert/log review, and an admin-role list.</span></li>
+          <li><strong>Devices &amp; network</strong><span>Patch or endpoint dashboard, device inventory, network/Wi-Fi configuration summary, and a record of a fallback test.</span></li>
+          <li><strong>PDPA &amp; data protection</strong><span>Data inventory, current BM/English privacy notice, breach-response owner and procedure, access logs, and DPO appointment or documented decision.</span></li>
+          <li><strong>Automation &amp; manual work</strong><span>A recurring-task example, report workflow, approval/form path, enquiry response record, and a simple system hand-off map.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="bands-heading">
+      <div class="wrap">
+        <h2 id="bands-heading">Actual score bands</h2>
+        <p class="section-intro">These are the four bands printed on the scorecard. They are directional descriptions, not a compliance pass/fail result.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="small" style="text-align:left;padding:12px 15px 0">Total score out of 100</caption>
+            <thead><tr><th scope="col">Band</th><th scope="col">Score</th><th scope="col">What the scorecard says it usually means</th></tr></thead>
+            <tbody>
+              <tr><td class="band-strong">Strong</td><td>80–100</td><td>Better shape than most SMEs; review automation opportunities rather than starting with firefighting.</td></tr>
+              <tr><td class="band-fair">Fair</td><td>60–79</td><td>Foundations exist but gaps are real; usually two or three fixes away from being genuinely stable.</td></tr>
+              <tr><td class="band-risk">At risk</td><td>40–59</td><td>One incident could make for a bad week; find the single highest-priority fix and start there.</td></tr>
+              <tr><td class="band-critical">Critical</td><td>0–39</td><td>Get a second pair of eyes on the setup quickly; the scorecard says most issues at this level are fixable in weeks, but need doing.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warning" style="margin-top:18px">
+          <p><strong>Interpret the result carefully.</strong> The scorecard says a low score is not a sales pitch, and a high score means growth work may matter more than repair. It is a self-assessment tool, not a compliance certification or legal opinion. A high score does not guarantee no incident, and a low score does not by itself prove a PDPA breach; that depends on what personal data you process and why.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="gate-heading">
+      <div class="wrap">
+        <h2 id="gate-heading">Complete the report gate, then print</h2>
+        <p class="section-intro">The assessment itself is free. On the current scorecard, contact details are required only to obtain the printable report.</p>
+        <div class="steps">
+          <article class="step"><div><h3>Fill the contact gate</h3><p>Enter <strong>name, company and a valid work email</strong>. A WhatsApp number is optional. Tick the required consent box confirming that Duta Integra may contact you about this audit and that you have read the privacy notice.</p></div></article>
+          <article class="step"><div><h3>Select “Unlock my report”</h3><p>The page sends the contact request to its report endpoint. This gate records a request to contact you; it is <strong>not a password prompt, identity check, authentication system or security control</strong>.</p></div></article>
+          <article class="step"><div><h3>Print or save after success</h3><p>Only a successful response reveals the “Print / Save as PDF” button. Selecting it opens the browser’s normal print flow. The page does not use localStorage or sessionStorage to persist your contact state. This is only a gate on the page’s own button; it is not browser DRM or a way to prevent native browser printing.</p></div></article>
+          <article class="step"><div><h3>If the unlock fails</h3><p>The scorecard keeps printing locked and shows a retry/contact message. The local file can be opened for reading and completion, but unlocking calls the hosted <code>/api/send-email</code> endpoint; use the hosted scorecard or the listed WhatsApp contact if the local request cannot reach it.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="next-heading">
+      <div class="wrap">
+        <div class="callout">
+          <h2 id="next-heading">When you are ready</h2>
+          <p>Use the scorecard for a structured self-assessment, use the free IT audit when you want a broader conversation, and use the PDPA gap check when the question is specifically your privacy notice or consent capture.</p>
+          <p><a class="button" href="/audit-scorecard">Open the scorecard</a> <a class="button secondary" style="background:var(--ink);border-color:var(--ink)" href="/#audit">Go to <code>/#audit</code></a> <a class="button secondary" style="background:var(--accent-dark);border-color:var(--accent-dark)" href="/#pdpa">Go to <code>/#pdpa</code></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><strong style="color:#fff">Duta Integra Solutions</strong> · Free IT &amp; Automation Audit</p>
+      <p><a href="mailto:support@dutaintegra.my">support@dutaintegra.my</a> · <a href="https://wa.me/601154034051">WhatsApp +60 11-5403 4051</a></p>
+      <p class="small" style="color:#b9cfe0">Guide for the current scorecard at <a href="/audit-scorecard">/audit-scorecard</a>. Prepared as general information, not legal advice or a certification.</p>
+    </div>
+  </footer>
+</body>
+</html>

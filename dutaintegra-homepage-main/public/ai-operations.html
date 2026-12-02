@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>/* BM is the site default; ?lang=en opts back to English. Set early so
+       isBM()-dependent rendering (rates engine) agrees before first paint. */
+  try{if(new URLSearchParams(location.search).get('lang')!=='en')document.documentElement.lang='ms'}catch(e){}</script>
+  <meta name="theme-color" content="#050a14">
+  <title>AI Operations for Malaysian SMEs — Duta Integra</title>
+  <meta name="description" content="Custom AI agents and workflow automation for Malaysian SMEs. Audit, governance and human approval included. AI integration from RM 2,500.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dutaintegra.my/ai-operations">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Duta Integra">
+  <meta property="og:title" content="AI Operations for Malaysian SMEs — Duta Integra">
+  <meta property="og:description" content="Custom AI agents and workflow automation for Malaysian SMEs. Audit, governance and human approval included. AI integration from RM 2,500.">
+  <meta property="og:url" content="https://dutaintegra.my/ai-operations">
+  <meta property="og:image" content="https://dutaintegra.my/og-image-v2.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/services.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="shSkip">Skip to content</a>
+
+<!-- ===== inline icon sprite ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13l1-8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5.2 5.2L20 6.8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.5 7.4L3.5 20.5l1.6-4.4A8.4 8.4 0 1 1 20.5 11.6Z"/><path d="M9 8.6c.3-.6.6-.6.9-.6h.6c.2 0 .5 0 .7.6l.8 1.8c.1.3 0 .3-.1.6l-.5.7c-.2.2-.2.4 0 .7.4.7 1.1 1.4 1.9 1.8.3.1.5.1.7 0l.7-.7c.2-.2.4-.2.6-.1l1.7.8c.6.3.6.6.6.9 0 .2-.1 1.4-1.4 1.6-1.4.2-3.1-.7-4.6-2.2-1.5-1.5-2.4-3.2-2.2-4.6.1-.6.3-1 .5-1.3Z"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7.5" y="7.5" width="9" height="9" rx="2"/><path d="M10.5 3.5v4M13.5 3.5v4M10.5 16.5v4M13.5 16.5v4M3.5 10.5h4M3.5 13.5h4M16.5 10.5h4M16.5 13.5h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 5 5.6v5.3c0 4.4 3 8.3 7 10.3 4-2 7-5.9 7-10.3V5.6l-7-2.8Z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 6.6 9.6 4.5 4.5 0 0 0 7 18.5Z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.6 7.5l2 1.2M17.4 15.3l2 1.2M4.6 16.5l2-1.2M17.4 8.7l2-1.2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16.5v-4M12.5 16.5v-8M17 16.5v-5.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.2 3.6h3l1.5 3.8-2 1.4a11.5 11.5 0 0 0 5.5 5.5l1.4-2 3.8 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.8a2 2 0 0 1 2-2.2Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="2.4"/><path d="m4 7 8 5.6L20 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.9 12 21.5 12 21.5Z"/><circle cx="12" cy="10.8" r="2.4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.8" y="10.4" width="14.4" height="9.8" rx="2.2"/><path d="M8.4 10.4V7.8a3.6 3.6 0 0 1 7.2 0v2.6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V3.6M5.5 4.4h11l-1.6 4 1.6 4h-11"/></symbol>
+  <symbol id="i-burger" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5 3.5 10.2l6.6 2.7 2.7 6.6 7.7-16Z"/><path d="m10.1 12.9 4.3-4.3"/></symbol>
+</svg>
+
+
+<!-- ===== header ===== -->
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+      Duta Integra
+    </a>
+    <nav class="nav" aria-label="Main" data-i18n="shMainNavAria" data-i18n-attr="aria-label">
+      <div class="nav-group">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" data-i18n="shNavServices">Services</button>
+        <div class="nav-panel">
+          <a href="/ai-operations">AI Operations<span class="np-d" data-i18n="navAiOpsD">Agents that remove manual work</span></a>
+          <a href="/managed-it">Managed IT &amp; Cloud<span class="np-d" data-i18n="navMitD">The reliable base underneath</span></a>
+          <a href="/security-pdpa">Security &amp; PDPA<span class="np-d" data-i18n="navSecD">Risk, downtime and data</span></a>
+          <a href="/websites">Websites &amp; Tools<span class="np-d" data-i18n="navWebD">Start small, then grow</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" data-i18n="shNavProducts">Products</button>
+        <div class="nav-panel">
+          <span class="np-t" data-i18n="navBuiltByUs">Built by us</span>
+          <a href="https://agmx.vercel.app" target="_blank" rel="noopener noreferrer">AGMX<span class="np-d" data-i18n="navAgmxD">AGM governance with AI agents</span></a>
+          <a href="/#products">Duta Connect<span class="np-d" data-i18n="navDcD">In development — shipping software</span></a>
+        </div>
+      </div>
+      <a href="/#pricing" data-i18n="shNavPricing">Pricing</a>
+      <a href="/#why" data-i18n="shNavWhy">Why us</a>
+      <a href="/#faq" data-i18n="shNavFaq">FAQ</a>
+      <div class="nav-group">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" data-i18n="shNavRes">Free</button>
+        <div class="nav-panel">
+          <a href="/pdpa-checklist" data-i18n="shChecklist">PDPA checklist</a>
+          <a href="/#health-check" data-i18n="shHealth">AI health check</a>
+          <a href="/operations-demo" data-i18n="shOpsDemo">Operations demo</a>
+          <a href="/client-portal" data-i18n="shPortal">Client portal</a>
+        </div>
+      </div>
+    </nav>
+    <div class="hdr-cta">
+      <div class="lang" role="group" aria-label="Language" data-i18n="shLangAria" data-i18n-attr="aria-label">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="bm" aria-pressed="false">BM</button>
+      </div>
+      <a class="btn btn-primary btn-sm" href="/#audit" data-i18n="shCta">Free audit</a>
+    </div>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu" data-i18n="shBurgerAria" data-i18n-attr="aria-label">
+      <svg class="ico" aria-hidden="true"><use href="#i-burger"/></svg>
+    </button>
+  </div>
+  <div class="mnav" id="mnav">
+    <div class="wrap">
+      <ul>
+        <li class="mgroup" data-i18n="shNavServices">Services</li>
+        <li><a href="/ai-operations">AI Operations</a></li>
+        <li><a href="/managed-it">Managed IT &amp; Cloud</a></li>
+        <li><a href="/security-pdpa">Security &amp; PDPA</a></li>
+        <li><a href="/websites">Websites &amp; Tools</a></li>
+        <li class="mgroup" data-i18n="shNavProducts">Products</li>
+        <li><a href="https://agmx.vercel.app" target="_blank" rel="noopener noreferrer">AGMX</a></li>
+        <li><a href="/#products">Duta Connect</a></li>
+        <li class="mgroup" data-i18n="shNavRes">Free</li>
+        <li><a href="/pdpa-checklist" data-i18n="shChecklist">PDPA checklist</a></li>
+        <li><a href="/#health-check" data-i18n="shHealth">AI health check</a></li>
+        <li><a href="/operations-demo" data-i18n="shOpsDemo">Operations demo</a></li>
+        <li><a href="/client-portal" data-i18n="shPortal">Client portal</a></li>
+        <li><a href="/#pricing" data-i18n="shNavPricing">Pricing</a></li>
+        <li><a href="/#faq" data-i18n="shNavFaq">FAQ</a></li>
+        <li><a href="/#audit" data-i18n="shCta">Free audit</a></li>
+      </ul>
+      <div class="lang mobile-lang" role="group" aria-label="Language" data-i18n="shLangAria" data-i18n-attr="aria-label">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="bm" aria-pressed="false">BM</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="pill"><span class="dot" aria-hidden="true"></span><span data-i18n="aioPill">AI Operations · the differentiator</span></p>
+      <h1><span data-i18n="aioH1a">We turn manual SME operations</span><br><span class="hl" data-i18n="aioH1b">into secure, AI-assisted systems.</span></h1>
+      <p class="hero-sub" data-i18n="aioSub">Duta Integra manages your IT, security, cloud and automation — then installs <b>AI agents</b> where they save the most time.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/#audit"><span data-i18n="aioCta1">Book an operations &amp; AI audit</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-wa" href="https://wa.me/601154034051?text=Hi%20Duta%20Integra!%20I%27d%20like%20an%20operations%20and%20AI%20audit." target="_blank" rel="noopener">
+          <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> <span data-i18n="aioCta2">WhatsApp us now</span>
+        </a>
+      </div>
+      <p class="hero-note" data-i18n="aioNote">No obligation. Reply within one business day.</p>
+    </div>
+
+    <div class="hero-panel">
+      <h2 data-i18n="aioPanelT">AI Integration Package</h2>
+      <span class="best-for prem" data-i18n="aioPanelBest">For a business ready to automate</span>
+      <div class="price-line">
+        <span class="amt" data-i18n="aioPanelPrice">From RM 2,500</span>
+      </div>
+      <ul class="tick">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="aioAud1">Inventory of your tools and repeated work</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="aioAud2">Review of data, access and human approvals</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="aioAud3">90-day automation roadmap with estimates</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="aioAud4">Dedicated strategy time each month</span></li>
+      </ul>
+      <p class="note" style="margin-top:14px" data-i18n="aioPanelNote">Custom builds quoted separately. Foundation RM 2,500 is available if you want to start smaller.</p>
+      <a class="btn btn-ghost btn-block" href="/#pricing" style="margin-top:16px" data-i18n="shCompare">Compare retainers on the homepage</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHAT THE AUDIT COVERS ===== -->
+<section class="sec" id="audit-scope">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:34px">
+      <p class="eyebrow" data-i18n="aioScopeEyebrow">Free, no obligation</p>
+      <h2 class="h2" data-i18n="aioScopeH2">What the AI operations audit actually covers</h2>
+      <p class="lede" data-i18n="aioScopeLede">Not a demo. We look at the tools you already run and the work your team repeats, then tell you which automations would pay for themselves — and which would not.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></div>
+        <h3 data-i18n="aioScope1T">Where the hours go</h3>
+        <p class="d" data-i18n="aioScope1D">We map the recurring work in sales, support, HR, finance and reporting, and put a rough monthly cost against each one.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></div>
+        <h3 data-i18n="aioScope2T">What an agent is allowed to touch</h3>
+        <p class="d" data-i18n="aioScope2D">Which data it can read, what it can send, and where a person has to approve before anything leaves the building.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg></div>
+        <h3 data-i18n="aioScope3T">What your stack can support</h3>
+        <p class="d" data-i18n="aioScope3D">Agents sit on top of what you already use. If a system genuinely has to change first, you will hear that here.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></div>
+        <h3 data-i18n="aioScope4T">A sequence, not a shopping list</h3>
+        <p class="d" data-i18n="aioScope4D">A 90-day plan in priority order, with what each step costs and roughly when it pays back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHAT WE BUILD ===== -->
+<section class="sec" id="build">
+  <div class="wrap">
+    <div style="margin-bottom:34px">
+      <p class="eyebrow" data-i18n="aioOffEyebrow">What we build</p>
+      <h2 class="h2" data-i18n="aioOffH2">AI agents for the work still done by hand</h2>
+      <p class="lede" data-i18n="aioOffLede">Each agent is built for one process, with a human approving anything that touches a customer or money.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></div>
+        <h3 data-i18n="aioOff1T">Sales and support agents</h3>
+        <p class="d" data-i18n="aioOff1D">Answer WhatsApp and email enquiries, qualify the lead against your criteria, and hand over a summary your team can act on.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg></div>
+        <h3 data-i18n="aioOff2T">Internal knowledge assistants</h3>
+        <p class="d" data-i18n="aioOff2D">Answers drawn from your own documents — SOPs, price lists, contracts — instead of a model's memory. Staff ask in plain language.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg></div>
+        <h3 data-i18n="aioOff3T">Workflow automation</h3>
+        <p class="d" data-i18n="aioOff3D">CRM, Google Workspace, Microsoft 365, accounting software, spreadsheets and dashboards wired together so data stops being retyped.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3 data-i18n="aioOff4T">Governance and approval</h3>
+        <p class="d" data-i18n="aioOff4D">Access control, audit trails and human approval steps for the actions that would be expensive to get wrong.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div style="margin-bottom:34px">
+      <p class="eyebrow" data-i18n="aioProcEyebrow">How it works</p>
+      <h2 class="h2" data-i18n="aioProcH2">Four steps, and you can stop after step two.</h2>
+      <p class="lede" data-i18n="aioProcLede">The first two steps are free and non-committal. Plenty of businesses take the audit and the proposal, then decide to wait a quarter. That is a fine outcome.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3 data-i18n="aioS1h">Audit systems and workflows</h3>
+        <p data-i18n="aioS1p">We look at your setup and your recurring work, then tell you which automations would save the most time first.</p>
+        <div class="when" data-i18n="aioS1w">Within a few days</div>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3 data-i18n="aioS2h">Fixed-price proposal</h3>
+        <p data-i18n="aioS2p">Scope, timeline and price in writing — including what we would deliberately leave alone for now.</p>
+        <div class="when" data-i18n="aioS2w">3 working days</div>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3 data-i18n="aioS3h">Stabilise the foundations</h3>
+        <p data-i18n="aioS3p">IT, security, cloud and backups first. Automation built on a shaky base just creates a faster way to fail.</p>
+        <div class="when" data-i18n="aioS3w">Base first, leverage second</div>
+      </div>
+      <div class="step">
+        <div class="n">4</div>
+        <h3 data-i18n="aioS4h">Deploy agents with governance</h3>
+        <p data-i18n="aioS4p">Agents with approval steps, monitoring and a named owner. If something stops working, fixing it is our job.</p>
+        <div class="when" data-i18n="aioS4w">Month-to-month, cancel any time</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCENARIOS (illustrative) ===== -->
+<section class="sec" id="scenarios">
+  <div class="wrap">
+    <div style="margin-bottom:26px">
+      <p class="eyebrow" data-i18n="aioScnEyebrow">Illustrative examples</p>
+      <h2 class="h2" data-i18n="aioScnH2">Before and after</h2>
+      <p class="lede" data-i18n="aioScnLede">Two scenarios we build for in proposals. They are illustrations, not client results, and we make no measured performance claims about them.</p>
+    </div>
+    <div class="scenario-grid">
+      <div class="scenario">
+        <span class="tagline" data-i18n="aioScn1Tag">Illustration 1</span>
+        <h3 data-i18n="aioScn1T">Pre-order enquiries</h3>
+        <div class="ba">
+          <div class="row">
+            <div class="lbl" data-i18n="beforeLbl">Before</div>
+            <p data-i18n="aioScn1Before">Enquiries arrive on WhatsApp. Someone copies them into a spreadsheet to check stock, then writes the reply by hand.</p>
+          </div>
+          <div class="row after">
+            <div class="lbl" data-i18n="afterLbl">After</div>
+            <ul class="tick">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="aioScn1AfterA">The agent checks stock and price from your own systems</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="aioScn1AfterB">It drafts the reply and the quotation for you to approve</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="aioScn1AfterC">Nothing is sent to a customer without a human approving it</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="scenario">
+        <span class="tagline" data-i18n="aioScn2Tag">Illustration 2</span>
+        <h3 data-i18n="aioScn2T">The Friday report</h3>
+        <div class="ba">
+          <div class="row">
+            <div class="lbl" data-i18n="beforeLbl">Before</div>
+            <p data-i18n="aioScn2Before">Every Friday, one person merges four spreadsheets, cross-checks the numbers by hand, then emails the result.</p>
+          </div>
+          <div class="row after">
+            <div class="lbl" data-i18n="afterLbl">After</div>
+            <ul class="tick">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="aioScn2AfterA">A scheduled agent collects the data overnight</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="aioScn2AfterB">It flags anything that does not match last week and drafts the summary</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="aioScn2AfterC">A manager approves before it goes out</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:34px">
+      <p class="eyebrow" data-i18n="aioFaqEyebrow">Straight answers</p>
+      <h2 class="h2" data-i18n="aioFaqH2">The questions you would ask on the call</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary><span data-i18n="aioFaqQ1">Do we need to replace our current systems?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body"><p data-i18n="aioFaqA1">Usually not. Most work starts on the systems you already run — Google Workspace, Microsoft 365, WhatsApp, your accounting package. The agent sits on top of them rather than replacing them. If something genuinely has to change first, you will hear it in the audit, along with what staying costs you.</p></div>
+      </details>
+      <details>
+        <summary><span data-i18n="aioFaqQ2">Is our data safe with AI involved?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body"><p data-i18n="aioFaqA2">Agents are given the access they need and no more. Every action is logged, and a person approves anything that touches a customer or money. We also write the privacy notice in BM and English and align data handling with the PDPA, so the AI decision does not become your compliance problem.</p></div>
+      </details>
+      <details>
+        <summary><span data-i18n="aioFaqQ3">Can we start with one workflow?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body"><p data-i18n="aioFaqA3">Yes — that is what we recommend. One workflow, one agent, one fixed price. You see whether it actually works in month one, before you commit to the rest.</p></div>
+      </details>
+      <details>
+        <summary><span data-i18n="aioFaqQ4">What does it cost?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body"><p data-i18n="aioFaqA4">The audit is free and the proposal lands in writing within 3 working days, with no obligation. AI integration starts at RM 2,500 as a project; Foundation RM 2,500 per month for managed IT.</p></div>
+      </details>
+      <details>
+        <summary><span data-i18n="aioFaqQ5">What if AI is not the right answer?</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="body"><p data-i18n="aioFaqA5">Sometimes, and we will say so. The real problem may be a process, a person, a training gap or the data itself. We would rather fix the boring thing than sell you automation that does not solve it.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BAND ===== -->
+<section class="band sec">
+  <div class="wrap">
+    <h2 class="h2" data-i18n="aioBandH2">Start with a free operations and AI audit</h2>
+    <p class="lede" data-i18n="aioBandP">WhatsApp gets you the fastest reply and needs nothing from you but a message. Or send the form and we come back within one business day with a straight answer.</p>
+    <div class="hero-cta">
+      <a class="btn btn-wa" href="https://wa.me/601154034051?text=Hi%20Duta%20Integra!%20I%27d%20like%20a%20free%20operations%20and%20AI%20audit." target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> <span data-i18n="aioCta2">WhatsApp us now</span>
+      </a>
+      <a class="btn btn-primary" href="/#audit"><span data-i18n="aioCta1">Book the audit</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="/">
+          <span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+          Duta Integra
+        </a>
+        <p class="note" style="margin-top:14px;max-width:34ch" data-i18n="shFootNote">Duta Integra Solutions is a business registered in Malaysia under the Business Registration Act 1956.</p>
+        <p class="note" style="margin-top:10px" data-i18n="shHours">Mon–Fri, 9am–6pm MYT</p>
+        <p class="note" data-i18n="shLocation">Cyberjaya, Malaysia</p>
+      </div>
+      <div>
+        <h4 data-i18n="shFootServices">Services</h4>
+        <ul>
+          <li><a href="/ai-operations">AI Operations</a></li>
+          <li><a href="/managed-it">Managed IT &amp; Cloud</a></li>
+          <li><a href="/security-pdpa">Security &amp; PDPA</a></li>
+          <li><a href="/websites">Websites &amp; Tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="shFootProducts">Products</h4>
+        <ul>
+          <li><a href="https://agmx.vercel.app" target="_blank" rel="noopener noreferrer">AGMX</a></li>
+          <li><a href="/#products">Duta Connect</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="shFootFree">Free</h4>
+        <ul>
+          <li><a href="/pdpa-checklist" data-i18n="shChecklist">PDPA checklist</a></li>
+          <li><a href="/#health-check" data-i18n="shHealth">AI health check</a></li>
+          <li><a href="/operations-demo" data-i18n="shOpsDemo">Operations demo</a></li>
+          <li><a href="/#audit" data-i18n="shCta">Free audit</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="yr">2026</span> <span data-i18n="shRights">Duta Integra Solutions. All rights reserved.</span></span>
+      <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/bm/chrome.js"></script>
+<script src="/bm/ai-operations.js"></script>
+<script src="/services-i18n.js"></script>
+</body>
+</html>

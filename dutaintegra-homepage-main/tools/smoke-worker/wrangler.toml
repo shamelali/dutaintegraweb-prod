@@ -1,0 +1,27 @@
+name = "dutaintegra-smoke"
+main = "index.js"
+compatibility_date = "2025-04-01"
+
+# Runs twice daily: 06:00 and 18:00 UTC, which is 14:00 and 02:00 in Malaysia.
+# Twice rather than once because the thing this guards — the site quietly
+# serving the wrong document — has no other detector, and the cost is a
+# handful of fetches.
+#
+# *** PENDING: this cron is NOT attached. ***
+# The Worker deploys, but Cloudflare rejected the schedule with:
+#   "This account has reached the Workers Free limit of 5 cron triggers per
+#    account." [code 10072]
+# So the Worker is live and runs on demand, but will not self-trigger until
+# a cron slot frees up or the account moves to Workers Paid. When one does:
+#   cd tools/smoke-worker && npx wrangler deploy
+# That re-applies this file and attaches the schedule; nothing else is needed.
+#
+# This is deliberately a standalone Worker rather than something in the
+# Pages project. It checks dutaintegra.my from the outside, exactly as a
+# visitor's browser would, and its own deployment is independent of the site
+# it is watching: a bad site deploy cannot take its watchdog down with it.
+[triggers]
+crons = ["0 6,18 * * *"]
+
+[observability]
+enabled = true

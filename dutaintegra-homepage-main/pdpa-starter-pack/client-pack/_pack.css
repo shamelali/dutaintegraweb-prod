@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Duta Integra — PDPA Starter Pack shared stylesheet
+   Used by every document in this pack so it reads as one product.
+   Include with:  <link rel="stylesheet" href="_pack.css">
+   Print-ready: open any document in a browser and Ctrl/Cmd+P to PDF.
+   ========================================================================== */
+:root{
+  --ink:#0a2540; --body:#2a3a52; --muted:#5a677d; --line:#dbe3ec; --panel:#f7f9fc;
+  --accent:#0b7ea0; --accent-dark:#075e79; --accent-soft:#eef7fa;
+  --amber:#7c4a03; --amber-soft:#fffbeb; --amber-line:#fde68a;
+  --good:#15803d; --bad:#b91c1c;
+  --font-sans:'Inter',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-head:'Space Grotesk','Inter',ui-sans-serif,system-ui,-apple-system,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#eef2f7;color:var(--body);font-family:var(--font-sans);
+  font-size:14.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-head);color:var(--ink);line-height:1.22;letter-spacing:-.02em;margin:0;font-weight:600}
+p{margin:0 0 11px}
+a{color:var(--accent)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:6px}
+code{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.88em}
+.sheet{background:#fff;width:min(880px,100%);margin:0 auto 20px;box-shadow:0 4px 24px rgba(10,37,64,.09);overflow:hidden}
+.pad{padding:32px 44px}
+@media (max-width:640px){.pad{padding:22px 20px}}
+
+/* document header */
+.dochead{background:linear-gradient(135deg,#062b3a,#0a2540 52%,#08182c);color:#fff;padding:26px 44px;position:relative;overflow:hidden}
+.dochead::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 12% 0%,rgba(0,212,255,.2),transparent 62%)}
+.dochead > *{position:relative;z-index:1}
+@media (max-width:640px){.dochead{padding:20px 20px}}
+.dochead .brand{font-family:var(--font-head);font-weight:700;font-size:.92rem;color:#8fc6dd;letter-spacing:.02em;margin-bottom:12px}
+.dochead h1{color:#fff;font-size:clamp(1.4rem,3.4vw,1.85rem);margin-bottom:6px}
+.dochead p{color:#b9cfe0;margin:0;font-size:.9rem}
+.docmeta{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+  display:flex;gap:8px 22px;flex-wrap:wrap;font-size:.78rem;color:#9db8cc}
+
+h2{font-size:1.1rem;margin:24px 0 9px;padding-bottom:7px;border-bottom:2px solid var(--line)}
+h2:first-of-type{margin-top:2px}
+h3{font-size:.96rem;margin:17px 0 7px}
+h4{font-size:.89rem;margin:14px 0 5px;color:var(--accent-dark)}
+
+.note{background:var(--amber-soft);border:1px solid var(--amber-line);border-left:3px solid #d97706;border-radius:9px;padding:13px 16px;margin:15px 0}
+.note p:last-child{margin-bottom:0}
+.note strong{color:var(--amber)}
+.plain{background:var(--accent-soft);border:1px solid #cfe7f0;border-left:3px solid var(--accent);border-radius:9px;padding:13px 16px;margin:15px 0}
+.plain p:last-child{margin-bottom:0}
+
+table{width:100%;border-collapse:collapse;margin:13px 0;font-size:.86rem}
+th,td{text-align:left;padding:8px 11px;border:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--panel);font-family:var(--font-head);font-size:.79rem;font-weight:600;color:var(--ink)}
+.tw{overflow-x:auto;margin:13px 0}
+.tw table{margin:0;min-width:480px}
+
+/* fill-in fields */
+.f{border-bottom:1px solid #9aa6b6;display:inline-block;min-width:150px}
+.fl{display:block;margin:9px 0}
+.fl .lbl{font-family:var(--font-head);font-size:.78rem;font-weight:600;color:var(--ink);display:block;margin-bottom:3px}
+.fl .line{border-bottom:1px solid #9aa6b6;height:21px}
+.fl .hint{font-size:.74rem;color:var(--muted);margin-top:2px}
+.tick{list-style:none;padding:0;margin:10px 0}
+.tick li{display:flex;gap:10px;align-items:flex-start;margin-bottom:7px;font-size:.88rem}
+.tick .box{width:15px;height:15px;border:1.5px solid #8b98a8;border-radius:3px;flex:0 0 15px;margin-top:3px}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:13px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;
+  background:var(--accent);color:#fff;font-family:var(--font-head);font-weight:700;font-size:.8rem;
+  display:grid;place-items:center}
+.steps li b{display:block;color:var(--ink);font-weight:600;font-size:.91rem}
+
+.clock{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px;margin:14px 0}
+.clock div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.clock .k{font-family:var(--font-head);font-size:.64rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.clock .v{font-family:var(--font-head);font-size:1.32rem;font-weight:700;color:var(--ink);line-height:1.1}
+.clock .t{font-size:.76rem;color:var(--muted);margin-top:3px;line-height:1.4}
+
+.foot{background:var(--panel);border-top:1px solid var(--line);padding:15px 44px;font-size:.76rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:640px){.foot{padding:13px 20px}}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+@media (max-width:560px){.sign{grid-template-columns:1fr}}
+.sign .line{border-bottom:1px solid #8b98a8;height:34px;margin-bottom:5px}
+.sign .lbl{font-size:.76rem;color:var(--muted)}
+
+.printbtn{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--accent);color:#fff;border:0;border-radius:11px;
+  padding:12px 18px;font:inherit;font-family:var(--font-head);font-weight:600;font-size:.9rem;cursor:pointer;
+  box-shadow:0 10px 26px -10px rgba(11,126,160,.8)}
+.printbtn:hover{background:var(--accent-dark)}
+
+@page{size:A4;margin:12mm}
+@media print{
+  html{font-size:12px}
+  body{background:#fff}
+  .sheet{width:auto;margin:0;box-shadow:none;padding:0}
+  .pad{padding:0}
+  .dochead{padding:15px 0 13px}
+  .dochead .brand{margin-bottom:8px}
+  .dochead h1{margin-bottom:4px}
+  .foot{padding:10px 0;background:none;border-top:1px solid var(--line);font-size:.72rem;
+        break-before:avoid;page-break-before:avoid}
+  .sign{break-before:avoid;page-break-before:avoid}
+
+  /* Shared print rhythm. The pack documents are short (2-6 pages) and several were
+     spilling a near-empty final page holding only the signature block. Compacting
+     headings, spacing and table padding reclaims roughly 6-9% of a page per
+     document, which is enough to pull those tails back onto the previous page.
+     Keep these values in sync with the per-document overrides in 08. */
+  h2{margin:16px 0 7px;padding-bottom:5px}
+  h3{margin:12px 0 5px}
+  p{margin:0 0 8px}
+  ul,ol{margin:0 0 9px}
+  li{margin-bottom:4px}
+  .note,.plain{padding:10px 13px;margin:11px 0}
+  .note p:last-child,.plain p:last-child{margin-bottom:0}
+  table{margin:10px 0}
+  th,td{padding:6px 9px}
+  .steps{margin:10px 0}
+  .steps li{margin-bottom:9px}
+  .clock{gap:9px;margin:11px 0}
+  .clock div{padding:10px 12px}
+  .sign{margin-top:18px;padding-top:13px}
+  .sign .line{height:28px}
+  .tw{margin:12px 0}
+  .dochead,.note,.plain,.clock div,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2,h3{break-after:avoid;page-break-after:avoid}
+  thead{display:table-header-group}
+  tr,.clock div,.note,.plain,.steps li,.sign{break-inside:avoid;page-break-inside:avoid}
+  .noprint{display:none!important}
+}
