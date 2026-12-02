@@ -130,6 +130,10 @@ deploy-vercel:
   stage: deploy
   timeout: 15m
   needs:
+    - job: server-tests
+    - job: frontend-tests
+    - job: env-docs
+    - job: secret-scan
     - job: artifact-drift
       artifacts: true
   rules:
@@ -163,4 +167,4 @@ verify-deploy:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $VERCEL_TOKEN
       when: on_success
   script:
-    - node scripts/verify-deploy.mjs
+    - node scripts/verify-deploy.mjs Web/index.html
