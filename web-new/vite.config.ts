@@ -18,7 +18,10 @@ const __dirname = dirname(__filename)
 // and copy them alongside the app, minus the deployment-owned files that must
 // not leak between hosts.
 const STATIC_ROOT = join(__dirname, "..", "public")
-const STATIC_EXCLUDE = new Set(["index.html", "_headers", "_redirects", "assets"])
+// "page-metadata" is excluded because pageMetadataPlugin generates those files
+// from the fresh dist/index.html; copying the committed copies over them would
+// leave the pre-rendered routes pointing at a bundle hash that no longer exists.
+const STATIC_EXCLUDE = new Set(["index.html", "_headers", "_redirects", "assets", "page-metadata"])
 
 function staticPagesPlugin(): Plugin {
   return {
