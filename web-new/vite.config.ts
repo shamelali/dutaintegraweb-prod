@@ -4,7 +4,7 @@ import { defineConfig, loadEnv } from 'vite'
 import { fileURLToPath } from 'url'
 import { dirname } from 'path'
 import { cpSync, existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { join } from 'node:path'
+import { extname, join } from 'node:path'
 import type { Plugin } from 'vite'
 import { pageMetadataPlugin } from './page-metadata-plugin.ts'
 
@@ -23,6 +23,36 @@ const STATIC_ROOT = join(__dirname, "..", "public")
 // leave the pre-rendered routes pointing at a bundle hash that no longer exists.
 const STATIC_EXCLUDE = new Set(["index.html", "_headers", "_redirects", "assets", "page-metadata"])
 
+// The dev middleware below serves files from the repo-root public/ tree itself,
+// so it must set the right content type. A blanket application/octet-stream
+// makes browsers refuse to decode images (an <img> reports naturalWidth 0) and
+// blocks stylesheets/scripts on the standalone pages. Keep this in sync with
+// the extensions those pages actually load.
+const MIME_TYPES: Record<string, string> = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".webmanifest": "application/manifest+json",
+  ".xml": "application/xml; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".gif": "image/gif",
+  ".webp": "image/webp",
+  ".avif": "image/avif",
+  ".ico": "image/x-icon",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+  ".ttf": "font/ttf",
+  ".pdf": "application/pdf",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+}
+
 function staticPagesPlugin(): Plugin {
   return {
     name: "standalone-static-pages",
@@ -33,7 +63,8 @@ function staticPagesPlugin(): Plugin {
         const candidate = join(STATIC_ROOT, url.slice(1))
         if (!candidate.startsWith(STATIC_ROOT)) return next()
         if (!existsSync(candidate) || !statSync(candidate).isFile()) return next()
-        res.setHeader("content-type", url.endsWith(".html") ? "text/html; charset=utf-8" : "application/octet-stream")
+        const ext = extname(url).toLowerCase()
+        res.setHeader("content-type", MIME_TYPES[ext] ?? "application/octet-stream")
         res.end(readFileSync(candidate))
       })
     },
