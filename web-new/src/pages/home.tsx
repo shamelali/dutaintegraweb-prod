@@ -7,7 +7,6 @@ import {
   Globe,
   MessageCircle,
   ShieldCheck,
-  Zap,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -18,6 +17,9 @@ import { postWithCsrf } from "@/lib/csrf"
 import { useLanguage } from "@/hooks/use-language"
 import { useScrollReveal } from "@/hooks/use-scroll-reveal"
 import type { TranslationKey } from "@/i18n/translations"
+
+const WHATSAPP_ENQUIRY = "https://wa.me/601154034051"
+const LEISH_DIRECTORY = "https://www.leish.my/artists"
 
 const FIT_KEYS: TranslationKey[] = ["rightForYouFit1", "rightForYouFit2", "rightForYouFit3"]
 const NEEDS_KEYS: TranslationKey[] = ["rightForYouRequires1", "rightForYouRequires2", "rightForYouRequires3"]
@@ -34,8 +36,17 @@ const HOME_COPY = {
   bm: {
     pillText: "🇲🇾 Pemilik Bisnes, Bengkel & PKS? Lihat Pakej Ringkas Bermula RM199",
     heroEyebrow: "Penyelesaian Teknologi & Automasi Bisnes Malaysia",
-    heroTitle: "Urusan Laman Web, WhatsApp & Sistem Bisnes Jadi Jauh Lebih Mudah.",
-    heroSubtitle: "Satu rakan kongsi dipercayai untuk bantu perniagaan anda membina laman web pantas, membalas pelanggan 24 jam di WhatsApp, menyelaraskan e-Invois LHDN, dan menyelesaikan masalah komputer harian tanpa istilah teknikal yang mengelirukan.",
+    heroTitle: "Di mana masa pasukan anda habis setiap hari?",
+    heroSubtitle: "Ceritakan kepada pasukan kami di Cyberjaya tentang masalah IT yang berulang atau kerja yang masih dibuat secara manual.",
+    itCta: "Saya perlukan bantuan IT",
+    itMessage: "Salam Duta Integra, saya perlukan bantuan IT untuk bisnes saya.",
+    automationCta: "Saya mahu automasikan kerja",
+    automationMessage: "Salam Duta Integra, saya mahu automasikan kerja manual.",
+    contactCta: "Hubungi kami",
+    productsCta: "Lihat produk",
+    portfolioEyebrow: "Daripada portfolio kami",
+    portfolioDescription: "Pelanggan Leish! boleh melihat hasil kerja jurusolek, menyemak harga permulaan dan membuat permintaan tarikh melalui satu profil.",
+    portfolioCta: "Lihat direktori jurusolek",
     primaryCta: "Lihat Pakej PKS (RM199 - RM699)",
     trust: [
       "Bebas Jargon & Mesra Pengguna",
@@ -165,8 +176,17 @@ const HOME_COPY = {
   en: {
     pillText: "🇲🇾 Business Owners, Workshops & SMEs? View Simple Packages From RM199",
     heroEyebrow: "Malaysian Business Technology & Automation Solutions",
-    heroTitle: "Websites, WhatsApp & Business Systems Made Genuinely Simple.",
-    heroSubtitle: "One trusted partner helping Malaysian businesses launch fast websites, respond to customers 24/7 on WhatsApp, streamline LHDN e-Invoicing, and solve daily IT headaches without intimidating technical jargon.",
+    heroTitle: "Where does your team lose time every day?",
+    heroSubtitle: "Tell our Cyberjaya team what keeps breaking or which task you keep doing by hand.",
+    itCta: "I need IT support",
+    itMessage: "Hi Duta Integra, I need IT support for my business.",
+    automationCta: "I want to automate a task",
+    automationMessage: "Hi Duta Integra, I want to automate a manual task.",
+    contactCta: "Contact us",
+    productsCta: "Explore products",
+    portfolioEyebrow: "From our portfolio",
+    portfolioDescription: "Leish! lets customers view an artist’s work, check starting prices and request a date from one artist profile.",
+    portfolioCta: "Explore the live artist directory",
     primaryCta: "View SME Packages (RM199 - RM699)",
     trust: [
       "Jargon-Free & Practical",
@@ -341,7 +361,7 @@ export function HomePage() {
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors duration-200">
       {/* 1. HERO SECTION: Clean, focused, high-converting */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-blue-50/70 via-background to-background dark:from-slate-900/60 dark:via-background dark:to-background pt-12 pb-20 border-b border-border/40">
+      <section aria-labelledby="home-enquiries-title" className="relative overflow-hidden bg-gradient-to-b from-blue-50/70 via-background to-background dark:from-slate-900/60 dark:via-background dark:to-background pt-12 pb-20 border-b border-border/40">
         <div className="landing-container relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             {/* SME / PKS Announcement Pill */}
@@ -359,7 +379,7 @@ export function HomePage() {
               {copy.heroEyebrow}
             </p>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-navy dark:text-white leading-tight mb-6">
+            <h1 id="home-enquiries-title" className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-navy dark:text-white leading-tight mb-6">
               {copy.heroTitle}
             </h1>
 
@@ -367,8 +387,24 @@ export function HomePage() {
               {copy.heroSubtitle}
             </p>
 
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+            {/* The existing WhatsApp inbox receives two distinct prefilled enquiry intents. */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto mb-5">
+              <Button asChild size="xl" className="min-h-11 w-full whitespace-normal h-auto py-3 font-bold">
+                <a href={WHATSAPP_ENQUIRY + "?text=" + encodeURIComponent(copy.itMessage)}>
+                  <MessageCircle className="size-4 shrink-0" aria-hidden="true" />
+                  {copy.itCta}
+                </a>
+              </Button>
+              <Button asChild size="xl" variant="outline" className="min-h-11 w-full whitespace-normal h-auto py-3 font-bold">
+                <a href={WHATSAPP_ENQUIRY + "?text=" + encodeURIComponent(copy.automationMessage)}>
+                  <MessageCircle className="size-4 shrink-0" aria-hidden="true" />
+                  {copy.automationCta}
+                </a>
+              </Button>
+            </div>
+
+            {/* Existing routes remain available without WhatsApp. */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
               <Button asChild size="xl" className="w-full sm:w-auto bg-[#0a2540] hover:bg-[#1565C0] dark:bg-[#00d4ff] dark:hover:bg-[#00b8e6] text-white dark:text-[#0a0f1d] px-8 py-3.5 text-base font-bold shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all">
                 <a href="/pks.html">
                   {copy.primaryCta}
@@ -379,9 +415,11 @@ export function HomePage() {
                 <Link to="/digital-assessment">{t("navAssessmentCta")}</Link>
               </Button>
             </div>
-            <a href="#pilot" className="mb-6 inline-block text-sm font-semibold underline underline-offset-4">
-              {t("pilotHeroCta")}
-            </a>
+            <div className="mb-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-semibold">
+              <Link to="/contact" className="inline-flex min-h-11 items-center underline underline-offset-4">{copy.contactCta}</Link>
+              <Link to="/products" className="inline-flex min-h-11 items-center underline underline-offset-4">{copy.productsCta}</Link>
+              <a href="#pilot" className="inline-flex min-h-11 items-center underline underline-offset-4">{t("pilotHeroCta")}</a>
+            </div>
 
             {/* Trust points */}
             <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 pt-4 border-t border-border/50 text-xs sm:text-sm font-medium text-muted-foreground dark:text-slate-400">
@@ -394,78 +432,15 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Hero dashboard preview image */}
-          <div className="mt-12 sm:mt-0 relative max-w-2xl mx-auto">
-            <img
-              src="/images/dashboard-preview.svg"
-              alt="Duta Integra dashboard preview"
-              className="w-full max-w-md mx-auto rounded-2xl shadow-lg border border-border/40 object-cover"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-
-          {/* Interactive Visual Flow Mockup (Simple & Clean) */}
-          <div className="mt-14 max-w-4xl mx-auto rounded-2xl bg-card dark:bg-[#111927] border border-border dark:border-slate-800 shadow-xl p-4 sm:p-6">
-            <div className="flex items-center justify-between pb-4 mb-4 border-b border-border/60 dark:border-slate-800">
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-red-400" />
-                <span className="w-3 h-3 rounded-full bg-amber-400" />
-                <span className="w-3 h-3 rounded-full bg-emerald-400" />
-                <span className="text-xs font-mono text-muted-foreground ml-2">Aliran Automasi Bisnes Duta Integra</span>
-              </div>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                Sistem Aktif 24/7
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-center sm:text-left">
-              <div className="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/40 flex flex-col justify-between">
-                <div>
-                  <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center mb-2 mx-auto sm:mx-0">
-                    <Globe className="w-4 h-4" />
-                  </div>
-                  <h4 className="text-xs font-bold text-navy dark:text-white">1. Laman Web Jualan</h4>
-                  <p className="text-[11px] text-muted-foreground dark:text-slate-400 mt-1">Pelanggan layari profil atau laman tempahan</p>
-                </div>
-                <span className="text-[10px] font-semibold text-blue-700 dark:text-blue-400 mt-2 block">Trafik Tempatan ⚡</span>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/40 flex flex-col justify-between">
-                <div>
-                  <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center mb-2 mx-auto sm:mx-0">
-                    <MessageCircle className="w-4 h-4" />
-                  </div>
-                  <h4 className="text-xs font-bold text-emerald-950 dark:text-emerald-300">2. WhatsApp Auto-Reply</h4>
-                  <p className="text-[11px] text-muted-foreground dark:text-slate-400 mt-1">DutaConnect jawab soalan & kunci tempahan serta-merta</p>
-                </div>
-                <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-2 block">Balas Dalam 5 Saat 💬</span>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/40 flex flex-col justify-between">
-                <div>
-                  <div className="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center mb-2 mx-auto sm:mx-0">
-                    <Zap className="w-4 h-4" />
-                  </div>
-                  <h4 className="text-xs font-bold text-amber-950 dark:text-amber-300">3. MyInvois LHDN</h4>
-                  <p className="text-[11px] text-muted-foreground dark:text-slate-400 mt-1">Resit & e-Invois dijana automatik tanpa taip manual</p>
-                </div>
-                <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-2 block">Patuh LHDN 2025/2026 📋</span>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40 flex flex-col justify-between">
-                <div>
-                  <div className="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center mb-2 mx-auto sm:mx-0">
-                    <ShieldCheck className="w-4 h-4" />
-                  </div>
-                  <h4 className="text-xs font-bold text-indigo-950 dark:text-indigo-300">4. Sandaran & Sokongan</h4>
-                  <p className="text-[11px] text-muted-foreground dark:text-slate-400 mt-1">Data selamat di awan & bantuan IT jika ada masalah</p>
-                </div>
-                <span className="text-[10px] font-semibold text-indigo-700 dark:text-indigo-400 mt-2 block">Sentiasa Selamat 🛡️</span>
-              </div>
-            </div>
-          </div>
+          <article aria-labelledby="home-portfolio-title" className="mt-10 max-w-3xl mx-auto rounded-2xl border border-border bg-card p-5 sm:p-8 text-left shadow-sm">
+            <p className="text-sm font-semibold text-primary">{copy.portfolioEyebrow}</p>
+            <h2 id="home-portfolio-title" className="mt-2 text-2xl font-extrabold tracking-tight text-navy dark:text-white">Leish!</h2>
+            <p className="mt-2 text-base leading-relaxed text-muted-foreground">{copy.portfolioDescription}</p>
+            <a href={LEISH_DIRECTORY} className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4">
+              {copy.portfolioCta}
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+            </a>
+          </article>
         </div>
       </section>
 
